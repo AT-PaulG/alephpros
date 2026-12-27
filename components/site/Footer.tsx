@@ -12,10 +12,10 @@ import { Logo } from "./Logo";
  * Mobile: blurb, office and contact in the title block, then one short link list.
  */
 export function Footer() {
-  const lic = site.licenses[0];
-  const legalLine = lic
-    ? `${footer.rights} ${lic.label} license ${lic.number}.`
-    : footer.rights;
+  const legalLine = [
+    footer.rights,
+    ...site.licenses.map((l) => `${l.label} license ${l.number}.`),
+  ].join(" ");
   return (
     <footer data-theme="night" className="bg-black text-ink">
       <div className="container-page pt-14 lg:pt-16">

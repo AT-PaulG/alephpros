@@ -11,7 +11,7 @@ import type { Cta, SectionHead, Seo } from "./types";
 export const seo: Seo = {
   title: "Building Systems | AlephPros",
   description:
-    "Five building systems for commercial and residential projects: structure, surfaces, electrical, plumbing and property operations, planned together and built in sequence.",
+    "Five building systems for new homes, remodels and commercial interiors: structure, surfaces, electrical, plumbing and property operations, planned together and built in sequence.",
   path: "/building-systems",
 };
 
@@ -43,9 +43,9 @@ export type SystemPage = {
 export const systemPages: Record<SystemCode, SystemPage> = {
   A: {
     seoDescription:
-      "New homes, commercial construction, tenant finish-outs, remodels and structural work across DFW, permitted and run by one general contractor.",
+      "New homes, remodels, structural work and commercial interiors across DFW, planned and run by one general contractor.",
     intro: {
-      title: "From bare lot to occupied building",
+      title: "From bare lot to finished room",
       body: "A new house, an empty suite and a lived-in kitchen need different plans. On new construction we settle the lot, drawings and budget before breaking ground. On occupied homes and open businesses we phase the work, contain dust and tell you each week what is open and what is closed.",
     },
     method: {
@@ -53,7 +53,7 @@ export const systemPages: Record<SystemCode, SystemPage> = {
       body: "Framing, electrical, plumbing and finishes are scheduled on a single plan, so no trade waits on another and nothing gets torn out twice. One project manager answers for the whole job.",
     },
     quoteHeading: "Price your project",
-    // New construction and commercial are priced on site; the calculator is the second button.
+    // New homes and commercial interiors are priced on site; the calculator is the second button.
     action: cta.visit,
     audience: [
       "Homeowners and landowners",

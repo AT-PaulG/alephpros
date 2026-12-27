@@ -5,7 +5,7 @@ engines and share cards read. Pages only call it; nothing here edits HTML direct
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | Defaults, the production host (`lib/site.ts › url`), the business facts used in structured data (address, phone, hours, the 13 cities), the share card |
+| `site.ts` | Defaults, the production host (`lib/site.ts › url`), the business facts used in structured data (address, phone, hours, the service-area cities), the share card |
 | `builders.ts` | `createPageSeo()` → Next.js metadata + JSON-LD for one page; `createNoIndexSeo()`; schema helpers (business, website, service, breadcrumbs) |
 | `pages.ts` | SEO for each static route. Words come from that page's `data/<page>.ts › seo` |
 | `templates.ts` | One factory per dynamic route: system, service, sub-service, project, product, discipline, city, legal |
@@ -17,7 +17,7 @@ X cards with the share image, and JSON-LD rendered by `components/seo/JsonLd`.
 | Page | Structured data |
 | --- | --- |
 | Home, Contact | `GeneralContractor` (address, phone, hours, area served, licence) + `WebSite` |
-| Building system, service, sub-service | `Service` provided by the business, area served = the 13 cities |
+| Building system, service, sub-service | `Service` provided by the business, area served = the service-area cities |
 | City page | `Service` for that city's featured service, area served = that city |
 | Store fixture | `Product` with an `Offer` (fixed price) or `AggregateOffer` (from price) |
 | Case study (published only) | `CreativeWork` made by the business, about its main service |

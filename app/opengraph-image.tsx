@@ -60,7 +60,7 @@ export default async function Image() {
             lineHeight: 1.02,
           }}
         >
-          Commercial & residential builder
+          Home builder & commercial interiors
         </div>
         <div style={{ fontSize: 38, fontWeight: 500, color: "#eceeeb" }}>
           Dallas–Fort Worth · Priced in writing, built to schedule

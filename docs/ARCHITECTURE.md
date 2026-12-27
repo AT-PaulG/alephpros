@@ -15,10 +15,11 @@ in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside th
 │   │   │   ├── /build-on-your-lot                   A-202
 │   │   │   ├── /teardown-rebuild                    A-203
 │   │   │   └── /guest-houses                        A-204
-│   │   ├── /services/commercial-construction        A-301
+│   │   ├── /services/commercial-interiors           A-301
 │   │   │   ├── /tenant-finish-out                   A-302
-│   │   │   ├── /ground-up-construction              A-303
-│   │   │   └── /commercial-remodeling               A-304
+│   │   │   ├── /commercial-remodeling               A-303
+│   │   │   ├── /kitchens-restrooms                  A-304
+│   │   │   └── /tile-flooring                       A-305
 │   │   └── /services/remodeling-renovation          A-101                   app/services/[slug]/page.tsx
 │   │       ├── /kitchen-remodeling                  A-102                   app/services/[slug]/[sub]/page.tsx
 │   │       ├── /bathroom-remodeling                 A-103
@@ -64,7 +65,7 @@ in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside th
 ├── /estimate                       Quote wizard ("Calculate your project")  app/estimate/page.tsx
 ├── /contact                        Contact + site visit request (#site-visit) app/contact/page.tsx
 ├── /team                           Team                                     app/team/page.tsx
-├── /service-areas/[city]           13 city pages                            app/service-areas/[city]/page.tsx
+├── /service-areas/[city]           17 city pages                            app/service-areas/[city]/page.tsx
 ├── /legal/[doc]                    Privacy, terms                           app/legal/[doc]/page.tsx
 └── 404                                                                      app/not-found.tsx
 ```

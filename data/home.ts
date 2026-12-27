@@ -11,15 +11,16 @@ import { cta } from "./shared";
 import type { Cta, Fact, Photo, SectionHead, Seo, Statement } from "./types";
 
 export const seo: Seo = {
-  title: "General Contractor & Builder in Dallas–Fort Worth | AlephPros",
+  title: "Home Builder & Commercial Interiors in DFW | AlephPros",
   description:
-    "Commercial and residential builder in DFW: new homes, ground-up buildings, tenant finish-outs and remodeling. Priced in writing, built to schedule.",
+    "New homes from the ground up, remodeling and commercial interiors across Dallas–Fort Worth, from one builder. Priced in writing, built to schedule.",
   path: "/",
 };
 
 export const hero = {
-  headline: "Commercial and residential builder in Dallas–Fort Worth",
-  lead: "New homes, commercial space and remodels, planned and built by one general contractor from the first site visit to the final walkthrough.",
+  headline:
+    "Home builder and commercial interior contractor in Dallas–Fort Worth",
+  lead: "New homes from the ground up, remodels, and offices, shops and restaurants built out inside. One contractor from the first site visit to the final walkthrough.",
   action: { label: "View projects", href: "/projects" } satisfies Cta,
 };
 
@@ -57,30 +58,10 @@ export const carousel = {
 };
 
 /**
- * Order follows the business (owner, Dec 2026): builder first, commercial and residential, then
- * remodeling, then the lighting work we have photos of. Painting and flooring are in the ticker.
+ * Order follows the business (owner, Dec 2026): residential ground-up, remodeling and
+ * commercial interiors, then the lighting work we have photos of. Painting and flooring are in the ticker.
  */
 export const heroSlides: HeroSlide[] = [
-  {
-    code: "A-301",
-    title: "Commercial",
-    line: "Ground-up buildings, tenant finish-outs and commercial remodels, from permit to opening day.",
-    action: {
-      label: cta.visit.label,
-      href: "/contact?service=A-301#site-visit",
-    },
-    drawing: "commercial",
-    facts: [
-      {
-        label: "Shell to open",
-        text: "Permits, build-out, inspections and certificate of occupancy under one contractor.",
-      },
-      {
-        label: "Your drawings",
-        text: "We price from your architect's plans, or join while they're still being drawn.",
-      },
-    ],
-  },
   {
     code: "A-201",
     title: "New homes",
@@ -115,6 +96,26 @@ export const heroSlides: HeroSlide[] = [
       {
         label: "One plan",
         text: "Framing, electrical, plumbing and finishes on a single schedule.",
+      },
+    ],
+  },
+  {
+    code: "A-301",
+    title: "Commercial interiors",
+    line: "Offices, shops and restaurants built out inside: walls, kitchens, restrooms, tile and lighting.",
+    action: {
+      label: cta.visit.label,
+      href: "/contact?service=A-301#site-visit",
+    },
+    drawing: "commercial",
+    facts: [
+      {
+        label: "Inside work",
+        text: "Leased suites and working spaces, in buildings that already stand.",
+      },
+      {
+        label: "Around hours",
+        text: "Phased so your business can keep running where the building allows it.",
       },
     ],
   },
@@ -166,7 +167,7 @@ export const heroSlides: HeroSlide[] = [
 export const ticker: { code: string; label: string }[] = [
   { code: "A-201", label: "New homes" },
   { code: "A-302", label: "Tenant finish-out" },
-  { code: "A-303", label: "Ground-up construction" },
+  { code: "A-305", label: "Commercial tile" },
   { code: "A-102", label: "Kitchen remodeling" },
   { code: "A-103", label: "Bathroom remodeling" },
   { code: "I-102", label: "Interior painting" },
@@ -176,7 +177,7 @@ export const ticker: { code: string; label: string }[] = [
 ];
 
 export const statement: Statement & { link: Cta } = {
-  dark: "One builder, commercial and residential.",
+  dark: "Homes from the ground up. Businesses from the inside.",
   light:
     "We plan before we build: one schedule across every trade, one written price, and one project manager who answers for the whole job.",
   link: { label: "How we build", href: "/how-we-build" },
@@ -187,13 +188,8 @@ export const whatWeBuild: SectionHead & {
   items: { code: string; eyebrow: string; body: string }[];
 } = {
   title: "What we build",
-  lead: "New construction and remodeling, for businesses and for families.",
+  lead: "Residential construction and remodeling, and commercial interiors.",
   items: [
-    {
-      code: "A-301",
-      eyebrow: "Commercial",
-      body: "Offices, retail, restaurants and multifamily, from a bare site or an empty suite to opening day.",
-    },
     {
       code: "A-201",
       eyebrow: "Residential",
@@ -203,6 +199,11 @@ export const whatWeBuild: SectionHead & {
       code: "A-101",
       eyebrow: "Residential",
       body: "Kitchens, baths, whole homes and additions, phased so you can keep living there.",
+    },
+    {
+      code: "A-301",
+      eyebrow: "Commercial",
+      body: "Offices, shops and restaurants built out and updated inside: kitchens, restrooms, tile, lighting and paint.",
     },
   ],
 };
@@ -300,7 +301,7 @@ export const buildingSystems: SectionHead & {
   note: "Line drawings mark systems where project photos are still to come.",
   caseStudy: "View the case study",
   items: [
-    { code: "A", line: "New homes, commercial, remodels, structural" },
+    { code: "A", line: "New homes, remodels, commercial interiors" },
     { code: "I", line: "Painting, tile, flooring, finishes" },
     {
       code: "E",

@@ -9,7 +9,7 @@ import type { Seo } from "./types";
 export const seo: Seo = {
   title: "Contact AlephPros | General Contractor in McKinney, TX",
   description:
-    "Talk to a DFW builder about a commercial project, new home or remodel. Call, write or book a site visit; we answer within one business day.",
+    "Talk to a DFW builder about a new home, remodel or commercial interior. Call, write or book a site visit; we answer within one business day.",
   path: "/contact",
 };
 
@@ -62,4 +62,4 @@ export const form = {
 export const office = { title: "Office", mapLabel: "Map" };
 
 export const serviceAreaLine =
-  "Serving McKinney, Frisco, Plano, Allen, Prosper, Dallas and nearby cities.";
+  "Serving Celina, Prosper, Frisco, Little Elm, Aubrey, Plano, Allen, Dallas and nearby cities.";

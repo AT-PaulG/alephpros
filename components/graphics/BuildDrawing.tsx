@@ -27,21 +27,18 @@ const drawings: Record<BuildDrawingName, ReactNode> = {
       <path d="M540 66v234M533 66h14M533 210h14M533 300h14" />
     </>
   ),
-  // Three-story commercial building with a glazed storefront and canopy.
+  // Shop or café interior: ceiling grid, pendants over a counter, tiled wall, glass partition.
   commercial: (
     <>
-      <path d="M10 300h580" />
-      <path d="M90 300V70h330v230M82 70h346M82 60h346v10M82 60v10" />
-      <path d="M90 140h330M90 212h330" />
-      <path d="M112 84h58v42h-58zM184 84h58v42h-58zM256 84h58v42h-58zM328 84h70v42h-70z" />
-      <path d="M112 154h58v44h-58zM184 154h58v44h-58zM256 154h58v44h-58zM328 154h70v44h-70z" />
-      <path d="M141 84v42M213 84v42M285 84v42M363 84v42M141 154v44M213 154v44M285 154v44M363 154v44" />
-      <path d="M104 232h302v68M104 232v68M154 232v68M204 232v68M306 232v68M356 232v68" />
-      <path d="M255 244v56M204 244h102M96 226h318" />
-      <path d="M420 172h90v128M420 162h98v10M438 196h54v40h-54zM438 252h54v48h-54z" />
-      <path d="M150 60V44h44v16M290 60V38h60v22" />
-      <path d="M90 326h420M90 319v14M420 319v14M510 319v14" />
-      <path d="M548 60v240M541 60h14M541 140h14M541 212h14M541 300h14" />
+      <path d="M10 300h580M40 40h520M40 40v260M560 40v260" />
+      <path d="M40 62h520M105 40v22M170 40v22M235 40v22M300 40v22M365 40v22M430 40v22M495 40v22" />
+      <path d="M110 62v44M180 62v44M250 62v44" />
+      <path d="M96 118a14 12 0 0 1 28 0zM166 118a14 12 0 0 1 28 0zM236 118a14 12 0 0 1 28 0z" />
+      <path d="M64 140h232v72H64zM64 158h232M64 176h232M64 194h232" />
+      <path d="M93 140v18M151 140v18M209 140v18M267 140v18M122 158v18M180 158v18M238 158v18M93 176v18M151 176v18M209 176v18M267 176v18M122 194v18M180 194v18M238 194v18" />
+      <path d="M56 226h248v10H56zM64 236v64M296 236v64M122 236v64M180 236v64M238 236v64" />
+      <path d="M336 84h200v216M336 84v216M402 84v216M470 84v216M336 116h200M412 204v24" />
+      <path d="M40 326h520M40 319v14M336 319v14M560 319v14" />
     </>
   ),
   // Kitchen elevation: pendants, hood, cabinets and island.

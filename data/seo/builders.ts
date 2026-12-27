@@ -93,7 +93,7 @@ export function businessSchema(): JsonLd {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Construction services",
-      itemListElement: ["A-301", "A-201", "A-101"].map((code) => {
+      itemListElement: ["A-201", "A-101", "A-301"].map((code) => {
         const link = codeLink(code);
         if (!link) throw new Error(`businessSchema: unknown code ${code}`);
         return {

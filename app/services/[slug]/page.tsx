@@ -30,6 +30,7 @@ import {
   systemHref,
 } from "@/lib/routes";
 import { getService, services } from "@/lib/services";
+import { site } from "@/lib/site";
 import { getSystem } from "@/lib/systems";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -135,6 +136,12 @@ async function ServicePageBody({ params }: Props) {
       {service.faqs && service.faqs.length > 0 && (
         <Section id="questions" title={pageLabels.faqs}>
           <FeatureGrid items={service.faqs} />
+        </Section>
+      )}
+
+      {service.system === "A" && (
+        <Section id="credentials" title={site.credentials.title}>
+          <FeatureGrid items={[...site.credentials.items]} cols={3} />
         </Section>
       )}
 

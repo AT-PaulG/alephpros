@@ -6,7 +6,7 @@ import { serviceHref, subHref } from "@/lib/routes";
 import { getServiceByCode } from "@/lib/services";
 
 /**
- * The three lines of work (commercial, new homes, remodeling), each with links to its services.
+ * The three lines of work (new homes, remodeling, commercial interiors), each with links to its services.
  * Words come from data/home.ts; names and links come from lib/services.ts.
  */
 export function WhatWeBuild({ copy }: { copy: typeof whatWeBuild }) {

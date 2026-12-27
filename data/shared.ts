@@ -31,17 +31,17 @@ export const results = {
 export const menuLabel = "Menu";
 
 export const headerLinks: Cta[] = [
-  { label: "Commercial", href: "/services/commercial-construction" },
   { label: "New homes", href: "/services/new-home-construction" },
   { label: "Remodeling", href: "/services/remodeling-renovation" },
-  { label: "All services", href: "/building-systems" },
+  { label: "Commercial interiors", href: "/services/commercial-interiors" },
+  { label: "Services", href: "/building-systems" },
   { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
 ];
 
 export const footer = {
   blurb:
-    "General contractor and builder for commercial and residential projects across Dallas–Fort Worth.",
+    "New homes, remodeling and commercial interiors across Dallas–Fort Worth.",
   contact: [
     { label: site.phone.display, href: site.phone.href },
     { label: "WhatsApp", href: site.whatsapp },
@@ -51,20 +51,20 @@ export const footer = {
       title: "Construction",
       links: [
         {
-          label: "Commercial construction",
-          href: "/services/commercial-construction",
-        },
-        {
-          label: "Tenant finish-out",
-          href: "/services/commercial-construction/tenant-finish-out",
-        },
-        {
           label: "New home construction",
           href: "/services/new-home-construction",
         },
         {
           label: "Remodeling & renovation",
           href: "/services/remodeling-renovation",
+        },
+        {
+          label: "Commercial interiors",
+          href: "/services/commercial-interiors",
+        },
+        {
+          label: "Tenant finish-out",
+          href: "/services/commercial-interiors/tenant-finish-out",
         },
       ],
     },
@@ -113,9 +113,9 @@ export const footer = {
   rights: "© 2026 AlephPros. All rights reserved.",
   /** Mobile footer: one short link list instead of the columns. */
   mobileLinks: [
-    { label: "Commercial", href: "/services/commercial-construction" },
     { label: "New homes", href: "/services/new-home-construction" },
     { label: "Remodeling", href: "/services/remodeling-renovation" },
+    { label: "Commercial interiors", href: "/services/commercial-interiors" },
     { label: "Projects", href: "/projects" },
     { label: "Building systems", href: "/building-systems" },
     { label: "How we build", href: "/how-we-build" },

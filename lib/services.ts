@@ -52,8 +52,8 @@ export type Service = {
 
 export const services: Service[] = [
   /* ---------------- A — Structural & building systems ---------------- */
-  // New construction and commercial come first: AlephPros leads as a builder, and remodeling is
-  // one part of the work (owner, Dec 2026).
+  // Core focus (owner, Dec 2026): residential ground-up, remodeling and commercial interiors.
+  // No commercial shell or ground-up work: don't add it back.
   {
     slug: "new-home-construction",
     code: "A-201",
@@ -173,164 +173,7 @@ export const services: Service[] = [
         options: ["Yes", "Under contract", "Still looking"],
       },
     ],
-    related: ["A-301", "A-101", "A-105"],
-  },
-  {
-    slug: "commercial-construction",
-    code: "A-301",
-    system: "A",
-    name: "Commercial construction",
-    short: "Ground-up buildings, tenant finish-outs and commercial remodels.",
-    lead: "We build and finish commercial space across Dallas–Fort Worth: ground-up buildings, tenant finish-outs and remodels, run by one general contractor from permit to certificate of occupancy.",
-    priced: "on site",
-    offerings: [
-      {
-        title: "Preconstruction",
-        body: "Site walk, scope, budget and long-lead orders settled before the lease clock costs you.",
-      },
-      {
-        title: "Permits & code",
-        body: "Drawings, city permits, accessibility review and inspections coordinated by us.",
-      },
-      {
-        title: "Construction",
-        body: "Site, structure, framing, electrical, plumbing, HVAC and finishes on one master schedule.",
-      },
-      {
-        title: "Closeout",
-        body: "Punch list, final inspections and certificate of occupancy, so you can open.",
-      },
-    ],
-    subs: [
-      {
-        slug: "tenant-finish-out",
-        code: "A-302",
-        name: "Tenant finish-out",
-        short: "Office, retail and restaurant build-outs, from shell to open.",
-        lead: "Office, retail and restaurant space built out from an empty shell or a second-generation suite, ready for its certificate of occupancy.",
-        includes: [
-          "Suite walk and landlord requirements",
-          "Demolition of the old layout",
-          "Walls, ceilings and doors",
-          "Electrical, plumbing and HVAC",
-          "Flooring, paint and millwork",
-          "Inspections and certificate of occupancy",
-        ],
-        faqs: [
-          {
-            title: "What is a tenant finish-out?",
-            body: "The work that turns leased space into a working office, shop or restaurant: walls, ceilings, power, plumbing, HVAC and finishes. It is also called a tenant improvement or a build-out.",
-          },
-          {
-            title: "Can the landlord pay for part of it?",
-            body: "Many leases include a tenant improvement allowance. Send us the work letter from your lease and we price the scope against it.",
-          },
-          {
-            title: "When should I bring in the contractor?",
-            body: "Before you sign the lease, if you can. A walk of the suite shows what the power, plumbing and HVAC can already carry, and what you would be paying to add.",
-          },
-        ],
-      },
-      {
-        slug: "ground-up-construction",
-        code: "A-303",
-        name: "Ground-up construction",
-        short: "New commercial buildings, from site work to handover.",
-        lead: "New commercial buildings from bare land to handover: site work, foundation, structure, systems and finishes under one general contractor.",
-        includes: [
-          "Preconstruction budget and schedule",
-          "Civil, structural and architectural coordination",
-          "Site work, utilities and paving",
-          "Foundation and structure",
-          "Electrical, plumbing and HVAC",
-          "Finishes, inspections and closeout",
-        ],
-        faqs: [
-          {
-            title: "Can you work with my architect?",
-            body: "Yes. We price from your architect's drawings, or join early and check cost and schedule while the design is still being drawn.",
-          },
-        ],
-      },
-      {
-        slug: "commercial-remodeling",
-        code: "A-304",
-        name: "Commercial remodeling",
-        short: "Offices, shops and buildings updated while they stay open.",
-        lead: "Offices, storefronts, restaurants and multifamily buildings remodeled in phases, so business can carry on around the work.",
-        includes: [
-          "Phasing plan around your hours",
-          "Demolition and dust control",
-          "New layouts and finishes",
-          "Lighting and electrical upgrades",
-          "Restrooms and accessibility updates",
-          "Exterior and storefront work",
-        ],
-        faqs: [
-          {
-            title: "Can we stay open during the work?",
-            body: "Often, yes. We phase the work area by area and schedule the loud or dusty parts outside your busy hours where the building allows it.",
-          },
-        ],
-      },
-    ],
-    lists: [
-      {
-        heading: "Spaces we build",
-        items: [
-          "Offices",
-          "Retail and storefronts",
-          "Restaurants",
-          "Multifamily and mixed-use",
-        ],
-      },
-      {
-        heading: "Who we work with",
-        items: [
-          "Business owners",
-          "Landlords and property managers",
-          "Developers and investors",
-        ],
-      },
-      {
-        heading: "Ways to start",
-        items: [
-          "Finished drawings to price",
-          "A lease and an empty suite",
-          "Land and an idea",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        title: "Do general contractors need a license in Texas?",
-        body: "There is no state license for general contractors in Texas. Cities such as Dallas, Frisco and McKinney require contractors to register before pulling permits, and electrical, plumbing and HVAC work is done under state-issued trade licenses.",
-      },
-      {
-        title: "Does my project need an accessibility review?",
-        body: "In Texas, commercial projects with an estimated cost of $50,000 or more are registered with the state (TDLR) for an accessibility plan review and inspection. We build that into the schedule.",
-      },
-      {
-        title: "What do you need to price a project?",
-        body: "Drawings if you have them. If not, the address, the size, what the space will be used for and your target opening date are enough for a first site walk.",
-      },
-      {
-        title: "Do you do both commercial and residential?",
-        body: "Yes. The same project management runs both: one plan, one schedule, one person who answers for the job.",
-      },
-    ],
-    form: [
-      {
-        label: "Project",
-        options: [
-          "Tenant finish-out",
-          "Ground-up building",
-          "Commercial remodel",
-          "Not sure yet",
-        ],
-      },
-    ],
-    related: ["A-201", "E-301", "P-101"],
+    related: ["A-101", "A-105", "A-301"],
   },
   {
     slug: "remodeling-renovation",
@@ -444,6 +287,185 @@ export const services: Service[] = [
       },
     ],
     related: ["A-201", "A-301", "I-101", "I-201"],
+  },
+  {
+    slug: "commercial-interiors",
+    code: "A-301",
+    system: "A",
+    name: "Commercial interiors",
+    short: "Offices, shops and restaurants built out and updated inside.",
+    lead: "We build out and update the inside of commercial space across Dallas–Fort Worth: walls, ceilings, kitchens, restrooms, tile, lighting and paint, run by one contractor on one schedule.",
+    priced: "on site",
+    offerings: [
+      {
+        title: "Layout & walls",
+        body: "Framing, drywall, doors, glass and ceilings, planned around how the space will be used.",
+      },
+      {
+        title: "Kitchens & restrooms",
+        body: "Break rooms, café and restaurant kitchens, and restrooms, from rough-in to fixtures.",
+      },
+      {
+        title: "Tile, floors & paint",
+        body: "Floors, walls and millwork finished on surfaces we level and prepare first.",
+      },
+      {
+        title: "Lighting & power",
+        body: "Fixtures, outlets, circuits and controls placed for the people working there.",
+      },
+    ],
+    subs: [
+      {
+        slug: "tenant-finish-out",
+        code: "A-302",
+        name: "Tenant finish-out",
+        short: "Leased space turned into a working office, shop or café.",
+        lead: "The inside of a leased suite built out for your business: walls, ceilings, power, plumbing, floors and finishes, inside a building that is already standing.",
+        includes: [
+          "Suite walk and landlord requirements",
+          "Demolition of the old layout",
+          "Walls, ceilings and doors",
+          "Electrical and plumbing",
+          "Flooring, tile, paint and millwork",
+          "Punch list and handover",
+        ],
+        faqs: [
+          {
+            title: "What is a tenant finish-out?",
+            body: "The interior work that turns leased space into a working office, shop or restaurant. It is also called a tenant improvement or an interior build-out.",
+          },
+          {
+            title: "Can the landlord pay for part of it?",
+            body: "Many leases include a tenant improvement allowance. Send us the work letter from your lease and we price the scope against it.",
+          },
+          {
+            title: "When should I bring in the contractor?",
+            body: "Before you sign the lease, if you can. A walk of the suite shows what the power, plumbing and HVAC can already carry, and what you would be paying to add.",
+          },
+        ],
+      },
+      {
+        slug: "commercial-remodeling",
+        code: "A-303",
+        name: "Commercial remodeling",
+        short: "Offices, shops and common areas updated in phases.",
+        lead: "Offices, shops, restaurants and common areas remodeled inside, in phases, so business can carry on around the work.",
+        includes: [
+          "Phasing plan around your hours",
+          "Demolition and dust control",
+          "New layouts and partitions",
+          "Ceilings and lighting",
+          "Floors, tile and paint",
+          "Millwork, counters and reception areas",
+        ],
+        faqs: [
+          {
+            title: "Can we stay open during the work?",
+            body: "Often, yes. We phase the work area by area and schedule the loud or dusty parts outside your busy hours where the building allows it.",
+          },
+        ],
+      },
+      {
+        slug: "kitchens-restrooms",
+        code: "A-304",
+        name: "Commercial kitchens & restrooms",
+        short: "Break rooms, café kitchens and restrooms.",
+        lead: "Break rooms, café and restaurant kitchens, and restrooms rebuilt with the plumbing, power, tile and fixtures planned together.",
+        includes: [
+          "Layout and fixture plan",
+          "Plumbing and electrical rough-in",
+          "Washable wall and ceiling finishes",
+          "Floor and wall tile",
+          "Counters, cabinets and partitions",
+          "Fixtures and lighting",
+        ],
+        faqs: [
+          {
+            title: "Do restaurant kitchens have extra rules?",
+            body: "Yes. The city's health and fire reviews can affect finishes, sinks, grease handling and exhaust. Share what you plan to cook early, because it changes the scope.",
+          },
+        ],
+      },
+      {
+        slug: "tile-flooring",
+        code: "A-305",
+        name: "Commercial tile & flooring",
+        short: "Lobbies, restrooms, shops and dining rooms.",
+        lead: "Tile, stone and vinyl floors and walls for lobbies, restrooms, shops and dining rooms, laid on a level, prepared base.",
+        includes: [
+          "Old floor removal and haul-off",
+          "Leveling and moisture checks",
+          "Porcelain, ceramic and large-format tile",
+          "Luxury vinyl plank and tile",
+          "Wall tile and backsplashes",
+          "Transitions, grout and sealing",
+        ],
+        faqs: [
+          {
+            title: "Can floors be replaced after hours?",
+            body: "Often, yes, one area at a time. Tile needs time to set before people walk on it, so we plan each area around your opening hours.",
+          },
+        ],
+      },
+    ],
+    lists: [
+      {
+        heading: "Spaces we work in",
+        items: [
+          "Offices",
+          "Retail shops",
+          "Restaurants and cafés",
+          "Lobbies and common areas",
+        ],
+      },
+      {
+        heading: "Who we work with",
+        items: [
+          "Business owners",
+          "Landlords and property managers",
+          "Property investors",
+        ],
+      },
+      {
+        heading: "Ways to start",
+        items: [
+          "A lease and an empty suite",
+          "A space that needs updating",
+          "Finished drawings to price",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        title: "Do you build commercial buildings from the ground up?",
+        body: "No. Our commercial work is interiors: the space inside a building that already stands. Our ground-up work is residential.",
+      },
+      {
+        title: "Does interior work need a permit?",
+        body: "Some of it does. Moving walls or changing electrical and plumbing usually needs a city permit; paint and similar finish work usually doesn't. We tell you which applies before we price the job.",
+      },
+      {
+        title: "Does my project need an accessibility review?",
+        body: "In Texas, commercial projects with an estimated cost of $50,000 or more are generally registered with the state (TDLR) for an accessibility plan review and inspection.",
+      },
+      {
+        title: "What do you need to price a project?",
+        body: "The address, the size, what the space will be used for and your target opening date are enough for a first walk. Bring drawings if you have them.",
+      },
+    ],
+    form: [
+      {
+        label: "Project",
+        options: [
+          "Tenant finish-out",
+          "Interior remodel",
+          "Kitchen or restroom",
+          "Tile or flooring",
+          "Not sure yet",
+        ],
+      },
+    ],
+    related: ["A-201", "I-201", "E-301", "P-101"],
   },
 
   /* ---------------- I — Surface systems ---------------- */

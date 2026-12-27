@@ -165,7 +165,7 @@ export function HeroCarousel({ slides, copy }: Props) {
             tone="solid"
             className="h-6 self-start px-2"
           />
-          <h2 className="mt-3 font-bold text-[44px] leading-none tracking-[-0.02em] lg:mt-5 lg:text-[32px] xl:text-[40px]">
+          <h2 className="mt-3 font-bold text-[40px] leading-none tracking-[-0.02em] lg:mt-5 lg:text-[32px] xl:text-[40px]">
             {slide.title}
           </h2>
           <p className="t-small mt-2 max-w-[30ch] text-white/85 lg:mt-3 lg:max-w-[34ch] lg:text-white/60">

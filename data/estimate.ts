@@ -27,7 +27,7 @@ export const wizard = {
   visit: "Request a site visit",
   loading: "Loading the calculator…",
   other:
-    "New homes, commercial construction, plumbing, power and smart systems, and property services are priced after a site visit.",
+    "New homes, commercial interiors, plumbing, power and smart systems, and property services are priced after a site visit.",
 };
 
 export const fields = {

@@ -10,10 +10,10 @@ export const site = {
   url: "https://www.alephpros.com",
   /** One line used in meta tags, the footer and search results. */
   description:
-    "General contractor and builder in Dallas–Fort Worth for commercial and residential projects. Planned before it's built, priced in writing, built to schedule.",
+    "Home builder, remodeler and commercial interior contractor in Dallas–Fort Worth. Planned before it's built, priced in writing, built to schedule.",
   /** Boilerplate for About, press and the Google profile. */
   boilerplate:
-    "AlephPros is a general contractor and builder based in McKinney, Texas, serving the Dallas–Fort Worth area. We take on commercial and residential projects: new homes, ground-up buildings, tenant finish-outs, remodels and additions, with electrical, plumbing, lighting and finishes run by one project team from first site visit to final walkthrough.",
+    "AlephPros is a general contractor and builder based in McKinney, Texas, serving the Dallas–Fort Worth area. We build new homes from the ground up, remodel existing ones and build out commercial interiors, with electrical, plumbing, lighting and finishes run by one project team from first site visit to final walkthrough.",
   /** Internal positioning line; not shown as a headline. */
   positioning:
     "AlephPros plans, builds and maintains the homes and commercial properties of North Texas, one building system at a time.",
@@ -46,16 +46,43 @@ export const site = {
    * so never claim one.
    */
   licenses: [] as License[],
+  /**
+   * Insurance and licensing, worded to match what the owner said (Dec 27, 2026). Keep the limits:
+   * "up to", "depending on project size" and "most of the cities". Texas requires the license
+   * number in advertising for electrical (16 TAC 73.51), HVAC (16 TAC 75.71) and plumbing
+   * (22 TAC 367.10) work, so add each number to `licenses` above; the footer then lists them.
+   */
+  credentials: {
+    title: "Licensed and insured",
+    items: [
+      {
+        title: "Insurance",
+        body: "We carry up to $5 million in insurance, depending on the size of the project.",
+      },
+      {
+        title: "City licensing",
+        body: "Our team is licensed in most of the cities we work in. Ask us about yours.",
+      },
+      {
+        title: "Licensed trades",
+        body: "A master electrician, a master plumber and a licensed HVAC contractor are available for your project.",
+      },
+    ],
+  },
 } as const;
 
 /** Cities with a service-area page. */
 export const serviceAreas = [
   "Addison",
   "Allen",
+  "Aubrey",
   "Carrollton",
+  "Celina",
   "Dallas",
   "Frisco",
   "Garland",
+  "Irving",
+  "Little Elm",
   "McKinney",
   "Murphy",
   "Parker",

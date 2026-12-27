@@ -10,10 +10,13 @@ import { ProcessSteps } from "@/components/home/ProcessSteps";
 import { Statement } from "@/components/home/Statement";
 import { Ticker } from "@/components/home/Ticker";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
+import { FeatureGrid } from "@/components/patterns/FeatureGrid";
+import { Section } from "@/components/patterns/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import * as home from "@/data/home";
 import { homeSeo } from "@/data/seo/pages";
 import { caseStudyHref } from "@/lib/routes";
+import { site } from "@/lib/site";
 import { systems } from "@/lib/systems";
 import { testimonials } from "@/lib/testimonials";
 
@@ -21,7 +24,7 @@ export const metadata: Metadata = homeSeo.metadata;
 
 /**
  * Home (v4 design). Every word comes from data/home.ts; lists come from lib/.
- * Order: hero + carousel, ticker, statement, what we build, completed projects, building systems,
+ * Order: hero + carousel, ticker, statement, what we build, licensing and insurance, completed projects, building systems,
  * measurement, how a project runs, testimonial, closing band.
  */
 export default function Home() {
@@ -68,6 +71,9 @@ export default function Home() {
       </div>
       <Statement copy={home.statement} />
       <WhatWeBuild copy={home.whatWeBuild} />
+      <Section id="credentials" title={site.credentials.title}>
+        <FeatureGrid items={[...site.credentials.items]} cols={3} />
+      </Section>
       <CompletedProjects copy={home.completedProjects} />
       <BuildingSystems
         copy={{
