@@ -41,7 +41,7 @@ export const systems: BuildingSystem[] = [
     name: "Electrical & smart systems",
     short: "Electrical & smart",
     line: "Lighting, chandeliers, panels, EV charging, backup power and smart controls.",
-    lead: "Licensed electricians design, install and upgrade the power, lighting and controls that run your home, from a single chandelier to a whole-house generator.",
+    lead: "Our electricians design, install and upgrade the power, lighting and controls that run your home, from a single chandelier to a whole-house generator.",
   },
   {
     code: "P",

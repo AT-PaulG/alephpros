@@ -18,7 +18,7 @@ export const hero = {
 };
 
 export const narrative = [
-  "Most remodels go wrong in the gaps between trades: the electrician waiting on the framer, the tile setter waiting on the plumber, the homeowner waiting on everyone. AlephPros was built to close those gaps. We organize every home as five building systems (structure, surfaces, electrical, plumbing, and the property itself) and assign each to licensed specialists who work from one plan, one schedule and one budget.",
+  "Most remodels go wrong in the gaps between trades: the electrician waiting on the framer, the tile setter waiting on the plumber, the homeowner waiting on everyone. AlephPros was built to close those gaps. We organize every home as five building systems (structure, surfaces, electrical, plumbing, and the property itself) and assign each to specialists who work from one plan, one schedule and one budget.",
   "We started in electrical and architectural lighting, where precision is not optional. That discipline now runs through everything we build. Today we remodel kitchens and baths, renovate whole homes, install lighting from single chandeliers to full rooflines, and maintain the properties we've built. The goal is unchanged as we grow: be the builder North Texas homeowners trust with the whole house.",
 ];
 
@@ -26,8 +26,8 @@ export const standards = {
   title: "How we work",
   items: [
     {
-      title: "Licensed specialists",
-      body: "Every system is led by a licensed or certified tradesperson.",
+      title: "Trade specialists",
+      body: "Every system has its own trade specialist.",
     },
     {
       title: "Written scope",

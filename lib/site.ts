@@ -51,25 +51,21 @@ export const site = {
    */
   licenses: [] as License[],
   /**
-   * Insurance and licensing, worded to match what the owner said (Dec 27, 2026). Keep the limits:
-   * "up to", "depending on project size" and "most of the cities". Texas requires the license
-   * number in advertising for electrical (16 TAC 73.51), HVAC (16 TAC 75.71) and plumbing
-   * (22 TAC 367.10) work, so add each number to `licenses` above; the footer then lists them.
+   * Owner's decision (Dec 27, 2026): no license claims or numbers on the site for now; details are
+   * given on request. Keep the insurance limits: "up to" and "depending on". Before any license
+   * claim returns, add its number to `licenses` above (Texas requires it in advertising for
+   * electrical, HVAC and plumbing work: 16 TAC 73.51, 16 TAC 75.71, 22 TAC 367.10).
    */
   credentials: {
-    title: "Licensed and insured",
+    title: "Insurance and licensing",
     items: [
       {
         title: "Insurance",
         body: "We carry up to $5 million in insurance, depending on the size of the project.",
       },
       {
-        title: "City licensing",
-        body: "Our team is licensed in most of the cities we work in. Ask us about yours.",
-      },
-      {
-        title: "Licensed trades",
-        body: "A master electrician, a master plumber and a licensed HVAC contractor are available for your project.",
+        title: "Details on request",
+        body: "Ask us for license and insurance information for your project and we'll send it to you.",
       },
     ],
   },

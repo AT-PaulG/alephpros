@@ -73,7 +73,7 @@ export default function Home() {
       <Statement copy={home.statement} />
       <WhatWeBuild copy={home.whatWeBuild} />
       <Section id="credentials" title={site.credentials.title}>
-        <FeatureGrid items={[...site.credentials.items]} cols={3} />
+        <FeatureGrid items={[...site.credentials.items]} />
       </Section>
       <BrowseWork copy={home.browseWork} />
       <CompletedProjects copy={home.completedProjects} />
