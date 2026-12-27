@@ -189,6 +189,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/crystal-branch-chandelier-dining.jpg`,
+    video: "/videos/crystal-branch-chandelier-dining.mp4",
+    about:
+      "A gold branch chandelier hangs over a white dining table, lit and covered in clear crystal drops. The video starts on the light, then moves down past the flowers and candles to the built-in shelves along the wall.",
+    width: 720,
+    height: 900,
+    title: "Crystal branch chandelier in a dining room",
+    alt: "Gold branch chandelier with hanging crystal drops, lit above a white dining table with flowers and candles",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
     src: `${P}/gable-patio-cover-wood-ceiling.jpg`,
     width: 1200,
     height: 1600,
@@ -353,6 +365,18 @@ const work: GalleryPhoto[] = [
     title: "Tiling a fireplace up to the ceiling",
     alt: "Marble-look tile fireplace wall with leveling clips and scaffolding up to a tall ceiling",
     tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/curved-railings-wrapped.jpg`,
+    video: "/videos/curved-railings-wrapped.mp4",
+    about:
+      "A look across an upstairs bridge and curved railings in a home that is still being finished. The handrails and balusters are wrapped in clear plastic to protect them while the rest of the work goes on. Below, the floors are still bare.",
+    width: 720,
+    height: 1280,
+    title: "Curved railings wrapped during the work",
+    alt: "Curved upstairs railings and bridge covered in clear plastic in an unfinished two-story home",
+    tags: ["staircase"],
   },
   {
     kind: "work",
@@ -533,6 +557,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/amber-teardrop-pendant-cluster.jpg`,
+    video: "/videos/amber-teardrop-pendant-cluster.mp4",
+    about:
+      "A cluster of teardrop glass pendants hangs at staggered heights from one round gold ceiling plate. Every pendant is lit, giving a warm glow in a tall room with white crown molding.",
+    width: 720,
+    height: 1280,
+    title: "Teardrop pendant cluster, lit",
+    alt: "Cluster of glowing teardrop glass pendants hanging from a round gold ceiling plate in a tall room",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
     src: `${P}/stone-walk-in-shower.jpg`,
     video: "/videos/stone-walk-in-shower.mp4",
     about:
@@ -701,6 +737,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/gold-ring-chandelier-scaffold.jpg`,
+    video: "/videos/gold-ring-chandelier-scaffold.mp4",
+    about:
+      "A crew member leans in from yellow scaffolding to work at the top of a gold ring chandelier. The bulbs are already lit, and the light hangs from a high ceiling on a chain.",
+    width: 720,
+    height: 1280,
+    title: "Working on a gold ring chandelier",
+    alt: "Crew member on yellow scaffolding beside a lit gold ring chandelier under a high ceiling",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
     src: `${P}/glass-pendants-scaffold.jpg`,
     width: 1080,
     height: 1350,
@@ -861,6 +909,18 @@ const work: GalleryPhoto[] = [
     title: "Black tile tub surround, in progress",
     alt: "Arched tub alcove tiled in large black tile with four small niches, tub front still open",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/nine-light-entry-chandelier.jpg`,
+    video: "/videos/nine-light-entry-chandelier.mp4",
+    about:
+      "A two-tier chandelier with frosted glass shades hangs on a long chain in a tall entry. The video follows the chain up to the ceiling, past a narrow window, in a home that is still being finished.",
+    width: 720,
+    height: 1280,
+    title: "Two-tier chandelier in a tall entry",
+    alt: "Two-tier brushed metal chandelier with frosted glass shades hanging in a tall entry with a narrow window",
+    tags: ["chandelier"],
   },
   {
     kind: "work",
@@ -1030,6 +1090,18 @@ const work: GalleryPhoto[] = [
     title: "Setting large bathroom wall tile",
     alt: "Marble-look wall tile held level with red and yellow clips while it sets",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/crystal-cascade-tall-entry.jpg`,
+    video: "/videos/crystal-cascade-tall-entry.mp4",
+    about:
+      "A crystal light with long hanging strands is mounted on a high entry ceiling. The video circles below it, from gold textured walls with white crown molding to a tall arched window with leaded glass.",
+    width: 480,
+    height: 848,
+    title: "Crystal cascade light in a tall entry",
+    alt: "Crystal light with long strands on a high ceiling above gold walls and an arched leaded window",
+    tags: ["chandelier"],
   },
   {
     kind: "work",
