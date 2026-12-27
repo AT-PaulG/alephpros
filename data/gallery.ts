@@ -26,6 +26,7 @@ export type FilterId =
   | "chandelier"
   | "outdoor-lighting"
   | "cabinets"
+  | "fireplace"
   | "outdoor-kitchen"
   | "commercial";
 
@@ -53,6 +54,11 @@ export const filters: Filter[] = [
     parent: "remodel",
   },
   { id: "cabinets", label: "Cabinets and built-ins", service: "A-102" },
+  {
+    id: "fireplace",
+    label: "Fireplaces and feature walls",
+    service: "A-101",
+  },
   { id: "tile", label: "Tile work", service: "I-202" },
   {
     id: "wood-to-tile",
@@ -142,7 +148,7 @@ const work: GalleryPhoto[] = [
     height: 1280,
     title: "Black and gold accent wall with fireplace, Dallas–Fort Worth",
     alt: "Two-story black accent wall with gold trim, a TV and an electric fireplace between built-in shelves",
-    tags: ["remodel"],
+    tags: ["fireplace", "remodel"],
   },
   {
     kind: "work",
@@ -153,6 +159,15 @@ const work: GalleryPhoto[] = [
       "Gray shaker kitchen with hexagon tile backsplash, Dallas–Fort Worth",
     alt: "Gray shaker kitchen with white counters, hexagon tile backsplash and stainless appliances",
     tags: ["kitchen", "cabinets"],
+  },
+  {
+    kind: "work",
+    src: `${P}/white-stacked-stone-fireplace.jpg`,
+    width: 1046,
+    height: 1600,
+    title: "White stacked stone fireplace with dark built-ins",
+    alt: "Floor-to-ceiling white stacked stone fireplace with a dark wood mantel between dark cabinets",
+    tags: ["fireplace"],
   },
   {
     kind: "work",
@@ -200,6 +215,15 @@ const work: GalleryPhoto[] = [
     title: "Applying the finish to a wood floor",
     alt: "Crew member spreading finish across a brown oak floor with a long applicator",
     tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/blue-gold-feature-wall.jpg`,
+    width: 768,
+    height: 1024,
+    title: "Blue and gold feature wall with fireplace",
+    alt: "Tall blue feature wall with raised trim, gold accents and a linear electric fireplace",
+    tags: ["fireplace"],
   },
   {
     kind: "work",
@@ -251,6 +275,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/marble-look-fireplace-finished.jpg`,
+    width: 1170,
+    height: 1552,
+    title: "Two-story marble-look fireplace, finished",
+    alt: "Two-story marble-look tile fireplace wall with a TV and linear fireplace between dark painted walls",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/built-in-wall-shelves.jpg`,
     video: "/videos/built-in-wall-shelves.mp4",
     width: 720,
@@ -299,13 +332,23 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/corner-fireplace-stone-tile.jpg`,
+    video: "/videos/corner-fireplace-stone-tile.mp4",
+    width: 512,
+    height: 960,
+    title: "Corner fireplace in narrow stone-look tile",
+    alt: "Two-sided corner fireplace covered floor to ceiling in narrow gray stone-look tile",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/fireplace-tile-wall.jpg`,
     video: "/videos/fireplace-tile-wall.mp4",
     width: 720,
     height: 900,
     title: "Porcelain tile fireplace wall",
     alt: "Two-story fireplace wall in white porcelain tile with an electric fireplace, TV and hidden lighting",
-    tags: ["tile", "remodel"],
+    tags: ["fireplace", "tile", "remodel"],
   },
   {
     kind: "work",
@@ -343,6 +386,15 @@ const work: GalleryPhoto[] = [
     title: "Hanging a glass pendant cascade from scaffolding",
     alt: "Installer on scaffolding setting glass pendants one by one in a two-story foyer",
     tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/bronze-textured-fireplace.jpg`,
+    width: 1016,
+    height: 1600,
+    title: "Bronze textured tile fireplace",
+    alt: "Tall fireplace wall in textured bronze-brown tile above a wood-look tile floor",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
@@ -389,6 +441,15 @@ const work: GalleryPhoto[] = [
     title: "New planks meeting the dark stained floor",
     alt: "Unfinished planks woven into dark stained boards in a room with glass doors",
     tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/black-tile-tub-surround.jpg`,
+    width: 1170,
+    height: 1552,
+    title: "Black tile tub surround, in progress",
+    alt: "Arched tub alcove tiled in large black tile with four small niches, tub front still open",
+    tags: ["bathroom", "tile"],
   },
   {
     kind: "work",
@@ -439,6 +500,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/gray-ledger-stone-fireplace.jpg`,
+    width: 1201,
+    height: 1600,
+    title: "Gray stacked stone fireplace",
+    alt: "Gas fireplace set in a floor-to-ceiling wall of light gray stacked stone",
+    tags: ["fireplace"],
+  },
+  {
+    kind: "work",
     src: `${P}/kitchen-gray-cabinets-install.jpg`,
     width: 1080,
     height: 798,
@@ -483,6 +553,15 @@ const work: GalleryPhoto[] = [
     title: "Outdoor kitchen with grill, drawers and fridge, Dallas–Fort Worth",
     alt: "Rough stone outdoor kitchen with a grill, drawers, a fridge and a raised back counter",
     tags: ["outdoor-kitchen"],
+  },
+  {
+    kind: "work",
+    src: `${P}/marble-look-fireplace-tiling.jpg`,
+    width: 1170,
+    height: 1552,
+    title: "Two-story marble-look fireplace, being tiled",
+    alt: "Marble-look tile going up a two-story fireplace wall behind scaffolding",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
@@ -533,6 +612,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/wood-look-tile-fireplace.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "Wood-look tile fireplace with slate-look hearth",
+    alt: "Black arched fireplace with gray wood-look tile, a dark hearth and firewood storage on both sides",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/oak-floor-finish-coat.jpg`,
     width: 1022,
     height: 1190,
@@ -576,6 +664,15 @@ const work: GalleryPhoto[] = [
     title: "Natural wood floor, first coat",
     alt: "Light natural wood floor in a room with a white fireplace, finish still being applied",
     tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/marble-look-tub-surround.jpg`,
+    width: 1170,
+    height: 1552,
+    title: "Marble-look tub surround, in progress",
+    alt: "Arched tub alcove with gray marble-look tile and leveling clips, tub front still open",
+    tags: ["bathroom", "tile"],
   },
   {
     kind: "work",
@@ -626,6 +723,16 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/fireplace-tile-setting.jpg`,
+    video: "/videos/fireplace-tile-setting.mp4",
+    width: 524,
+    height: 960,
+    title: "Setting tile around a fireplace",
+    alt: "Fireplace being covered in light gray tile with green spacers and a level against it",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/ring-chandelier-install.jpg`,
     video: "/videos/ring-chandelier-install.mp4",
     width: 720,
@@ -673,6 +780,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/bronze-textured-tile-detail.jpg`,
+    width: 560,
+    height: 1000,
+    title: "Bronze textured tile up close",
+    alt: "Rippled bronze-brown tile catching the light",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/tall-bookcase.jpg`,
     width: 500,
     height: 1040,
@@ -715,6 +831,15 @@ const work: GalleryPhoto[] = [
     title: "Primary bathroom, tile being set",
     alt: "Bathroom walls and floor with new large tile held level by clips",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/marble-look-fireplace-scaffold.jpg`,
+    width: 1170,
+    height: 1552,
+    title: "Two-story fireplace wall at the start",
+    alt: "Scaffolding in a two-story living room as marble-look tile starts up the fireplace wall",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
