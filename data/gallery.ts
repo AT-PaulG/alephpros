@@ -663,6 +663,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/floating-hearth-tile-fireplace.jpg`,
+    video: "/videos/floating-hearth-tile-fireplace.mp4",
+    about:
+      "A wide electric fireplace with glass on the front and side, set between a tiled mantel and a floating tiled hearth. The gray stone-look tile wraps the hearth, the mantel and the wall above. A light strip is still coiled on the mantel while the work finishes.",
+    width: 720,
+    height: 1280,
+    title: "Tiled fireplace with a floating hearth",
+    alt: "Electric fireplace lit between a gray stone-look tile mantel and a floating tile hearth",
+    tags: ["fireplace", "tile", "remodel"],
+  },
+  {
+    kind: "work",
     src: `${P}/polished-marble-look-floor.jpg`,
     video: "/videos/polished-marble-look-floor.mp4",
     width: 720,
@@ -983,6 +995,18 @@ const work: GalleryPhoto[] = [
     title: "Curved staircase with dark wall paneling",
     alt: "Curved staircase with dark gray paneled walls and gold wall lights",
     tags: ["staircase", "remodel"],
+  },
+  {
+    kind: "work",
+    src: `${P}/fireplace-wall-ready-for-tile.jpg`,
+    video: "/videos/fireplace-wall-ready-for-tile.mp4",
+    about:
+      "A tall fireplace wall before the tile goes on. Cement board covers the wall and the mantel, and the floating hearth below is built and boarded, with the wiring for the electric fireplace already in the gap between them.",
+    width: 720,
+    height: 1280,
+    title: "Fireplace wall boarded and ready for tile",
+    alt: "Fireplace wall, mantel and floating hearth covered in cement board before tiling",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
@@ -1632,6 +1656,15 @@ const work: GalleryPhoto[] = [
     title: "Primary bathroom, tile being set",
     alt: "Bathroom walls and floor with new large tile held level by clips",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/fireplace-backer-board-wall.jpg`,
+    width: 1116,
+    height: 1600,
+    title: "Two-story fireplace wall before tile",
+    alt: "Two-story fireplace wall in cement board with a mantel shelf and floating hearth between four windows",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
