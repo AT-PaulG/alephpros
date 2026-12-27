@@ -22,6 +22,7 @@ export type FilterId =
   | "wood-to-tile"
   | "carpet-to-tile"
   | "wood-floor"
+  | "painting"
   | "electrical"
   | "chandelier"
   | "outdoor-lighting"
@@ -76,6 +77,7 @@ export const filters: Filter[] = [
     parent: "tile",
   },
   { id: "wood-floor", label: "Wood flooring", service: "I-201" },
+  { id: "painting", label: "Painting", service: "I-101" },
   { id: "electrical", label: "Electrical work", service: "E-301" },
   {
     id: "chandelier",
@@ -191,6 +193,15 @@ const work: GalleryPhoto[] = [
     title: "Hanging crystals on a wall sconce",
     alt: "Installer in white gloves hanging glass crystals on a black and gold wall sconce",
     tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/spray-painting-two-story-room.jpg`,
+    width: 802,
+    height: 1069,
+    title: "Spray painting a two-story room",
+    alt: "Painter in a mask spraying the wall of a tall room from orange scaffolding, with windows and floors covered",
+    tags: ["painting"],
   },
   {
     kind: "work",
@@ -315,6 +326,16 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/fireplace-tile-floor-to-ceiling.jpg`,
+    video: "/videos/fireplace-tile-floor-to-ceiling.mp4",
+    width: 720,
+    height: 1280,
+    title: "Tiling a fireplace up to the ceiling",
+    alt: "Marble-look tile fireplace wall with leveling clips and scaffolding up to a tall ceiling",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/tile-leveling-clips.jpg`,
     video: "/videos/tile-leveling-clips.mp4",
     width: 720,
@@ -436,6 +457,15 @@ const work: GalleryPhoto[] = [
     title: "Three-tier crystal chandelier in a tall entry",
     alt: "Three-tier gold and crystal chandelier in front of a tall entry window",
     tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/painting-room-corner.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "Cutting in a corner by hand",
+    alt: "Painter brushing the corner of a cream textured wall with the floor and furniture covered in plastic",
+    tags: ["painting"],
   },
   {
     kind: "work",
@@ -564,6 +594,16 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/kitchen-countertops-going-in.jpg`,
+    video: "/videos/kitchen-countertops-going-in.mp4",
+    width: 720,
+    height: 1280,
+    title: "New countertops, in progress",
+    alt: "White marble-look countertops on a kitchen island and cream cabinets with the floor protected",
+    tags: ["kitchen"],
+  },
+  {
+    kind: "work",
     src: `${P}/white-panel-staircase.jpg`,
     width: 1277,
     height: 1600,
@@ -682,6 +722,16 @@ const work: GalleryPhoto[] = [
     title: "Black marble-look winding stairs from above",
     alt: "Winding black marble-look stairs with a glass rail beside tall windows, seen from above",
     tags: ["staircase", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/fireplace-tile-leveling-scaffold.jpg`,
+    video: "/videos/fireplace-tile-leveling-scaffold.mp4",
+    width: 720,
+    height: 1280,
+    title: "Setting fireplace tile from scaffolding",
+    alt: "Installer kneeling on yellow scaffolding setting marble-look tile above a black fireplace",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
@@ -806,6 +856,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/spray-painting-high-wall.jpg`,
+    width: 802,
+    height: 1069,
+    title: "Spraying the wall up to the crown molding",
+    alt: "Painter on orange scaffolding spraying a high wall below white crown molding",
+    tags: ["painting"],
+  },
+  {
+    kind: "work",
     src: `${P}/gold-diagonal-stair-wall.jpg`,
     width: 736,
     height: 920,
@@ -924,6 +983,15 @@ const work: GalleryPhoto[] = [
     title: "Geometric trim stair wall, in progress",
     alt: "Stairwell walls covered in raised geometric trim, painted with the stairs protected",
     tags: ["staircase"],
+  },
+  {
+    kind: "work",
+    src: `${P}/tile-up-to-crown-molding.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "Fitting tile up to the crown molding",
+    alt: "Installer on yellow scaffolding working on white wall tile beside white crown molding",
+    tags: ["fireplace", "tile"],
   },
   {
     kind: "work",
