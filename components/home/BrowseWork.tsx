@@ -4,8 +4,9 @@ import { Section } from "@/components/patterns/Section";
 import { IdeaTag } from "@/components/ui/IdeaTag";
 import { filters } from "@/data/gallery";
 import type { browseWork } from "@/data/home";
+import { filterHref } from "@/lib/gallery";
 
-/** Photo tiles, one per type of work; each opens /projects on that filter. */
+/** Photo tiles, one per type of work; each opens its page, or /projects on that filter. */
 export function BrowseWork({ copy }: { copy: typeof browseWork }) {
   return (
     <Section id="find-your-project" title={copy.title} lead={copy.lead}>
@@ -13,7 +14,7 @@ export function BrowseWork({ copy }: { copy: typeof browseWork }) {
         {copy.items.map((it) => (
           <li key={it.filter}>
             <Link
-              href={`/projects#${it.filter}`}
+              href={filterHref(it.filter)}
               className="group relative block aspect-[4/5] overflow-hidden bg-concrete"
             >
               <Image

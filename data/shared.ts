@@ -85,6 +85,11 @@ export const footer = {
           label: "Tenant finish-out",
           href: "/services/commercial-interiors/tenant-finish-out",
         },
+        { label: "Outdoor kitchens", href: "/projects/outdoor-kitchens" },
+        {
+          label: "Patios & patio covers",
+          href: "/projects/patios-patio-covers",
+        },
       ],
     },
     {
@@ -92,6 +97,15 @@ export const footer = {
       links: [
         { label: "Painting", href: "/services/painting" },
         { label: "Tile, flooring & finishes", href: "/services/tile-flooring" },
+        { label: "Staircases & stair walls", href: "/projects/staircases" },
+        {
+          label: "Fireplaces & feature walls",
+          href: "/projects/fireplaces-feature-walls",
+        },
+        {
+          label: "Cabinets & built-ins",
+          href: "/projects/cabinets-built-ins",
+        },
       ],
     },
     {

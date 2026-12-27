@@ -67,7 +67,8 @@ unknown code in `data/home.ts` fails the build.
 
 **Project photos.** `/projects` is a filterable photo feed from `data/gallery.ts`. To add a job photo,
 put the original in `assets/photos/`, run `node scripts/watermark.mjs`, and add an entry to `work`
-in that file. Stock photos can come out as our own replace them.
+in that file. The type-of-work pages (`data/project-types.ts`) and the sitemap pick it up. For a video, run
+`node scripts/clip.mjs` and add `about` (what the video shows) to give it its own page. Stock photos can come out as our own replace them.
 
 **Phone number.** Never print it as plain text: use `components/ui/PhoneLinks.tsx`, or a link to
 `site.phone.href` (call) or `site.phone.sms` (text).

@@ -7,11 +7,20 @@ import {
   index as systemsIndex,
   seo as systemsSeo,
 } from "@/data/building-systems";
+import type { GalleryPhoto } from "@/data/gallery";
 import { hub, seo as hwbSeo } from "@/data/how-we-build";
 import { docs } from "@/data/legal";
 import { catalog, seo as storeSeo } from "@/data/lighting-store";
+import type { ProjectType } from "@/data/project-types";
 import { index as projectsIndex, seo as projectsSeo } from "@/data/projects";
 import { template as cityT, featured, fill } from "@/data/service-areas";
+import {
+  photosOfType,
+  typeHref,
+  typeOfPhoto,
+  type VideoPhoto,
+  videoHref,
+} from "@/lib/gallery";
 import type { Discipline } from "@/lib/howWeBuild";
 import type { Product } from "@/lib/products";
 import { coverPhoto, type Project } from "@/lib/projects";
@@ -35,15 +44,18 @@ import {
   createNoIndexSeo,
   createPageSeo,
   fitTitle,
+  imageSchema,
   type JsonLd,
   type PageSeo,
   serviceSchema,
+  videoSchema,
 } from "./builders";
 import { abs } from "./site";
 
 const home = { name: "Home", path: "/" };
 const systemsCrumb = { name: systemsIndex.title, path: systemsSeo.path };
 const DFW = "Dallas–Fort Worth";
+const size = (p: GalleryPhoto) => ({ width: p.width, height: p.height });
 
 export function systemSeo(sys: BuildingSystem): PageSeo {
   const path = systemHref(sys);
@@ -154,6 +166,49 @@ export function projectSeo(p: Project): PageSeo {
           : {}),
       },
     ],
+  });
+}
+
+/** One type of work: our own photos and videos of it (data/project-types.ts). */
+export function projectTypeSeo(t: ProjectType): PageSeo {
+  const path = typeHref(t);
+  const photos = photosOfType(t);
+  const cover = photos.find((p) => !p.video) ?? photos[0];
+  return createPageSeo({
+    name: t.name,
+    title: t.title,
+    description: t.description,
+    path,
+    pageType: "CollectionPage",
+    image: { path: cover.src, alt: cover.alt, ...size(cover) },
+    breadcrumbs: [
+      home,
+      { name: projectsIndex.title, path: projectsSeo.path },
+      { name: t.name, path },
+    ],
+    structuredData: photos.map(imageSchema),
+  });
+}
+
+/** One job video on its own page. */
+export function videoSeo(p: VideoPhoto): PageSeo {
+  const path = videoHref(p);
+  const type = typeOfPhoto(p);
+  return createPageSeo({
+    name: p.title,
+    title: fitTitle(p.title, " | AlephPros video"),
+    description: p.about,
+    path,
+    openGraphType: "video.other",
+    image: { path: p.src, alt: p.alt, ...size(p) },
+    video: { path: p.video, ...size(p) },
+    breadcrumbs: [
+      home,
+      { name: projectsIndex.title, path: projectsSeo.path },
+      ...(type ? [{ name: type.name, path: typeHref(type) }] : []),
+      { name: p.title, path },
+    ],
+    structuredData: [videoSchema(p), imageSchema(p)],
   });
 }
 

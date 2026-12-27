@@ -9,9 +9,11 @@ import { seo as homeSeoData } from "@/data/home";
 import { hub, seo as hwbSeo } from "@/data/how-we-build";
 import { catalog, seo as storeSeo } from "@/data/lighting-store";
 import { index as projectsIndex, seo as projectsSeo } from "@/data/projects";
+import { work } from "@/lib/gallery";
 import {
   businessSchema,
   createPageSeo,
+  imageSchema,
   type PageSeo,
   websiteSchema,
 } from "./builders";
@@ -51,6 +53,7 @@ export const projectsSeoPage: PageSeo = createPageSeo({
   path: projectsSeo.path,
   pageType: "CollectionPage",
   breadcrumbs: [home, { name: projectsIndex.title, path: projectsSeo.path }],
+  structuredData: work.map(imageSchema),
 });
 
 export const lightingStoreSeo: PageSeo = createPageSeo({

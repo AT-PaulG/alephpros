@@ -9,9 +9,11 @@ import { IndexRows } from "@/components/patterns/IndexRows";
 import { CardGrid, MediaCard } from "@/components/patterns/MediaCard";
 import { PageSkeleton } from "@/components/patterns/PageSkeleton";
 import { Section } from "@/components/patterns/Section";
+import { ProjectTypePage } from "@/components/projects/ProjectTypePage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getProjectType, projectTypes } from "@/data/project-types";
 import { detail, draft, index, seo } from "@/data/projects";
-import { projectSeo } from "@/data/seo/templates";
+import { projectSeo, projectTypeSeo } from "@/data/seo/templates";
 import { band, closingTitle, cta } from "@/data/shared";
 import { getProduct } from "@/lib/products";
 import {
@@ -36,15 +38,18 @@ const find = (slug: string): Project | undefined =>
  * param; drafts return 404 in production builds.
  */
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return [...projectTypes, ...projects].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = find((await params).slug);
+  const { slug } = await params;
+  const type = getProjectType(slug);
+  if (type) return projectTypeSeo(type).metadata;
+  const p = find(slug);
   return p ? projectSeo(p).metadata : {};
 }
 
-/** /projects/[slug]: one project, on the shared slug template (components/patterns/DetailLayout). */
+/** /projects/[slug]: a type of work (data/project-types.ts), or one project, on the shared slug template (components/patterns/DetailLayout). */
 /**
  * Reads `params` inside <Suspense> (Cache Components): prerendered slugs are complete in the
  * static HTML; any other URL shows the skeleton and then the 404.
@@ -58,7 +63,10 @@ export default function ProjectPage({ params }: Props) {
 }
 
 async function ProjectPageBody({ params }: Props) {
-  const p = find((await params).slug);
+  const { slug } = await params;
+  const type = getProjectType(slug);
+  if (type) return <ProjectTypePage type={type} />;
+  const p = find(slug);
   if (!p) notFound();
 
   const facts: [string, string][] = [

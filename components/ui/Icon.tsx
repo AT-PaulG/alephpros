@@ -19,6 +19,7 @@ import {
   MessageSquareText,
   PanelLeft,
   Phone,
+  Play,
   Search,
   X,
 } from "lucide-react";
@@ -62,6 +63,7 @@ const icons = {
   quote: Calculator,
   visit: CalendarDays,
   phone: Phone,
+  play: Play,
   text: MessageSquareText,
 } satisfies Record<string, IconComponent>;
 

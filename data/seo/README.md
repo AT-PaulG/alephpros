@@ -21,6 +21,8 @@ X cards with the share image, and JSON-LD rendered by `components/seo/JsonLd`.
 | City page | `Service` for that city's featured service, area served = that city |
 | Store fixture | `Product` with an `Offer` (fixed price) or `AggregateOffer` (from price) |
 | Case study (published only) | `CreativeWork` made by the business, about its main service |
+| Projects and its type-of-work pages | An `ImageObject` per job photo, credited to AlephPros. Never for stock photos |
+| Video page | `VideoObject` with the real publish date and length (`data/videos.json`) |
 | Every page | `WebPage` (or `CollectionPage` / `AboutPage` / `ContactPage` / `ItemPage`) + `BreadcrumbList` matching the on-page breadcrumb |
 
 ## Rules
@@ -36,6 +38,15 @@ X cards with the share image, and JSON-LD rendered by `components/seo/JsonLd`.
    (`data/service-areas.ts › featured`); their "recent work" is chosen by service, not by city.
 4. **Real dates only.** Bump `CONTENT` (or a page's own date) in `registry.ts` when content
    changes; projects use the month they were completed.
+
+## Photos and videos in Google
+
+- **Photos.** `next/image` gets `overrideSrc` so the page, the sitemap and the structured data all
+  name the same file. Without it Google sees the resized `/_next/image` address instead.
+- **Videos.** Google lists a video only from a page that is about that one video, so a video gets a page
+  when its entry in `data/gallery.ts` has `about`. The page, the video sitemap and `VideoObject` follow.
+  `published` in `data/videos.json` is when the video first went on this site; never invent one.
+- Bump `PHOTOS` in `registry.ts` when photos or videos are added.
 
 ## Photos and case studies
 

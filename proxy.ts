@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { docs } from "@/data/legal";
+import { projectTypes } from "@/data/project-types";
+import { typeHref, videoHref, videoPages } from "@/lib/gallery";
 import { disciplines } from "@/lib/howWeBuild";
 import { products } from "@/lib/products";
 import { projects } from "@/lib/projects";
@@ -32,6 +34,8 @@ const known = new Set<string>([
   ...services.map(serviceHref),
   ...services.flatMap((s) => (s.subs ?? []).map((x) => subHref(s, x))),
   ...projects.filter((p) => p.publish || dev).map(projectHref),
+  ...projectTypes.map(typeHref),
+  ...videoPages.map(videoHref),
   ...products.map(productHref),
   ...disciplines.map((d) => disciplineHref(d.slug)),
   ...serviceAreas.map(cityHref),

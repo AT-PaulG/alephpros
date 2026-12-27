@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { GalleryPhoto } from "@/data/gallery";
+import { type VideoPhoto, videoHref, videoInfo } from "@/lib/gallery";
 import { codeLink } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { abs, areaServed, ids, openingHours, sameAs, seoSite } from "./site";
@@ -27,7 +29,9 @@ type Options = {
   follow?: boolean;
   /** schema.org page type: WebPage, CollectionPage, ContactPage, AboutPage, ItemPage… */
   pageType?: string;
-  openGraphType?: "website" | "article";
+  openGraphType?: "website" | "article" | "video.other";
+  /** Video file the page is about, for share cards. */
+  video?: { path: string; width: number; height: number };
   breadcrumbs?: Crumb[];
   /** Extra schema.org objects (Service, Product, the business…). */
   structuredData?: JsonLd[];
@@ -152,6 +156,50 @@ export function serviceSchema(o: {
   };
 }
 
+/**
+ * One of our own job photos, credited to AlephPros. Never pass a stock photo ("idea"): those belong
+ * to their photographers. Outdoor kitchens are built with a subcontractor who may have taken the
+ * photos, so they carry the credit but no copyright claim.
+ */
+export function imageSchema(p: GalleryPhoto): JsonLd {
+  if (p.kind !== "work") throw new Error(`imageSchema: ${p.src} isn't ours`);
+  const ours = !p.tags.includes("outdoor-kitchen");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: abs(p.src),
+    name: p.title,
+    description: p.alt,
+    width: p.width,
+    height: p.height,
+    creditText: site.name,
+    ...(ours && {
+      creator: { "@type": "Organization", name: site.name, url: site.url },
+      copyrightNotice: `© ${site.name}`,
+    }),
+  };
+}
+
+/** A job video on its own page. The date and length are the real ones (data/videos.json). */
+export function videoSchema(p: VideoPhoto): JsonLd {
+  const { seconds, published } = videoInfo(p);
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: p.title,
+    description: p.about,
+    thumbnailUrl: [abs(p.src)],
+    uploadDate: published,
+    duration: `PT${Math.max(1, Math.round(seconds))}S`,
+    contentUrl: abs(p.video),
+    width: p.width,
+    height: p.height,
+    inLanguage: seoSite.language,
+    mainEntityOfPage: abs(videoHref(p)),
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+  };
+}
+
 export function createPageSeo(o: Options): PageSeo {
   const index = o.index ?? true;
   const follow = o.follow ?? index;
@@ -196,6 +244,16 @@ export function createPageSeo(o: Options): PageSeo {
       title: o.title,
       description,
       images,
+      ...(o.video && {
+        videos: [
+          {
+            url: abs(o.video.path),
+            type: "video/mp4",
+            width: o.video.width,
+            height: o.video.height,
+          },
+        ],
+      }),
     },
     twitter: {
       card: "summary_large_image",

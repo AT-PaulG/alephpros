@@ -13,6 +13,7 @@ import {
   gallery,
   inFilter,
 } from "@/data/gallery";
+import { hasPage, videoHref } from "@/lib/gallery";
 import { estimateHref } from "@/lib/routes";
 import { site } from "@/lib/site";
 
@@ -176,6 +177,7 @@ function PhotoCard({
       ) : (
         <Image
           src={photo.src}
+          overrideSrc={photo.src}
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
@@ -194,7 +196,15 @@ function PhotoCard({
             {work ? copy.work : copy.idea}
           </span>
         </p>
-        <h3 className="t-h3 mt-3">{photo.title}</h3>
+        <h3 className="t-h3 mt-3">
+          {hasPage(photo) ? (
+            <Link href={videoHref(photo)} className="hover:underline">
+              {photo.title}
+            </Link>
+          ) : (
+            photo.title
+          )}
+        </h3>
         {photo.by && (
           <p className="mt-1 text-[12px] text-muted">
             {copy.photoBy}{" "}
