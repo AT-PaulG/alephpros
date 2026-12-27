@@ -132,6 +132,16 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/black-gold-accent-wall.jpg`,
+    video: "/videos/black-gold-accent-wall.mp4",
+    width: 720,
+    height: 1280,
+    title: "Black and gold accent wall with fireplace, Dallas–Fort Worth",
+    alt: "Two-story black accent wall with gold trim, a TV and an electric fireplace between built-in shelves",
+    tags: ["remodel"],
+  },
+  {
+    kind: "work",
     src: `${P}/ring-chandelier-wylie.jpg`,
     width: 1080,
     height: 1350,
@@ -146,6 +156,16 @@ const work: GalleryPhoto[] = [
     height: 896,
     title: "Primary bathroom, new wall and floor tile",
     alt: "Primary bathroom with large marble-look tile on the walls and floor, lights on",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/bathroom-led-mirror.jpg`,
+    video: "/videos/bathroom-led-mirror.mp4",
+    width: 720,
+    height: 1280,
+    title: "Marble-look bathroom with lighted mirror, Dallas–Fort Worth",
+    alt: "Bathroom with marble-look tile walls and floor, a lighted mirror, white vanity and glass shower",
     tags: ["bathroom", "tile"],
   },
   {
