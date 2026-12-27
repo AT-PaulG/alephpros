@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { FeedVideo } from "@/components/projects/FeedVideo";
 import { Icon } from "@/components/ui/Icon";
 import {
   copy,
@@ -170,17 +171,21 @@ function PhotoCard({
   const work = photo.kind === "work";
   return (
     <article className="-mx-6 border-concrete border-y bg-plaster sm:mx-0 sm:border">
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        sizes="(min-width: 1024px) 680px, 100vw"
-        preload={eager}
-        draggable={false}
-        className="block max-h-[85svh] w-full object-cover"
-        style={{ objectPosition: photo.position ?? "50% 50%" }}
-      />
+      {photo.video ? (
+        <FeedVideo photo={photo} />
+      ) : (
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          sizes="(min-width: 1024px) 680px, 100vw"
+          preload={eager}
+          draggable={false}
+          className="block max-h-[85svh] w-full object-cover"
+          style={{ objectPosition: photo.position ?? "50% 50%" }}
+        />
+      )}
       <div className="p-5">
         <p className="t-caption">
           <span

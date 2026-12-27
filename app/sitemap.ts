@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { gallery } from "@/data/gallery";
 import { registry } from "@/data/seo/registry";
 import { abs } from "@/data/seo/site";
 
@@ -10,5 +11,12 @@ import { abs } from "@/data/seo/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return registry()
     .filter((e) => e.seo.index)
-    .map((e) => ({ url: abs(e.seo.path), lastModified: e.lastModified }));
+    .map((e) => ({
+      url: abs(e.seo.path),
+      lastModified: e.lastModified,
+      // Our own job photos, so Google Images finds them.
+      ...(e.seo.path === "/projects" && {
+        images: gallery.filter((p) => p.kind === "work").map((p) => abs(p.src)),
+      }),
+    }));
 }

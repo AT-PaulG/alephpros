@@ -54,6 +54,7 @@ public/images/       projects/ = AlephPros jobs, watermarked. ideas/ = free stoc
                      "Design idea" and never watermarked (sources in data/ideas.ts). No renders.
 assets/photos/       Clean originals of our job photos (not served). `node scripts/watermark.mjs`
                      writes the watermarked copies.
+public/videos/       Our job videos, silent, made with `node scripts/clip.mjs` (needs ffmpeg).
 public/fonts/        Mayak logo font, 4 weights (licensed; keep this repo private).
 docs/                ARCHITECTURE.md: page tree, slug pages, adding a page.
 ```
