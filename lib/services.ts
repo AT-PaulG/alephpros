@@ -18,6 +18,8 @@ export type SubService = {
   lead: string;
   includes: string[];
   estimator?: EstimatorKind;
+  /** Common questions, shown on the page. Facts only: permits, licensing rules, how it works. */
+  faqs?: Item[];
   /** Optional extra block rendered by the sub-service template. */
   extra?: "teens";
 };
@@ -39,6 +41,8 @@ export type Service = {
   offerings: Item[];
   lists?: { heading: string; items: string[] }[];
   subs?: SubService[];
+  /** Common questions, shown on the page. Facts only: permits, licensing rules, how it works. */
+  faqs?: Item[];
   /** Options for the request form on this page. */
   form?: { label: string; options: string[] }[];
   /** Related service codes. */
@@ -48,6 +52,129 @@ export type Service = {
 
 export const services: Service[] = [
   /* ---------------- A — Structural & building systems ---------------- */
+  // Core focus (owner, Dec 2026): residential ground-up, remodeling and commercial interiors.
+  // No commercial shell or ground-up work: don't add it back.
+  {
+    slug: "new-home-construction",
+    code: "A-201",
+    system: "A",
+    name: "New home construction",
+    short: "New houses, rebuilds and guest houses, from the slab up.",
+    lead: "We build new homes across Dallas–Fort Worth from the slab up, with one builder responsible for the site, the structure, every trade and the final inspection.",
+    priced: "on site",
+    offerings: [
+      {
+        title: "Preconstruction",
+        body: "Lot review, plans, engineering and a written budget before any ground is broken.",
+      },
+      {
+        title: "Site & foundation",
+        body: "Clearing, grading, utilities and a foundation engineered for North Texas clay.",
+      },
+      {
+        title: "Structure & envelope",
+        body: "Framing, roof, windows and exterior, inspected before the walls close.",
+      },
+      {
+        title: "Systems & finishes",
+        body: "Electrical, plumbing, HVAC, paint, tile and trim on the same schedule.",
+      },
+    ],
+    subs: [
+      {
+        slug: "build-on-your-lot",
+        code: "A-202",
+        name: "Build on your lot",
+        short: "You own the land; we build the house.",
+        lead: "You own the land and we build the house: lot review, plans, permits, foundation, framing and finishes under one contract.",
+        includes: [
+          "Lot, setback and utility review",
+          "Plan and engineering coordination",
+          "Permits and inspections",
+          "Clearing, grading and foundation",
+          "Framing, roof and exterior",
+          "Electrical, plumbing, HVAC and finishes",
+        ],
+        faqs: [
+          {
+            title: "Do I need finished plans first?",
+            body: "No. Bring a survey and an idea of size, and we coordinate the plans and engineering. If you already have drawings, we price from those.",
+          },
+          {
+            title: "What should I check before buying a lot?",
+            body: "Zoning, setbacks, easements, deed restrictions, flood zone, and whether water, sewer and power reach the property line. We review these with you before you commit to a plan.",
+          },
+        ],
+      },
+      {
+        slug: "teardown-rebuild",
+        code: "A-203",
+        name: "Teardown & rebuild",
+        short: "An old house out, a new one in the same place.",
+        lead: "When a house costs more to fix than to replace, we take it down and build a new one on the lot you already own.",
+        includes: [
+          "Remodel or rebuild comparison",
+          "Demolition permit and utility disconnects",
+          "Demolition and haul-off",
+          "New foundation and framing",
+          "Systems and finishes",
+          "Final inspection and walkthrough",
+        ],
+        faqs: [
+          {
+            title: "Is it better to remodel or rebuild?",
+            body: "It depends on the foundation, the structure and how much of the layout you want to change. We look at the house first and price both when both make sense.",
+          },
+        ],
+      },
+      {
+        slug: "guest-houses",
+        code: "A-204",
+        name: "Guest houses & garage apartments",
+        short: "A second building on the lot you have.",
+        lead: "Detached guest houses, garage apartments and backyard offices, built to the same standard as the main house where zoning allows.",
+        includes: [
+          "Zoning and HOA check",
+          "Plans and engineering",
+          "Foundation and framing",
+          "Utility connections",
+          "Kitchen, bath and finishes",
+          "Permits and inspections",
+        ],
+        faqs: [
+          {
+            title: "Can I build a second unit on my lot?",
+            body: "Rules differ by city and by zoning district, and an HOA can add its own. We check both before drawing anything.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        title: "Does a builder need a state license in Texas?",
+        body: "Texas does not license general contractors or home builders at the state level. Cities such as Dallas, Frisco and McKinney require contractors to register before pulling permits, and electricians, plumbers and HVAC contractors hold state licenses.",
+      },
+      {
+        title: "Who handles permits and inspections?",
+        body: "We do. The city reviews the plans, then inspects the work at set stages, and the walls stay open until rough-in passes.",
+      },
+      {
+        title: "How is a new home priced?",
+        body: "After a site visit. We review the lot and the plans, then give you a written, itemized price. Changes are priced and approved before they are built.",
+      },
+      {
+        title: "Do you build custom homes?",
+        body: "Yes, from your plans or ones we coordinate with you. We also build straightforward new houses, rebuilds and guest houses, so a project doesn't have to be a luxury custom home to be a fit.",
+      },
+    ],
+    form: [
+      {
+        label: "Do you own the lot?",
+        options: ["Yes", "Under contract", "Still looking"],
+      },
+    ],
+    related: ["A-101", "A-105", "A-301"],
+  },
   {
     slug: "remodeling-renovation",
     code: "A-101",
@@ -159,7 +286,186 @@ export const services: Service[] = [
         options: ["Under $25K", "$25K–$100K", "$100K–$250K", "$250K+"],
       },
     ],
-    related: ["I-101", "I-201", "E-101"],
+    related: ["A-201", "A-301", "I-101", "I-201"],
+  },
+  {
+    slug: "commercial-interiors",
+    code: "A-301",
+    system: "A",
+    name: "Commercial interiors",
+    short: "Offices, shops and restaurants built out and updated inside.",
+    lead: "We build out and update the inside of commercial space across Dallas–Fort Worth: walls, ceilings, kitchens, restrooms, tile, lighting and paint, run by one contractor on one schedule.",
+    priced: "on site",
+    offerings: [
+      {
+        title: "Layout & walls",
+        body: "Framing, drywall, doors, glass and ceilings, planned around how the space will be used.",
+      },
+      {
+        title: "Kitchens & restrooms",
+        body: "Break rooms, café and restaurant kitchens, and restrooms, from rough-in to fixtures.",
+      },
+      {
+        title: "Tile, floors & paint",
+        body: "Floors, walls and millwork finished on surfaces we level and prepare first.",
+      },
+      {
+        title: "Lighting & power",
+        body: "Fixtures, outlets, circuits and controls placed for the people working there.",
+      },
+    ],
+    subs: [
+      {
+        slug: "tenant-finish-out",
+        code: "A-302",
+        name: "Tenant finish-out",
+        short: "Leased space turned into a working office, shop or café.",
+        lead: "The inside of a leased suite built out for your business: walls, ceilings, power, plumbing, floors and finishes, inside a building that is already standing.",
+        includes: [
+          "Suite walk and landlord requirements",
+          "Demolition of the old layout",
+          "Walls, ceilings and doors",
+          "Electrical and plumbing",
+          "Flooring, tile, paint and millwork",
+          "Punch list and handover",
+        ],
+        faqs: [
+          {
+            title: "What is a tenant finish-out?",
+            body: "The interior work that turns leased space into a working office, shop or restaurant. It is also called a tenant improvement or an interior build-out.",
+          },
+          {
+            title: "Can the landlord pay for part of it?",
+            body: "Many leases include a tenant improvement allowance. Send us the work letter from your lease and we price the scope against it.",
+          },
+          {
+            title: "When should I bring in the contractor?",
+            body: "Before you sign the lease, if you can. A walk of the suite shows what the power, plumbing and HVAC can already carry, and what you would be paying to add.",
+          },
+        ],
+      },
+      {
+        slug: "commercial-remodeling",
+        code: "A-303",
+        name: "Commercial remodeling",
+        short: "Offices, shops and common areas updated in phases.",
+        lead: "Offices, shops, restaurants and common areas remodeled inside, in phases, so business can carry on around the work.",
+        includes: [
+          "Phasing plan around your hours",
+          "Demolition and dust control",
+          "New layouts and partitions",
+          "Ceilings and lighting",
+          "Floors, tile and paint",
+          "Millwork, counters and reception areas",
+        ],
+        faqs: [
+          {
+            title: "Can we stay open during the work?",
+            body: "Often, yes. We phase the work area by area and schedule the loud or dusty parts outside your busy hours where the building allows it.",
+          },
+        ],
+      },
+      {
+        slug: "kitchens-restrooms",
+        code: "A-304",
+        name: "Commercial kitchens & restrooms",
+        short: "Break rooms, café kitchens and restrooms.",
+        lead: "Break rooms, café and restaurant kitchens, and restrooms rebuilt with the plumbing, power, tile and fixtures planned together.",
+        includes: [
+          "Layout and fixture plan",
+          "Plumbing and electrical rough-in",
+          "Washable wall and ceiling finishes",
+          "Floor and wall tile",
+          "Counters, cabinets and partitions",
+          "Fixtures and lighting",
+        ],
+        faqs: [
+          {
+            title: "Do restaurant kitchens have extra rules?",
+            body: "Yes. The city's health and fire reviews can affect finishes, sinks, grease handling and exhaust. Share what you plan to cook early, because it changes the scope.",
+          },
+        ],
+      },
+      {
+        slug: "tile-flooring",
+        code: "A-305",
+        name: "Commercial tile & flooring",
+        short: "Lobbies, restrooms, shops and dining rooms.",
+        lead: "Tile, stone and vinyl floors and walls for lobbies, restrooms, shops and dining rooms, laid on a level, prepared base.",
+        includes: [
+          "Old floor removal and haul-off",
+          "Leveling and moisture checks",
+          "Porcelain, ceramic and large-format tile",
+          "Luxury vinyl plank and tile",
+          "Wall tile and backsplashes",
+          "Transitions, grout and sealing",
+        ],
+        faqs: [
+          {
+            title: "Can floors be replaced after hours?",
+            body: "Often, yes, one area at a time. Tile needs time to set before people walk on it, so we plan each area around your opening hours.",
+          },
+        ],
+      },
+    ],
+    lists: [
+      {
+        heading: "Spaces we work in",
+        items: [
+          "Offices",
+          "Retail shops",
+          "Restaurants and cafés",
+          "Lobbies and common areas",
+        ],
+      },
+      {
+        heading: "Who we work with",
+        items: [
+          "Business owners",
+          "Landlords and property managers",
+          "Property investors",
+        ],
+      },
+      {
+        heading: "Ways to start",
+        items: [
+          "A lease and an empty suite",
+          "A space that needs updating",
+          "Finished drawings to price",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        title: "Do you build commercial buildings from the ground up?",
+        body: "No. Our commercial work is interiors: the space inside a building that already stands. Our ground-up work is residential.",
+      },
+      {
+        title: "Does interior work need a permit?",
+        body: "Some of it does. Moving walls or changing electrical and plumbing usually needs a city permit; paint and similar finish work usually doesn't. We tell you which applies before we price the job.",
+      },
+      {
+        title: "Does my project need an accessibility review?",
+        body: "In Texas, commercial projects with an estimated cost of $50,000 or more are generally registered with the state (TDLR) for an accessibility plan review and inspection.",
+      },
+      {
+        title: "What do you need to price a project?",
+        body: "The address, the size, what the space will be used for and your target opening date are enough for a first walk. Bring drawings if you have them.",
+      },
+    ],
+    form: [
+      {
+        label: "Project",
+        options: [
+          "Tenant finish-out",
+          "Interior remodel",
+          "Kitchen or restroom",
+          "Tile or flooring",
+          "Not sure yet",
+        ],
+      },
+    ],
+    related: ["A-201", "I-201", "E-301", "P-101"],
   },
 
   /* ---------------- I — Surface systems ---------------- */

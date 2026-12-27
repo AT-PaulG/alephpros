@@ -114,6 +114,13 @@
     display: flex;
     flex: 1;
     justify-content: center;
+    gap: 18px;
+    white-space: nowrap;
+  }
+}
+
+@media (width >= 80rem) {
+  .nav__links {
     gap: 28px;
   }
 }
@@ -132,11 +139,27 @@
   text-underline-offset: 6px;
 }
 
-.nav__actions {
-  display: none;
+/* Mobile: only a call button beside Menu. Desktop: the number and the CTA. */
+@media (width < 64rem) {
+  .nav__actions {
+    margin-left: auto;
+  }
+  .nav__menu {
+    margin-left: 0;
+  }
+  .nav__phone {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--graphite);
+    border-radius: 2px;
+  }
+  .nav__phone > span:not(.sr-only),
+  .nav__cta {
+    display: none;
+  }
 }
 
-/* Phone and CTA: desktop only (mobile design shows logo + Menu). */
 @media (width >= 64rem) {
   .nav__actions {
     display: flex;
@@ -154,21 +177,36 @@
   color: var(--ink);
 }
 
-/* The number is shown; the icon is for small layouts if the actions ever return there. */
-.nav__phone .icon {
-  display: none;
+/* Small laptops: no room for the number beside the links and the button. */
+@media (64rem <= width < 80rem) {
+  .nav__phone {
+    display: none;
+  }
+}
+
+/* Desktop shows the number, mobile the icon. */
+@media (width >= 64rem) {
+  .nav__phone .icon {
+    display: none;
+  }
 }
 
 .nav__cta {
-  display: inline-flex;
   align-items: center;
   height: 44px;
   padding: 0 20px;
+  white-space: nowrap;
   border-radius: 2px;
   background: var(--aleph-black);
   color: var(--aleph-yellow);
   font-size: 15px;
   font-weight: 600;
+}
+
+@media (width >= 64rem) {
+  .nav__cta {
+    display: inline-flex;
+  }
 }
 
 /* Size and stroke come from components/ui/Icon.tsx; this only keeps icons from shrinking. */

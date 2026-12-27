@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { codeLink } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { abs, areaServed, ids, openingHours, sameAs, seoSite } from "./site";
 
@@ -89,6 +90,22 @@ export function businessSchema(): JsonLd {
       addressCountry: "US",
     },
     areaServed,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Construction services",
+      itemListElement: ["A-201", "A-101", "A-301"].map((code) => {
+        const link = codeLink(code);
+        if (!link) throw new Error(`businessSchema: unknown code ${code}`);
+        return {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: link.label,
+            url: abs(link.href),
+          },
+        };
+      }),
+    },
     openingHoursSpecification: openingHours,
     ...(lic
       ? {

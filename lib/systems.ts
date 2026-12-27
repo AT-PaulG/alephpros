@@ -24,8 +24,8 @@ export const systems: BuildingSystem[] = [
     slug: "structural-building",
     name: "Structural & building systems",
     short: "Structural & building",
-    line: "Remodels, renovations and structural work, sequenced and permitted.",
-    lead: "We remodel kitchens, baths and whole homes across Dallas–Fort Worth, sequencing every trade and permit so your home stays livable while the work gets done.",
+    line: "New homes, remodels, structural work and commercial interiors, planned and sequenced.",
+    lead: "We build new homes, remodel existing ones and build out commercial interiors across Dallas–Fort Worth, with every trade on one schedule.",
   },
   {
     code: "I",

@@ -54,13 +54,13 @@ export default async function Image() {
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         <div
           style={{
-            fontSize: 76,
+            fontSize: 68,
             fontWeight: 700,
             color: yellow,
             lineHeight: 1.02,
           }}
         >
-          Construction & remodeling
+          Home builder & commercial interiors
         </div>
         <div style={{ fontSize: 38, fontWeight: 500, color: "#eceeeb" }}>
           Dallas–Fort Worth · Priced in writing, built to schedule

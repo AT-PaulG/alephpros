@@ -14,6 +14,7 @@ export const cta = {
   visit: { label: "Request a site visit", href: "/contact#site-visit" },
   quoteLike: "Get a quote like this",
   send: "Send message",
+  subscribe: "Subscribe",
   addToQuote: "Add to quote",
   /** "Calculate your chandelier project" etc. */
   calculateFor: (word: string) => `Calculate your ${word} project`,
@@ -26,33 +27,55 @@ export const results = {
   added: "Added to your quote",
 } as const;
 
+/** Subscribe form in the footer (components/site/SubscribeForm). */
+export const subscribe = {
+  title: "Project news and building tips",
+  lead: "An occasional email from AlephPros. Unsubscribe any time.",
+  label: "Email address",
+  done: "You're subscribed. Check your inbox for a confirmation.",
+  invalid: "Enter an email like name@example.com.",
+  failed: `That didn't go through. Try again, or call ${site.phone.display}.`,
+} as const;
+
 /** Inline links in the desktop header (v4 design). The full menu is the left Drawer. */
 /** Label on the mobile menu button (desktop shows the icon only). */
 export const menuLabel = "Menu";
 
 export const headerLinks: Cta[] = [
-  { label: "Projects", href: "/projects" },
+  { label: "New homes", href: "/services/new-home-construction" },
+  { label: "Remodeling", href: "/services/remodeling-renovation" },
+  { label: "Commercial interiors", href: "/services/commercial-interiors" },
   { label: "Services", href: "/building-systems" },
-  { label: "Painting", href: "/services/painting" },
-  { label: "Lighting", href: "/services/architectural-lighting" },
-  { label: "Store", href: "/lighting-store" },
+  { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
 ];
 
 export const footer = {
   blurb:
-    "Full-service remodeling and electrical solutions for homes, businesses, and investment properties.",
+    "New homes, remodeling and commercial interiors across Dallas–Fort Worth.",
   contact: [
     { label: site.phone.display, href: site.phone.href },
     { label: "WhatsApp", href: site.whatsapp },
   ],
   columns: [
     {
-      title: "Architectural",
+      title: "Construction",
       links: [
         {
-          label: "Construction & renovations",
+          label: "New home construction",
+          href: "/services/new-home-construction",
+        },
+        {
+          label: "Remodeling & renovation",
           href: "/services/remodeling-renovation",
+        },
+        {
+          label: "Commercial interiors",
+          href: "/services/commercial-interiors",
+        },
+        {
+          label: "Tenant finish-out",
+          href: "/services/commercial-interiors/tenant-finish-out",
         },
       ],
     },
@@ -101,6 +124,9 @@ export const footer = {
   rights: "© 2026 AlephPros. All rights reserved.",
   /** Mobile footer: one short link list instead of the columns. */
   mobileLinks: [
+    { label: "New homes", href: "/services/new-home-construction" },
+    { label: "Remodeling", href: "/services/remodeling-renovation" },
+    { label: "Commercial interiors", href: "/services/commercial-interiors" },
     { label: "Projects", href: "/projects" },
     { label: "Building systems", href: "/building-systems" },
     { label: "How we build", href: "/how-we-build" },

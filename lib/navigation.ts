@@ -55,6 +55,17 @@ export const navigation: NavSection[] = [
         count: projectCount || undefined,
       },
       {
+        label: "What we build",
+        icon: "builder",
+        children: services
+          .filter((s) => s.system === "A")
+          .map((s) => ({
+            label: s.name,
+            href: `/services/${s.slug}`,
+            code: s.code,
+          })),
+      },
+      {
         label: "Building systems",
         href: "/building-systems",
         icon: "systems",
@@ -101,7 +112,7 @@ export const navigation: NavSection[] = [
 ];
 
 /** Groups that start expanded in the drawer. */
-export const openByDefault = ["Building systems"];
+export const openByDefault = ["What we build"];
 
 /** Services and sub-services: searchable, but too many to list as rows. */
 export const searchExtras: SearchEntry[] = [

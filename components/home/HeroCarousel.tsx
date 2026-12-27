@@ -3,9 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { BuildDrawing } from "@/components/graphics/BuildDrawing";
 import { Icon } from "@/components/ui/Icon";
 import { SheetCode } from "@/components/ui/SheetCode";
-import type { carousel as carouselCopy, HeroSlide } from "@/data/home";
+import type {
+  BuildDrawingName,
+  carousel as carouselCopy,
+  HeroSlide,
+} from "@/data/home";
 import { cta } from "@/data/shared";
 
 type Props = { slides: HeroSlide[]; copy: typeof carouselCopy };
@@ -85,11 +90,7 @@ export function HeroCarousel({ slides, copy }: Props) {
                   style={{ objectPosition: s.image.position ?? "50% 50%" }}
                 />
               ) : (
-                <PhotoToCome
-                  title={s.title}
-                  code={s.code}
-                  label={copy.photoToCome}
-                />
+                <DrawingPlate name={s.drawing ?? "house"} />
               )}
             </div>
           ))}
@@ -164,17 +165,20 @@ export function HeroCarousel({ slides, copy }: Props) {
             tone="solid"
             className="h-6 self-start px-2"
           />
-          <h2 className="mt-3 font-bold text-[44px] leading-none tracking-[-0.02em] lg:mt-5 lg:text-[40px]">
+          <h2 className="mt-3 font-bold text-[40px] leading-none tracking-[-0.02em] lg:mt-5 lg:text-[32px] xl:text-[40px]">
             {slide.title}
           </h2>
           <p className="t-small mt-2 max-w-[30ch] text-white/85 lg:mt-3 lg:max-w-[34ch] lg:text-white/60">
             {slide.line}
           </p>
           <Link
-            href={`/estimate?service=${slide.code}`}
+            href={slide.action?.href ?? `/estimate?service=${slide.code}`}
             className="mt-6 inline-flex h-14 items-center justify-center rounded-xs bg-yellow px-6 text-center text-[15px] font-bold text-on-yellow hover:brightness-95 lg:mt-7"
           >
-            {cta.calculateFor(slide.ctaWord)}
+            {slide.action?.label ??
+              (slide.ctaWord
+                ? cta.calculateFor(slide.ctaWord)
+                : cta.calculate.label)}
           </Link>
           {slide.caseHref && (
             <Link
@@ -268,26 +272,14 @@ function RoundButton({
   );
 }
 
-function PhotoToCome({
-  title,
-  code,
-  label,
-}: {
-  title: string;
-  code: string;
-  label: string;
-}) {
+/** A slide without a real photo shows a line drawing on a dark sheet, never stock or a render. */
+function DrawingPlate({ name }: { name: BuildDrawingName }) {
   return (
-    <div className="absolute inset-0 grid place-items-center bg-[#16181a]">
-      <span
-        aria-hidden="true"
-        className="font-logo text-[22vw] text-white/5 leading-none lg:text-[12vw]"
-      >
-        {code}
-      </span>
-      <span className="t-caption absolute top-28 left-6 bg-black/70 px-3 py-1.5 text-white lg:top-auto lg:bottom-24">
-        {label}: {title.toLowerCase()}
-      </span>
+    <div className="absolute inset-0 bg-[#16181a] text-white/80">
+      <BuildDrawing
+        name={name}
+        className="absolute inset-x-0 top-24 mx-auto h-[42%] w-[92%] lg:inset-0 lg:m-auto lg:h-[72%] lg:w-[84%]"
+      />
     </div>
   );
 }

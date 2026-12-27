@@ -11,13 +11,13 @@ import type { Cta, SectionHead, Seo } from "./types";
 export const seo: Seo = {
   title: "Building Systems | AlephPros",
   description:
-    "Five building systems, each led by licensed specialists: structure, surfaces, electrical, plumbing and property operations, planned together and built in sequence.",
+    "Five building systems for new homes, remodels and commercial interiors: structure, surfaces, electrical, plumbing and property operations, planned together and built in sequence.",
   path: "/building-systems",
 };
 
 export const index = {
   title: "Building systems",
-  lead: "We organize every project as five building systems, each led by licensed specialists, so structure, surfaces, power, water and the property itself are planned together and built in sequence.",
+  lead: "We organize every project as five building systems, each led by its own specialists, so structure, surfaces, power, water and the property itself are planned together and built in sequence.",
   why: {
     title: "Built in the right order",
     body: "Walls close only after wiring and plumbing are inspected. Tile goes down only after the floor is level and sealed. Lights go up only after the ceiling can carry them. Planning by system is how we keep each trade from undoing the last one's work.",
@@ -43,23 +43,22 @@ export type SystemPage = {
 export const systemPages: Record<SystemCode, SystemPage> = {
   A: {
     seoDescription:
-      "Kitchen, bath and whole-home renovations across DFW, permitted, sequenced and delivered while you live in the home.",
+      "New homes, remodels, structural work and commercial interiors across DFW, planned and run by one general contractor.",
     intro: {
-      title: "Built around your household",
-      body: "Most of our renovations happen in homes that stay occupied. We phase the work room by room, contain dust, protect what isn't being touched, and tell you each week which rooms are open and which are closed. You'll always know what's happening next.",
+      title: "From bare lot to finished room",
+      body: "A new house, an empty suite and a lived-in kitchen need different plans. On new construction we settle the lot, drawings and budget before breaking ground. On occupied homes and open businesses we phase the work, contain dust and tell you each week what is open and what is closed.",
     },
     method: {
       title: "One plan, every trade",
       body: "Framing, electrical, plumbing and finishes are scheduled on a single plan, so no trade waits on another and nothing gets torn out twice. One project manager answers for the whole job.",
     },
-    quoteHeading: "Price your renovation",
-    action: {
-      label: cta.calculateFor("remodeling"),
-      href: "/estimate?service=A-101",
-    },
+    quoteHeading: "Price your project",
+    // New homes and commercial interiors are priced on site; the calculator is the second button.
+    action: cta.visit,
     audience: [
-      "Homeowners",
-      "Property investors",
+      "Homeowners and landowners",
+      "Business owners",
+      "Developers and property investors",
       "Multifamily and hospitality owners",
     ],
     proofNote: "One featured renovation with before/after, duration and city.",

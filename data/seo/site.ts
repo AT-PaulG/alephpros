@@ -20,7 +20,7 @@ export const seoSite = {
   url: site.url,
   locale: "en_US",
   language: "en-US",
-  defaultTitle: "AlephPros | Construction & Remodeling in Dallas–Fort Worth",
+  defaultTitle: "Home Builder & Commercial Interiors in DFW | AlephPros",
   defaultDescription: site.description,
   /** Set GOOGLE_SITE_VERIFICATION in Vercel once Search Console gives you the code. */
   googleVerification: process.env.GOOGLE_SITE_VERIFICATION,
@@ -29,7 +29,7 @@ export const seoSite = {
     path: "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "AlephPros, construction and remodeling in Dallas–Fort Worth",
+    alt: "AlephPros, home builder and commercial interiors in Dallas–Fort Worth",
   },
 } as const;
 

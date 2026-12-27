@@ -1,6 +1,6 @@
 # AlephPros website
 
-Marketing site for **AlephPros**, construction and remodeling in Dallas–Fort Worth
+Marketing site for **AlephPros**, home builder, remodeler and commercial interior contractor in Dallas–Fort Worth
 (McKinney, TX). Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4
 and TypeScript.
 
@@ -31,7 +31,8 @@ The full page tree, and how the slug pages work, is in **[docs/ARCHITECTURE.md](
 
 ```
 app/                 Routes. Each page.tsx is thin: metadata + sections, words from data/.
-  api/quote/         Contact / site-visit form endpoint (forwarding still TODO)
+  api/quote/         Contact, quote and site-visit requests, emailed to the team (lib/email.ts)
+  api/subscribe/     Footer newsletter sign-up
 components/
   layout/            Site shell: SiteHeader (server) → Navbar (client) → Drawer (left menu)
   patterns/          Page building blocks: PageHero, Section, IndexRows, FeatureGrid,
@@ -66,6 +67,19 @@ palette for black bands.
 
 **Icons.** Lucide, used only through `components/ui/Icon.tsx` (`<Icon name="phone" />`). To change
 icon library, edit that one file and keep the names.
+
+## Form emails (Resend)
+
+Both forms send through Resend (`lib/email.ts`); the words and sender addresses are in
+`data/emails.ts`. Leads go to paul@alephpros.com, and the visitor gets an automatic thank-you.
+
+| Variable | |
+| --- | --- |
+| `RESEND_API_KEY` | Required. A "Full access" key, so subscribers can be saved as Resend contacts |
+| `LEADS_TO` | Optional. Comma-separated inboxes that replace the default |
+
+alephpros.com must be verified in Resend. Without the key or the verification the forms tell the
+visitor to call, and the request is written to the server log.
 
 ## Logo font (Mayak)
 
