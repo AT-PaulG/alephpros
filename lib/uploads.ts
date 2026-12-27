@@ -33,7 +33,7 @@ export function missingSetup(): string | null {
   if ((process.env.ADMIN_PASSWORD ?? "").length < MIN_PASSWORD)
     return `ADMIN_PASSWORD isn't set in Vercel, or is shorter than ${MIN_PASSWORD} characters.`;
   if (!process.env.BLOB_STORE_ID && !process.env.BLOB_READ_WRITE_TOKEN)
-    return "No private Blob store is connected to this project in Vercel.";
+    return "This deployment has no photo storage. In Vercel › Storage, connect a private Blob store to the alephpros project, then redeploy.";
   return null;
 }
 
