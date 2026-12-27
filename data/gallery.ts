@@ -27,6 +27,7 @@ export type FilterId =
   | "outdoor-lighting"
   | "cabinets"
   | "fireplace"
+  | "staircase"
   | "outdoor-kitchen"
   | "commercial";
 
@@ -59,6 +60,7 @@ export const filters: Filter[] = [
     label: "Fireplaces and feature walls",
     service: "A-101",
   },
+  { id: "staircase", label: "Staircases and stair walls", service: "A-101" },
   { id: "tile", label: "Tile work", service: "I-202" },
   {
     id: "wood-to-tile",
@@ -176,7 +178,16 @@ const work: GalleryPhoto[] = [
     height: 1350,
     title: "Curved staircase and wood floors",
     alt: "Curved staircase with metal balusters above wide light wood floor planks",
-    tags: ["wood-floor"],
+    tags: ["staircase", "wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/blue-gold-stair-wall.jpg`,
+    width: 1348,
+    height: 1480,
+    title: "Blue stair wall with gold accents",
+    alt: "Curved staircase against a dark blue wall with raised trim strips and gold accents",
+    tags: ["staircase"],
   },
   {
     kind: "work",
@@ -301,6 +312,16 @@ const work: GalleryPhoto[] = [
     title: "Dark wood floors, living room to kitchen",
     alt: "Glossy dark wood floor running from a living room to a white kitchen",
     tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/white-paneled-curved-stairs.jpg`,
+    video: "/videos/white-paneled-curved-stairs.mp4",
+    width: 720,
+    height: 1280,
+    title: "White paneled wall along curved stairs",
+    alt: "Tall curved white wall with raised panel trim beside a curved staircase",
+    tags: ["staircase"],
   },
   {
     kind: "work",
@@ -430,13 +451,22 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/white-panel-staircase.jpg`,
+    width: 1277,
+    height: 1600,
+    title: "Curved staircase with white wall panels",
+    alt: "Curved staircase with dark railing above white walls finished in panel trim",
+    tags: ["staircase"],
+  },
+  {
+    kind: "work",
     src: `${P}/curved-stairs-wood-floor.jpg`,
     video: "/videos/curved-stairs-wood-floor.mp4",
     width: 570,
     height: 1010,
     title: "Curved stairs with wood treads",
     alt: "Curved stairs with stained wood treads and white risers above a matching wood floor",
-    tags: ["wood-floor"],
+    tags: ["staircase", "wood-floor"],
   },
   {
     kind: "work",
@@ -519,7 +549,7 @@ const work: GalleryPhoto[] = [
     height: 854,
     title: "Staircase and tile floor, Celina",
     alt: "Curved staircase with black treads and white risers above a polished marble-look tile floor",
-    tags: ["tile", "remodel"],
+    tags: ["staircase", "tile", "remodel"],
   },
   {
     kind: "work",
@@ -547,6 +577,15 @@ const work: GalleryPhoto[] = [
     title: "New planks meeting the dark stained floor",
     alt: "Unfinished planks woven into dark stained boards in a room with glass doors",
     tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/white-slat-stair-wall.jpg`,
+    width: 1600,
+    height: 637,
+    title: "White slat stair wall with gold trim",
+    alt: "Tall curved white slat wall above a staircase, with a gold trim design on the next wall",
+    tags: ["staircase"],
   },
   {
     kind: "work",
@@ -584,7 +623,7 @@ const work: GalleryPhoto[] = [
     height: 900,
     title: "Curved staircase with dark wall paneling",
     alt: "Curved staircase with dark gray paneled walls and gold wall lights",
-    tags: ["remodel"],
+    tags: ["staircase", "remodel"],
   },
   {
     kind: "work",
@@ -669,6 +708,16 @@ const work: GalleryPhoto[] = [
     title: "Setting large bathroom wall tile",
     alt: "Marble-look wall tile held level with red and yellow clips while it sets",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/geometric-trim-stair-wall.jpg`,
+    video: "/videos/geometric-trim-stair-wall.mp4",
+    width: 480,
+    height: 848,
+    title: "Geometric trim stair wall, in progress",
+    alt: "Stairwell walls covered in raised geometric trim, painted with the stairs protected",
+    tags: ["staircase"],
   },
   {
     kind: "work",
@@ -788,6 +837,15 @@ const work: GalleryPhoto[] = [
     title: "Outdoor kitchen under a timber pavilion, Dallas–Fort Worth",
     alt: "Stone outdoor kitchen with a grill and stepped counter under a timber pavilion at sunset",
     tags: ["outdoor-kitchen"],
+  },
+  {
+    kind: "work",
+    src: `${P}/oak-stair-treads-progress.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "New oak stair treads, in progress",
+    alt: "Curved staircase with new unfinished oak treads and wall trim being installed",
+    tags: ["staircase"],
   },
   {
     kind: "work",
@@ -914,6 +972,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/board-batten-stairs-progress.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "Grid trim around curved stairs, in progress",
+    alt: "Tall curved stairwell with white grid trim installed before painting",
+    tags: ["staircase"],
+  },
+  {
+    kind: "work",
     src: `${P}/outdoor-kitchen-dark-stone.jpg`,
     width: 640,
     height: 842,
@@ -1030,6 +1097,15 @@ const work: GalleryPhoto[] = [
     title: "Cedar grill island, Dallas–Fort Worth",
     alt: "Cedar-clad grill island with a gas grill, side burner, steel doors and stone counter",
     tags: ["outdoor-kitchen"],
+  },
+  {
+    kind: "work",
+    src: `${P}/staggered-trim-stair-wall.jpg`,
+    width: 1600,
+    height: 1054,
+    title: "Staggered trim under the stairs, in progress",
+    alt: "Staggered vertical trim strips on the wall below a staircase with black treads",
+    tags: ["staircase"],
   },
   {
     kind: "work",
