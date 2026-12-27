@@ -342,7 +342,7 @@ export function estimateChandelier(i: ChandelierInput): Estimate {
         i.wiring === "newBox"
           ? "New fan-rated box"
           : "New circuit to the ceiling",
-      qty: "Licensed electrician",
+      qty: "Electrician",
       low: a,
       high: b,
     });

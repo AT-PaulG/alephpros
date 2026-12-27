@@ -160,7 +160,7 @@ export function projectSeo(p: Project): PageSeo {
 /** Store fixture. Price is "from" unless the product says it's fixed. */
 export function productSeo(p: Product): PageSeo {
   const path = productHref(p);
-  const description = `${p.summary ?? p.name} Supplied and installed by AlephPros licensed electricians on a mount rated for its weight.`;
+  const description = `${p.summary ?? p.name} Supplied and installed by AlephPros electricians on a mount rated for its weight.`;
   const offer: JsonLd =
     p.fixedPrice || p.compareAt
       ? {

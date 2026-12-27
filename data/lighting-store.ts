@@ -8,7 +8,7 @@ import type { Seo } from "./types";
 export const seo: Seo = {
   title: "Lighting Store | AlephPros",
   description:
-    "Chandeliers, sconces and ceiling fans, supplied and installed by licensed electricians on mounts rated for their weight.",
+    "Chandeliers, sconces and ceiling fans, supplied and installed by electricians on mounts rated for their weight.",
   path: "/lighting-store",
 };
 
@@ -29,7 +29,7 @@ export const product = {
   specs: "Specifications",
   install: "Installation",
   installNote:
-    "Installed by a licensed electrician on a mount rated for the fixture's weight.",
+    "Installed by an electrician on a mount rated for the fixture's weight.",
   action: cta.addToQuote,
   calculate: {
     label: cta.calculateFor("chandelier"),

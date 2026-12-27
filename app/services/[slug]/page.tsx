@@ -144,7 +144,7 @@ async function ServicePageBody({ params }: Props) {
 
       {service.system === "A" && (
         <Section id="credentials" title={site.credentials.title}>
-          <FeatureGrid items={[...site.credentials.items]} cols={3} />
+          <FeatureGrid items={[...site.credentials.items]} />
         </Section>
       )}
 
