@@ -20,6 +20,8 @@ const MAX_SIDE = 1600;
 const CROPS = {
   // Drops the parked car's licence plate and a video app's mute button.
   "roofline.jpg": [0, 0, 1179, 634],
+  // Leaves out the homeowner's things on the right.
+  "fireplace-backer-board-wall.jpg": [0, 0, 1200, 1720],
 };
 
 async function mark(file) {
