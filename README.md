@@ -89,12 +89,21 @@ published by uploading. It isn't linked from the site or listed in the sitemap.
 
 | In Vercel | |
 | --- | --- |
-| `ADMIN_PASSWORD` | At least 12 characters. Changing it signs everyone out and stops old links |
+| `ADMIN_PASSWORD` | At least 12 characters. Changing it signs everyone out and stops old links and pickup keys |
 | Storage › Blob, access **Private** | Connected to this project; Vercel adds its own variables |
 
-"Copy message for Claude" makes a read-only link that works for 7 days. To collect the files:
-`node scripts/fetch-uploads.mjs "<link>" <folder outside the repo>`, then follow "Project photos"
-above. Delete an upload on `/admin` once it's sorted, to free the storage.
+Claude collects new uploads every hour with a pickup key. The key comes from `/admin` › "Automatic
+pickup" and is saved as a network secret in the Claude cloud environment (host `www.alephpros.com`,
+header `x-upload-key`), so it's never in a chat, a file or a URL. It works for a year, and only
+lists, downloads and deletes uploaded files.
+
+1. `node scripts/fetch-uploads.mjs <folder outside the repo>`, then follow "Project photos" above.
+2. Once a photo or video is live, delete its file:
+   `curl -X DELETE "https://www.alephpros.com/api/uploads?path=inbox/<upload>/<file>"`.
+3. Leave anything in doubt where it is, and ask.
+
+"Copy message for Claude" is the way without the key: a read-only link that works for 7 days, given
+to the script as its second argument.
 
 ## Form emails (Resend)
 

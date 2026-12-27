@@ -19,13 +19,14 @@ import {
 } from "node:crypto";
 import { del, get, list, put } from "@vercel/blob";
 import type { NextRequest } from "next/server";
-import { BATCH, INBOX, type UploadDetails } from "@/data/admin";
+import { BATCH, INBOX, PICKUP_HEADER, type UploadDetails } from "@/data/admin";
 import { site } from "@/lib/site";
 
 export const COOKIE = "ap_admin";
 const DAY = 24 * 60 * 60;
 export const SESSION_SECONDS = 30 * DAY;
 const LINK_SECONDS = 7 * DAY;
+const PICKUP_SECONDS = 365 * DAY;
 const MIN_PASSWORD = 12;
 
 /** What still has to be set in Vercel before the page works, or null when it's ready. */
@@ -39,8 +40,17 @@ export function missingSetup(): string | null {
 
 // ---------------------------------------------------------------- Access
 
-/** session: the signed-in page. link: read-only, for collecting the files. */
-type Scope = "session" | "link";
+/**
+ * session: the signed-in page. link: read-only, for collecting the files by hand. pickup: collects
+ * files on a schedule and deletes each one once it's published; sent as a header, never in a URL.
+ */
+type Scope = "session" | "link" | "pickup";
+
+const SECONDS: Record<Scope, number> = {
+  session: SESSION_SECONDS,
+  link: LINK_SECONDS,
+  pickup: PICKUP_SECONDS,
+};
 
 let cached: { password: string; key: Buffer } | undefined;
 
@@ -64,8 +74,7 @@ const same = (a: string, b: string) =>
   );
 
 export function makeKey(scope: Scope): string {
-  const seconds = scope === "session" ? SESSION_SECONDS : LINK_SECONDS;
-  const expires = String(Math.floor(Date.now() / 1000) + seconds);
+  const expires = String(Math.floor(Date.now() / 1000) + SECONDS[scope]);
   return `${expires}.${sign(scope, expires)}`;
 }
 
@@ -84,9 +93,15 @@ export const rightPassword = (given: string) =>
 export const signedIn = (req: NextRequest) =>
   validKey("session", req.cookies.get(COOKIE)?.value);
 
-/** Reading is allowed when signed in, or with a link that hasn't expired. */
+/** The scheduled pickup, which may read files and delete them one at a time. */
+export const isPickup = (req: NextRequest) =>
+  validKey("pickup", req.headers.get(PICKUP_HEADER));
+
+/** Reading is allowed when signed in, for the pickup, or with a link that hasn't expired. */
 export const canRead = (req: NextRequest) =>
-  signedIn(req) || validKey("link", req.nextUrl.searchParams.get("key"));
+  signedIn(req) ||
+  isPickup(req) ||
+  validKey("link", req.nextUrl.searchParams.get("key"));
 
 /** Read-only address of the upload list, good for a week. */
 export const collectLink = () =>
@@ -152,4 +167,13 @@ export async function listUploads() {
 export async function deleteUpload(batch: string) {
   const files = await listAll(`${INBOX}${batch}/`);
   if (files.length) await del(files.map((f) => f.pathname));
+}
+
+/** Deletes one file, and the upload's notes when it was the last one. */
+export async function deleteFile(path: string) {
+  await del(path);
+  const folder = path.slice(0, path.lastIndexOf("/") + 1);
+  const left = await listAll(folder);
+  if (left.length === 1 && left[0].pathname === `${folder}details.json`)
+    await del(left[0].pathname);
 }

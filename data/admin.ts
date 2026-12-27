@@ -9,6 +9,9 @@ export const BATCH = /^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]{6}$/;
 export const UPLOAD_PATH =
   /^inbox\/\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]{6}\/\d{3,4}-[A-Za-z0-9._-]{1,80}$/;
 
+/** Header that carries the pickup key (see "Uploading job photos" in the README). */
+export const PICKUP_HEADER = "x-upload-key";
+
 export const ALLOWED_TYPES = ["image/*", "video/*"];
 export const MAX_FILE_BYTES = 2 * 1024 ** 3;
 
@@ -21,5 +24,5 @@ export type Upload = {
 
 export const page = {
   title: "Upload job photos",
-  lead: "Photos and videos you add here stay private until they're sorted and added to Projects.",
+  lead: "Photos and videos you add here stay private until they're sorted and added to Projects. New uploads are checked every hour.",
 };

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Upload } from "@/data/admin";
 import { fileCount, fileSize } from "./format";
+import { PickupKey } from "./PickupKey";
 
 /** 2026-12-27-0554-… (UTC) in the reader's own time. */
 const when = (batch: string) =>
@@ -10,14 +11,16 @@ const when = (batch: string) =>
     `${batch.slice(0, 10)}T${batch.slice(11, 13)}:${batch.slice(13, 15)}Z`,
   ).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 
-/** What's waiting to be sorted, and the message that hands it to Claude. */
+/** What's waiting to be sorted, and the ways to hand it to Claude. */
 export function UploadList({
   uploads,
   link,
+  pickupKey,
   onChange,
 }: {
   uploads: Upload[];
   link: string;
+  pickupKey: string;
   onChange: () => Promise<void>;
 }) {
   const [copied, setCopied] = useState<"yes" | "no" | "">("");
@@ -37,13 +40,17 @@ export function UploadList({
       <h2 id="waiting-title" className="t-h3">
         Waiting to be sorted
       </h2>
+      <p className="mt-3 text-[14px] text-muted">
+        Files disappear from this list once they&apos;re live on Projects.
+        Anything that needs your answer stays here.
+      </p>
       {uploads.length === 0 ? (
         <p className="mt-5 text-muted">Nothing here yet.</p>
       ) : (
         <>
           <button
             type="button"
-            className="ap-btn ap-btn--primary mt-5 w-full"
+            className="ap-btn ap-btn--secondary mt-5 w-full"
             onClick={copy}
           >
             {copied === "yes" ? "Copied" : "Copy message for Claude"}
@@ -51,7 +58,7 @@ export function UploadList({
           <p className="mt-3 text-[13px] text-muted" aria-live="polite">
             {copied === "yes"
               ? "Now paste it into your Claude project chat."
-              : "Its link opens these files for 7 days, so only paste it into your Claude chat."}
+              : "Only needed if automatic pickup isn't set up. Its link opens these files for 7 days."}
           </p>
           {copied === "no" && (
             <textarea
@@ -69,6 +76,7 @@ export function UploadList({
           </ul>
         </>
       )}
+      <PickupKey value={pickupKey} />
     </section>
   );
 }

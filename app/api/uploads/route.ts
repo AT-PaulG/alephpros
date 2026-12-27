@@ -1,10 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { BATCH } from "@/data/admin";
+import { BATCH, UPLOAD_PATH } from "@/data/admin";
 import {
   canRead,
   collectLink,
+  deleteFile,
   deleteUpload,
+  isPickup,
   listUploads,
+  makeKey,
   missingSetup,
   saveDetails,
   signedIn,
@@ -22,8 +25,8 @@ function failed(what: string, err: unknown) {
 }
 
 /**
- * What's waiting in the inbox. With a collect link (?key=) each file also carries a download
- * address; signed in on /admin, the answer carries the collect link itself.
+ * What's waiting in the inbox. For the pickup or a collect link (?key=) each file also carries a
+ * download address; signed in on /admin, the answer carries the collect link and pickup key.
  */
 export async function GET(req: NextRequest) {
   const setup = missingSetup();
@@ -33,15 +36,18 @@ export async function GET(req: NextRequest) {
   try {
     const uploads = await listUploads();
     if (signedIn(req))
-      return NextResponse.json({ uploads, link: collectLink() }, { headers });
-    const key = req.nextUrl.searchParams.get("key") ?? "";
+      return NextResponse.json(
+        { uploads, link: collectLink(), pickupKey: makeKey("pickup") },
+        { headers },
+      );
+    const key = req.nextUrl.searchParams.get("key");
     return NextResponse.json(
       {
         uploads: uploads.map((u) => ({
           ...u,
           files: u.files.map((f) => ({
             ...f,
-            url: `${req.nextUrl.origin}/api/uploads/file?${new URLSearchParams({ path: f.path, key })}`,
+            url: `${req.nextUrl.origin}/api/uploads/file?${new URLSearchParams(key ? { path: f.path, key } : { path: f.path })}`,
           })),
         })),
       },
@@ -74,8 +80,20 @@ export async function POST(req: NextRequest) {
   }
 }
 
-/** Deletes one upload and all its files. */
+/** Deletes one file (?path=), or signed in, one upload and all its files (?batch=). */
 export async function DELETE(req: NextRequest) {
+  const path = req.nextUrl.searchParams.get("path");
+  if (path !== null) {
+    if (!signedIn(req) && !isPickup(req)) return refuse();
+    if (!UPLOAD_PATH.test(path))
+      return NextResponse.json({ error: "Unknown file." }, { status: 422 });
+    try {
+      await deleteFile(path);
+      return NextResponse.json({ ok: true });
+    } catch (err) {
+      return failed("delete file", err);
+    }
+  }
   if (!signedIn(req)) return refuse();
   const batch = req.nextUrl.searchParams.get("batch") ?? "";
   if (!BATCH.test(batch))
