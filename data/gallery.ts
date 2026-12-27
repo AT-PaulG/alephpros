@@ -33,6 +33,7 @@ export type FilterId =
   | "staircase"
   | "outdoor-kitchen"
   | "patio"
+  | "framing"
   | "commercial";
 
 export type Filter = {
@@ -95,6 +96,7 @@ export const filters: Filter[] = [
   },
   { id: "outdoor-kitchen", label: "Outdoor kitchens", service: "A-101" },
   { id: "patio", label: "Patios and patio covers", service: "A-101" },
+  { id: "framing", label: "Framing", service: "A-105" },
   { id: "commercial", label: "Commercial interiors", service: "A-301" },
 ];
 
@@ -706,6 +708,24 @@ const work: GalleryPhoto[] = [
     title: "Adding crystals to a gold chandelier",
     alt: "Hands hanging crystals on a gold burst chandelier from yellow scaffolding",
     tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/patio-wall-framing.jpg`,
+    width: 573,
+    height: 850,
+    title: "Framing a wall under a covered patio",
+    alt: "New wood stud wall going up under a covered patio with string lights and a star medallion floor",
+    tags: ["framing", "patio"],
+  },
+  {
+    kind: "work",
+    src: `${P}/patio-window-framing.jpg`,
+    width: 576,
+    height: 845,
+    title: "Framed openings on a covered patio",
+    alt: "Wood studs with framed openings along a covered patio, with a ladder and lumber on sawhorses",
+    tags: ["framing", "patio"],
   },
   {
     kind: "work",
