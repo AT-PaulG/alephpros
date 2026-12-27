@@ -1,6 +1,6 @@
 # AlephPros website
 
-Marketing site for **AlephPros**, construction and remodeling in Dallas–Fort Worth
+Marketing site for **AlephPros**, commercial and residential builder in Dallas–Fort Worth
 (McKinney, TX). Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4
 and TypeScript.
 

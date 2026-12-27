@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BrandText } from "@/components/ui/BrandText";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SheetCode } from "@/components/ui/SheetCode";
+import { whatWeBuild } from "@/data/home";
 import { citySeo } from "@/data/seo/templates";
 import { featured, fill, template as T } from "@/data/service-areas";
 import { band, closingTitle, cta } from "@/data/shared";
@@ -27,7 +28,7 @@ import {
   subHref,
   systemHref,
 } from "@/lib/routes";
-import { services } from "@/lib/services";
+import { getServiceByCode, services } from "@/lib/services";
 import { serviceAreas } from "@/lib/site";
 import { systems } from "@/lib/systems";
 import { slugify } from "@/lib/util";
@@ -91,6 +92,12 @@ async function CityPageBody({ params }: Props) {
   const work = published()
     .filter((p) => p.services.some((c) => c === f.code || c.startsWith(family)))
     .slice(0, 3);
+  const builds = whatWeBuild.items.flatMap((b) => {
+    const s = getServiceByCode(b.code);
+    return s
+      ? [{ href: serviceHref(s), code: s.code, title: s.name, line: s.short }]
+      : [];
+  });
   const others = serviceAreas.filter((c) => c !== city);
   const main = f.online
     ? { label: cta.calculate.label, href: estimateHref(f.code) }
@@ -134,6 +141,10 @@ async function CityPageBody({ params }: Props) {
           </div>
           <TickList items={f.points.slice(0, 6)} className="content-start" />
         </div>
+      </Section>
+
+      <Section title={fill(T.buildTitle, city)}>
+        <IndexRows rows={builds} />
       </Section>
 
       {work.length > 0 && (

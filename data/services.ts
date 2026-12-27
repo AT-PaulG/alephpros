@@ -3,6 +3,7 @@
  * (/services/[slug]/[sub]). Service names, leads, offerings and form options live in
  * lib/services.ts; this file holds the page words around them.
  */
+import { site } from "@/lib/site";
 import { cta } from "./shared";
 import type { Seo } from "./types";
 
@@ -29,6 +30,8 @@ export const labels = {
   formFields: ["Name", "Email", "Phone", "Property address"],
   actionOnline: cta.calculate,
   actionOnSite: cta.visit,
+  /** Second button where there is no online price. */
+  call: { label: `Call ${site.phone.display}`, href: site.phone.href },
 };
 
 /** Teen program line on the skilled-trade training page (sub-service `extra: "teens"`). */
@@ -43,6 +46,7 @@ export const teens = {
 
 /** More labels for the service and sub-service pages. */
 export const pageLabels = {
+  faqs: "Common questions",
   priceNow: "Price it now",
   priceNowLead:
     "Answer a few questions for a planning range. We confirm it after measuring on site.",

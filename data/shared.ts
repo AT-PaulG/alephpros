@@ -31,27 +31,39 @@ export const results = {
 export const menuLabel = "Menu";
 
 export const headerLinks: Cta[] = [
+  { label: "Commercial", href: "/services/commercial-construction" },
+  { label: "New homes", href: "/services/new-home-construction" },
+  { label: "Remodeling", href: "/services/remodeling-renovation" },
+  { label: "All services", href: "/building-systems" },
   { label: "Projects", href: "/projects" },
-  { label: "Services", href: "/building-systems" },
-  { label: "Painting", href: "/services/painting" },
-  { label: "Lighting", href: "/services/architectural-lighting" },
-  { label: "Store", href: "/lighting-store" },
   { label: "Team", href: "/team" },
 ];
 
 export const footer = {
   blurb:
-    "Full-service remodeling and electrical solutions for homes, businesses, and investment properties.",
+    "General contractor and builder for commercial and residential projects across Dallas–Fort Worth.",
   contact: [
     { label: site.phone.display, href: site.phone.href },
     { label: "WhatsApp", href: site.whatsapp },
   ],
   columns: [
     {
-      title: "Architectural",
+      title: "Construction",
       links: [
         {
-          label: "Construction & renovations",
+          label: "Commercial construction",
+          href: "/services/commercial-construction",
+        },
+        {
+          label: "Tenant finish-out",
+          href: "/services/commercial-construction/tenant-finish-out",
+        },
+        {
+          label: "New home construction",
+          href: "/services/new-home-construction",
+        },
+        {
+          label: "Remodeling & renovation",
           href: "/services/remodeling-renovation",
         },
       ],
@@ -101,6 +113,9 @@ export const footer = {
   rights: "© 2026 AlephPros. All rights reserved.",
   /** Mobile footer: one short link list instead of the columns. */
   mobileLinks: [
+    { label: "Commercial", href: "/services/commercial-construction" },
+    { label: "New homes", href: "/services/new-home-construction" },
+    { label: "Remodeling", href: "/services/remodeling-renovation" },
     { label: "Projects", href: "/projects" },
     { label: "Building systems", href: "/building-systems" },
     { label: "How we build", href: "/how-we-build" },

@@ -82,7 +82,7 @@ async function ServicePageBody({ params }: Props) {
         code={service.code}
         title={service.name}
         lead={service.lead}
-        actions={[main, online ? cta.visit : cta.calculate]}
+        actions={[main, online ? cta.visit : labels.call]}
         aside={
           <ServiceAside system={system} code={service.code} online={online} />
         }
@@ -129,6 +129,12 @@ async function ServicePageBody({ params }: Props) {
           tone="white"
         >
           <Estimator kind={service.estimator} />
+        </Section>
+      )}
+
+      {service.faqs && service.faqs.length > 0 && (
+        <Section id="questions" title={pageLabels.faqs}>
+          <FeatureGrid items={service.faqs} />
         </Section>
       )}
 

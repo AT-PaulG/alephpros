@@ -7,9 +7,9 @@ import { cta, results } from "./shared";
 import type { Seo } from "./types";
 
 export const seo: Seo = {
-  title: "Contact AlephPros | McKinney, TX",
+  title: "Contact AlephPros | General Contractor in McKinney, TX",
   description:
-    "Call, write or book a site visit. We answer within one business day, and we'll call to confirm any visit you request.",
+    "Talk to a DFW builder about a commercial project, new home or remodel. Call, write or book a site visit; we answer within one business day.",
   path: "/contact",
 };
 

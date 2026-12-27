@@ -11,15 +11,15 @@ import { cta } from "./shared";
 import type { Cta, Fact, Photo, SectionHead, Seo, Statement } from "./types";
 
 export const seo: Seo = {
-  title: "AlephPros | Construction & Remodeling in Dallas–Fort Worth",
+  title: "General Contractor & Builder in Dallas–Fort Worth | AlephPros",
   description:
-    "Kitchen and bath remodels, renovations, architectural lighting, electrical, plumbing and finishes across DFW. Priced in writing, built to schedule.",
+    "Commercial and residential builder in DFW: new homes, ground-up buildings, tenant finish-outs and remodeling. Priced in writing, built to schedule.",
   path: "/",
 };
 
 export const hero = {
-  headline: "Integrated construction, remodeling & property operations",
-  lead: "Whether you're updating a single room or reimagining your entire home, we bring craftsmanship and coordination from start to finish.",
+  headline: "Commercial and residential builder in Dallas–Fort Worth",
+  lead: "New homes, commercial space and remodels, planned and built by one general contractor from the first site visit to the final walkthrough.",
   action: { label: "View projects", href: "/projects" } satisfies Cta,
 };
 
@@ -28,21 +28,26 @@ export type HeroSlide = {
   code: string;
   title: string;
   line: string;
-  /** Word used in "Calculate your ___ project". */
-  ctaWord: string;
+  /** Word used in "Calculate your ___ project". Leave out for work priced on site. */
+  ctaWord?: string;
+  /** Button for work priced on site, instead of the calculator. */
+  action?: Cta;
   /** Two facts shown under the carousel while this slide is on. */
   facts: [Fact, Fact];
   image?: Photo;
+  /** Line drawing shown until there is a real photo (components/graphics/BuildDrawing). */
+  drawing?: BuildDrawingName;
   /** Set by the page from image.project (lib/routes › caseStudyHref). */
   caseHref?: string;
 };
+
+export type BuildDrawingName = "house" | "commercial" | "remodel";
 
 export const carousel = {
   label: "Services",
   hint: "Pauses on hover. Arrow keys work.",
   /** Shown instead of `hint` on touch screens (mobile layout). */
   hintTouch: "Swipe or tap a service. Pauses when you touch it.",
-  photoToCome: "Photo to come",
   /** Link under the button when the slide's photo has a case study. */
   caseStudy: "View the case study",
   previous: "Previous service",
@@ -52,15 +57,56 @@ export const carousel = {
 };
 
 /**
- * Order follows the business: remodeling first, then lighting (chandeliers, permanent
- * lighting), then painting, then flooring.
+ * Order follows the business (owner, Dec 2026): builder first, commercial and residential, then
+ * remodeling, then the lighting work we have photos of. Painting and flooring are in the ticker.
  */
 export const heroSlides: HeroSlide[] = [
+  {
+    code: "A-301",
+    title: "Commercial",
+    line: "Ground-up buildings, tenant finish-outs and commercial remodels, from permit to opening day.",
+    action: {
+      label: cta.visit.label,
+      href: "/contact?service=A-301#site-visit",
+    },
+    drawing: "commercial",
+    facts: [
+      {
+        label: "Shell to open",
+        text: "Permits, build-out, inspections and certificate of occupancy under one contractor.",
+      },
+      {
+        label: "Your drawings",
+        text: "We price from your architect's plans, or join while they're still being drawn.",
+      },
+    ],
+  },
+  {
+    code: "A-201",
+    title: "New homes",
+    line: "New houses, rebuilds and guest houses, built from the slab up on your lot.",
+    action: {
+      label: cta.visit.label,
+      href: "/contact?service=A-201#site-visit",
+    },
+    drawing: "house",
+    facts: [
+      {
+        label: "Your lot",
+        text: "Setbacks, utilities and soil reviewed before a plan is drawn.",
+      },
+      {
+        label: "One builder",
+        text: "Foundation, framing, every trade and the final inspection.",
+      },
+    ],
+  },
   {
     code: "A-101",
     title: "Remodeling",
     line: "Kitchens, baths and whole-home renovations, built while you keep living there.",
     ctaWord: "remodeling",
+    drawing: "remodel",
     facts: [
       {
         label: "Occupied homes",
@@ -114,56 +160,51 @@ export const heroSlides: HeroSlide[] = [
       position: "50% 30%",
     },
   },
-  {
-    code: "I-101",
-    title: "Painting",
-    line: "Interior and exterior painting, with surfaces prepared before a brush touches them.",
-    ctaWord: "painting",
-    facts: [
-      {
-        label: "Surface prep",
-        text: "Walls patched, sanded and primed before the first coat.",
-      },
-      {
-        label: "Inside & out",
-        text: "Rooms, trim, cabinets and exteriors, with the site cleaned daily.",
-      },
-    ],
-  },
-  {
-    code: "I-201",
-    title: "Tile & flooring",
-    line: "Tile, stone, vinyl and hardwood, laid on a substrate we level and waterproof first.",
-    ctaWord: "flooring",
-    facts: [
-      {
-        label: "Substrate first",
-        text: "Leveled, sealed and waterproofed before tile goes down.",
-      },
-      {
-        label: "Materials",
-        text: "Tile, stone, vinyl and hardwood, priced by the square foot.",
-      },
-    ],
-  },
 ];
 
 /** Yellow ticker under the hero: service codes and names, linked to their pages. */
 export const ticker: { code: string; label: string }[] = [
+  { code: "A-201", label: "New homes" },
+  { code: "A-302", label: "Tenant finish-out" },
+  { code: "A-303", label: "Ground-up construction" },
   { code: "A-102", label: "Kitchen remodeling" },
   { code: "A-103", label: "Bathroom remodeling" },
   { code: "I-102", label: "Interior painting" },
-  { code: "I-202", label: "Tile & retiling" },
   { code: "E-102", label: "Permanent lighting" },
   { code: "E-201", label: "Chandeliers" },
   { code: "P-101", label: "Plumbing" },
 ];
 
 export const statement: Statement & { link: Cta } = {
-  dark: "We plan before we build.",
+  dark: "One builder, commercial and residential.",
   light:
-    "Lean planning, one schedule across every trade, and a crew that keeps you updated. The right work, at the right time, with the right resources.",
+    "We plan before we build: one schedule across every trade, one written price, and one project manager who answers for the whole job.",
   link: { label: "How we build", href: "/how-we-build" },
+};
+
+/** The three lines of work. Names and links come from lib/services.ts by code. */
+export const whatWeBuild: SectionHead & {
+  items: { code: string; eyebrow: string; body: string }[];
+} = {
+  title: "What we build",
+  lead: "New construction and remodeling, for businesses and for families.",
+  items: [
+    {
+      code: "A-301",
+      eyebrow: "Commercial",
+      body: "Offices, retail, restaurants and multifamily, from a bare site or an empty suite to opening day.",
+    },
+    {
+      code: "A-201",
+      eyebrow: "Residential",
+      body: "New houses on your lot, teardowns and rebuilds, and guest houses, from the slab to the final inspection.",
+    },
+    {
+      code: "A-101",
+      eyebrow: "Residential",
+      body: "Kitchens, baths, whole homes and additions, phased so you can keep living there.",
+    },
+  ],
 };
 
 export type HomeProject = {
@@ -259,7 +300,7 @@ export const buildingSystems: SectionHead & {
   note: "Line drawings mark systems where project photos are still to come.",
   caseStudy: "View the case study",
   items: [
-    { code: "A", line: "Kitchens, baths, interiors, structural" },
+    { code: "A", line: "New homes, commercial, remodels, structural" },
     { code: "I", line: "Painting, tile, flooring, finishes" },
     {
       code: "E",
@@ -330,6 +371,7 @@ export const closing = {
 for (const code of [
   ...heroSlides.map((s) => s.code),
   ...ticker.map((t) => t.code),
+  ...whatWeBuild.items.map((b) => b.code),
   ...completedProjects.items.map((p) => p.code),
 ]) {
   if (!codeNames[code])

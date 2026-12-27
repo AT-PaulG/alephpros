@@ -16,33 +16,34 @@ export const slugFor = (city: string) =>
 
 /** Featured service per city: a service or sub-service code from lib/services.ts. */
 export const featured: Record<ServiceAreaCity, string> = {
-  Prosper: "E-201", // Chandelier installation
-  Plano: "A-104", // Whole-home renovation
-  Frisco: "A-102", // Kitchen remodeling
-  McKinney: "A-101", // Remodeling & renovation (home office city)
+  Prosper: "A-202", // Build on your lot
+  Plano: "A-304", // Commercial remodeling
+  Frisco: "A-303", // Ground-up commercial construction
+  McKinney: "A-201", // New home construction (home office city)
   Allen: "A-103", // Bathroom remodeling
-  Dallas: "E-101", // Architectural lighting
-  Richardson: "I-102", // Interior painting
-  Garland: "I-201", // Tile & flooring
+  Dallas: "A-301", // Commercial construction
+  Richardson: "A-104", // Whole-home renovation
+  Garland: "A-102", // Kitchen remodeling
   Carrollton: "E-102", // Permanent outdoor lighting
-  Addison: "I-103", // Exterior painting
-  Murphy: "E-103", // Recessed lighting
-  Parker: "P-101", // Plumbing
-  Wylie: "I-205", // Showers & backsplashes
+  Addison: "A-302", // Tenant finish-out
+  Murphy: "A-105", // Structural work & additions
+  Parker: "A-204", // Guest houses & garage apartments
+  Wylie: "A-101", // Remodeling & renovation
 };
 
 export const template = {
-  title: "Construction & remodeling in {city}, TX",
+  title: "General contractor & builder in {city}, TX",
   /** Meta description: leads with the featured service so each city's snippet differs. */
   description:
-    "{service} and every other remodeling, lighting, electrical, plumbing and finish job in {city}, TX. Priced in writing, built to schedule.",
-  lead: "We plan, build and finish homes in {city} and across Dallas–Fort Worth with one team, one schedule and one price.",
+    "{service} in {city}, TX, plus commercial, new home and remodeling projects, from one general contractor. Priced in writing, built to schedule.",
+  lead: "We plan and build commercial and residential projects in {city} and across Dallas–Fort Worth with one team, one schedule and one written price.",
   /** Confirmed by the owner (Nov 2026): jobs across DFW, Prosper to Wylie. */
   worked:
     "AlephPros crews work across {city} and the rest of Dallas–Fort Worth, from Prosper down to Wylie: lighting and chandeliers, whole-home remodels, kitchens, baths, paint and tile.",
   featuredEyebrow: "Featured in {city}",
   recentWork: "Recent {service} work",
-  systemsTitle: "Everything we build in {city}",
+  buildTitle: "What we build in {city}",
+  systemsTitle: "Every trade on one team",
   systemsLead:
     "Every service belongs to one of five building systems. All of them are available in {city}.",
   nearby: "Nearby cities",

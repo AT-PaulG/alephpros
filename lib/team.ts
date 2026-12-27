@@ -85,7 +85,7 @@ export const team: Person[] = [
     role: "Master electrician",
     group: "Field & trades",
     system: "E",
-    license: "326805",
+    // TODO: TDLR lists 326805 as a Journeyman license that expired 10/13/2026; confirm role and license.
     confirmed: false,
   },
   {

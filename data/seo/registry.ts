@@ -34,6 +34,8 @@ import {
 
 /** Date the current content was last reviewed (YYYY-MM-DD). Bump per page when it changes. */
 const CONTENT = "2026-11-19";
+/** Builder repositioning: home, system A and its services, city pages, contact. */
+const BUILDER = "2026-12-27";
 
 export type RegistryEntry = { seo: PageSeo; lastModified: string };
 
@@ -43,11 +45,20 @@ export function registry(): RegistryEntry[] {
     lastModified,
   });
   return [
-    at(homeSeo),
-    at(buildingSystemsSeo),
-    ...systems.map((s) => at(systemSeo(s))),
-    ...services.map((s) => at(serviceSeo(s))),
-    ...services.flatMap((s) => (s.subs ?? []).map((x) => at(subSeo(s, x)))),
+    at(homeSeo, BUILDER),
+    at(buildingSystemsSeo, BUILDER),
+    ...systems.map((s) => at(systemSeo(s), s.code === "A" ? BUILDER : CONTENT)),
+    ...services.map((s) =>
+      at(serviceSeo(s), s.system === "A" ? BUILDER : CONTENT),
+    ),
+    ...services.flatMap((s) =>
+      (s.subs ?? []).map((x) =>
+        at(
+          subSeo(s, x),
+          s.system === "A" && s.code !== "A-101" ? BUILDER : CONTENT,
+        ),
+      ),
+    ),
     at(projectsSeoPage()),
     // A project's own date is the month it was finished.
     ...projects.map((p) => at(projectSeo(p), `${p.completed}-01`)),
@@ -56,9 +67,9 @@ export function registry(): RegistryEntry[] {
     at(lightingStoreSeo),
     ...products.map((p) => at(productSeo(p))),
     at(estimateSeoPage),
-    at(contactSeoPage),
+    at(contactSeoPage, BUILDER),
     at(teamSeoPage),
-    ...serviceAreas.map((c) => at(citySeo(c))),
+    ...serviceAreas.map((c) => at(citySeo(c), BUILDER)),
     ...docs
       .map((d) => legalSeo(d.slug))
       .filter((s) => s !== undefined)

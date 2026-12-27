@@ -196,7 +196,7 @@ export function ContactForm() {
           name="message"
           className="ap-input"
           defaultValue={preProduct ? `I'd like a quote for: ${preProduct}` : ""}
-          placeholder="Rooms, sizes, timing, anything we should know."
+          placeholder="Type of project, size, timing, anything we should know."
         />
       </div>
       <div className="span-2 flex flex-wrap items-center gap-4">

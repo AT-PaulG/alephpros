@@ -11,6 +11,14 @@ in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside th
 │
 ├── /building-systems               The five systems                         app/building-systems/page.tsx
 │   ├── /structural-building        A  Structural & building systems         app/building-systems/[slug]/page.tsx
+│   │   ├── /services/new-home-construction          A-201
+│   │   │   ├── /build-on-your-lot                   A-202
+│   │   │   ├── /teardown-rebuild                    A-203
+│   │   │   └── /guest-houses                        A-204
+│   │   ├── /services/commercial-construction        A-301
+│   │   │   ├── /tenant-finish-out                   A-302
+│   │   │   ├── /ground-up-construction              A-303
+│   │   │   └── /commercial-remodeling               A-304
 │   │   └── /services/remodeling-renovation          A-101                   app/services/[slug]/page.tsx
 │   │       ├── /kitchen-remodeling                  A-102                   app/services/[slug]/[sub]/page.tsx
 │   │       ├── /bathroom-remodeling                 A-103

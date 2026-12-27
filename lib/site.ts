@@ -3,18 +3,20 @@
  * anything still to confirm is marked TODO and kept off the pages.
  * Services live in services.ts, the process in howWeBuild.ts, proof in projects.ts and testimonials.ts.
  */
+export type License = { label: string; holder: string; number: string };
+
 export const site = {
   name: "AlephPros",
   url: "https://www.alephpros.com",
   /** One line used in meta tags, the footer and search results. */
   description:
-    "Construction and remodeling in Dallas–Fort Worth. Planned before it's built, priced in writing, built to schedule.",
+    "General contractor and builder in Dallas–Fort Worth for commercial and residential projects. Planned before it's built, priced in writing, built to schedule.",
   /** Boilerplate for About, press and the Google profile. */
   boilerplate:
-    "AlephPros is a construction and remodeling firm based in McKinney, Texas, serving the Dallas–Fort Worth area. We deliver kitchen and bath remodels, structural renovations, architectural lighting, electrical and smart-home systems, plumbing, painting and surface finishes, with one project team responsible from first measurement to final walkthrough.",
+    "AlephPros is a general contractor and builder based in McKinney, Texas, serving the Dallas–Fort Worth area. We take on commercial and residential projects: new homes, ground-up buildings, tenant finish-outs, remodels and additions, with electrical, plumbing, lighting and finishes run by one project team from first site visit to final walkthrough.",
   /** Internal positioning line; not shown as a headline. */
   positioning:
-    "AlephPros plans, builds and maintains the homes and properties of North Texas, one building system at a time.",
+    "AlephPros plans, builds and maintains the homes and commercial properties of North Texas, one building system at a time.",
   /** Supplied by the owner (Nov 2026). */
   vision:
     "Our goal is to become one of the biggest construction firms in the region. We are starting with home remodeling and will grow as our experience does.",
@@ -35,15 +37,15 @@ export const site = {
     facebook: "https://www.facebook.com/",
     instagram: "https://www.instagram.com/",
   },
-  /** Licenses shown in the footer. Add only numbers that exist. */
-  licenses: [
-    {
-      label: "Master Electrician",
-      holder: "Candace Johnson",
-      number: "326805",
-      system: "E" as const,
-    },
-  ],
+  /**
+   * Licenses shown in the footer and in structured data. Add only numbers checked against the
+   * state's records (tdlr.texas.gov for electrical and HVAC, tsbpe.texas.gov for plumbing).
+   * TODO: 326805 was listed here as a Master Electrician license, but TDLR has it as a
+   * Journeyman Electrician license that expired 10/13/2026 (checked Dec 27, 2026). Add the
+   * current license once the owner supplies it. Texas has no state general contractor license,
+   * so never claim one.
+   */
+  licenses: [] as License[],
 } as const;
 
 /** Cities with a service-area page. */

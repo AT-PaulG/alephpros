@@ -13,7 +13,7 @@ import { Navbar, NavbarFallback } from "./Navbar";
  */
 export function SiteHeader() {
   const card = {
-    title: "Construction & remodeling",
+    title: "Commercial & residential builder",
     lines: [
       `${site.address.city}, ${site.address.region} · Dallas–Fort Worth`,
       site.phone.display,

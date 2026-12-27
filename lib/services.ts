@@ -18,6 +18,8 @@ export type SubService = {
   lead: string;
   includes: string[];
   estimator?: EstimatorKind;
+  /** Common questions, shown on the page. Facts only: permits, licensing rules, how it works. */
+  faqs?: Item[];
   /** Optional extra block rendered by the sub-service template. */
   extra?: "teens";
 };
@@ -39,6 +41,8 @@ export type Service = {
   offerings: Item[];
   lists?: { heading: string; items: string[] }[];
   subs?: SubService[];
+  /** Common questions, shown on the page. Facts only: permits, licensing rules, how it works. */
+  faqs?: Item[];
   /** Options for the request form on this page. */
   form?: { label: string; options: string[] }[];
   /** Related service codes. */
@@ -48,6 +52,286 @@ export type Service = {
 
 export const services: Service[] = [
   /* ---------------- A — Structural & building systems ---------------- */
+  // New construction and commercial come first: AlephPros leads as a builder, and remodeling is
+  // one part of the work (owner, Dec 2026).
+  {
+    slug: "new-home-construction",
+    code: "A-201",
+    system: "A",
+    name: "New home construction",
+    short: "New houses, rebuilds and guest houses, from the slab up.",
+    lead: "We build new homes across Dallas–Fort Worth from the slab up, with one builder responsible for the site, the structure, every trade and the final inspection.",
+    priced: "on site",
+    offerings: [
+      {
+        title: "Preconstruction",
+        body: "Lot review, plans, engineering and a written budget before any ground is broken.",
+      },
+      {
+        title: "Site & foundation",
+        body: "Clearing, grading, utilities and a foundation engineered for North Texas clay.",
+      },
+      {
+        title: "Structure & envelope",
+        body: "Framing, roof, windows and exterior, inspected before the walls close.",
+      },
+      {
+        title: "Systems & finishes",
+        body: "Electrical, plumbing, HVAC, paint, tile and trim on the same schedule.",
+      },
+    ],
+    subs: [
+      {
+        slug: "build-on-your-lot",
+        code: "A-202",
+        name: "Build on your lot",
+        short: "You own the land; we build the house.",
+        lead: "You own the land and we build the house: lot review, plans, permits, foundation, framing and finishes under one contract.",
+        includes: [
+          "Lot, setback and utility review",
+          "Plan and engineering coordination",
+          "Permits and inspections",
+          "Clearing, grading and foundation",
+          "Framing, roof and exterior",
+          "Electrical, plumbing, HVAC and finishes",
+        ],
+        faqs: [
+          {
+            title: "Do I need finished plans first?",
+            body: "No. Bring a survey and an idea of size, and we coordinate the plans and engineering. If you already have drawings, we price from those.",
+          },
+          {
+            title: "What should I check before buying a lot?",
+            body: "Zoning, setbacks, easements, deed restrictions, flood zone, and whether water, sewer and power reach the property line. We review these with you before you commit to a plan.",
+          },
+        ],
+      },
+      {
+        slug: "teardown-rebuild",
+        code: "A-203",
+        name: "Teardown & rebuild",
+        short: "An old house out, a new one in the same place.",
+        lead: "When a house costs more to fix than to replace, we take it down and build a new one on the lot you already own.",
+        includes: [
+          "Remodel or rebuild comparison",
+          "Demolition permit and utility disconnects",
+          "Demolition and haul-off",
+          "New foundation and framing",
+          "Systems and finishes",
+          "Final inspection and walkthrough",
+        ],
+        faqs: [
+          {
+            title: "Is it better to remodel or rebuild?",
+            body: "It depends on the foundation, the structure and how much of the layout you want to change. We look at the house first and price both when both make sense.",
+          },
+        ],
+      },
+      {
+        slug: "guest-houses",
+        code: "A-204",
+        name: "Guest houses & garage apartments",
+        short: "A second building on the lot you have.",
+        lead: "Detached guest houses, garage apartments and backyard offices, built to the same standard as the main house where zoning allows.",
+        includes: [
+          "Zoning and HOA check",
+          "Plans and engineering",
+          "Foundation and framing",
+          "Utility connections",
+          "Kitchen, bath and finishes",
+          "Permits and inspections",
+        ],
+        faqs: [
+          {
+            title: "Can I build a second unit on my lot?",
+            body: "Rules differ by city and by zoning district, and an HOA can add its own. We check both before drawing anything.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        title: "Does a builder need a state license in Texas?",
+        body: "Texas does not license general contractors or home builders at the state level. Cities such as Dallas, Frisco and McKinney require contractors to register before pulling permits, and electricians, plumbers and HVAC contractors hold state licenses.",
+      },
+      {
+        title: "Who handles permits and inspections?",
+        body: "We do. The city reviews the plans, then inspects the work at set stages, and the walls stay open until rough-in passes.",
+      },
+      {
+        title: "How is a new home priced?",
+        body: "After a site visit. We review the lot and the plans, then give you a written, itemized price. Changes are priced and approved before they are built.",
+      },
+      {
+        title: "Do you build custom homes?",
+        body: "Yes, from your plans or ones we coordinate with you. We also build straightforward new houses, rebuilds and guest houses, so a project doesn't have to be a luxury custom home to be a fit.",
+      },
+    ],
+    form: [
+      {
+        label: "Do you own the lot?",
+        options: ["Yes", "Under contract", "Still looking"],
+      },
+    ],
+    related: ["A-301", "A-101", "A-105"],
+  },
+  {
+    slug: "commercial-construction",
+    code: "A-301",
+    system: "A",
+    name: "Commercial construction",
+    short: "Ground-up buildings, tenant finish-outs and commercial remodels.",
+    lead: "We build and finish commercial space across Dallas–Fort Worth: ground-up buildings, tenant finish-outs and remodels, run by one general contractor from permit to certificate of occupancy.",
+    priced: "on site",
+    offerings: [
+      {
+        title: "Preconstruction",
+        body: "Site walk, scope, budget and long-lead orders settled before the lease clock costs you.",
+      },
+      {
+        title: "Permits & code",
+        body: "Drawings, city permits, accessibility review and inspections coordinated by us.",
+      },
+      {
+        title: "Construction",
+        body: "Site, structure, framing, electrical, plumbing, HVAC and finishes on one master schedule.",
+      },
+      {
+        title: "Closeout",
+        body: "Punch list, final inspections and certificate of occupancy, so you can open.",
+      },
+    ],
+    subs: [
+      {
+        slug: "tenant-finish-out",
+        code: "A-302",
+        name: "Tenant finish-out",
+        short: "Office, retail and restaurant build-outs, from shell to open.",
+        lead: "Office, retail and restaurant space built out from an empty shell or a second-generation suite, ready for its certificate of occupancy.",
+        includes: [
+          "Suite walk and landlord requirements",
+          "Demolition of the old layout",
+          "Walls, ceilings and doors",
+          "Electrical, plumbing and HVAC",
+          "Flooring, paint and millwork",
+          "Inspections and certificate of occupancy",
+        ],
+        faqs: [
+          {
+            title: "What is a tenant finish-out?",
+            body: "The work that turns leased space into a working office, shop or restaurant: walls, ceilings, power, plumbing, HVAC and finishes. It is also called a tenant improvement or a build-out.",
+          },
+          {
+            title: "Can the landlord pay for part of it?",
+            body: "Many leases include a tenant improvement allowance. Send us the work letter from your lease and we price the scope against it.",
+          },
+          {
+            title: "When should I bring in the contractor?",
+            body: "Before you sign the lease, if you can. A walk of the suite shows what the power, plumbing and HVAC can already carry, and what you would be paying to add.",
+          },
+        ],
+      },
+      {
+        slug: "ground-up-construction",
+        code: "A-303",
+        name: "Ground-up construction",
+        short: "New commercial buildings, from site work to handover.",
+        lead: "New commercial buildings from bare land to handover: site work, foundation, structure, systems and finishes under one general contractor.",
+        includes: [
+          "Preconstruction budget and schedule",
+          "Civil, structural and architectural coordination",
+          "Site work, utilities and paving",
+          "Foundation and structure",
+          "Electrical, plumbing and HVAC",
+          "Finishes, inspections and closeout",
+        ],
+        faqs: [
+          {
+            title: "Can you work with my architect?",
+            body: "Yes. We price from your architect's drawings, or join early and check cost and schedule while the design is still being drawn.",
+          },
+        ],
+      },
+      {
+        slug: "commercial-remodeling",
+        code: "A-304",
+        name: "Commercial remodeling",
+        short: "Offices, shops and buildings updated while they stay open.",
+        lead: "Offices, storefronts, restaurants and multifamily buildings remodeled in phases, so business can carry on around the work.",
+        includes: [
+          "Phasing plan around your hours",
+          "Demolition and dust control",
+          "New layouts and finishes",
+          "Lighting and electrical upgrades",
+          "Restrooms and accessibility updates",
+          "Exterior and storefront work",
+        ],
+        faqs: [
+          {
+            title: "Can we stay open during the work?",
+            body: "Often, yes. We phase the work area by area and schedule the loud or dusty parts outside your busy hours where the building allows it.",
+          },
+        ],
+      },
+    ],
+    lists: [
+      {
+        heading: "Spaces we build",
+        items: [
+          "Offices",
+          "Retail and storefronts",
+          "Restaurants",
+          "Multifamily and mixed-use",
+        ],
+      },
+      {
+        heading: "Who we work with",
+        items: [
+          "Business owners",
+          "Landlords and property managers",
+          "Developers and investors",
+        ],
+      },
+      {
+        heading: "Ways to start",
+        items: [
+          "Finished drawings to price",
+          "A lease and an empty suite",
+          "Land and an idea",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        title: "Do general contractors need a license in Texas?",
+        body: "There is no state license for general contractors in Texas. Cities such as Dallas, Frisco and McKinney require contractors to register before pulling permits, and electrical, plumbing and HVAC work is done under state-issued trade licenses.",
+      },
+      {
+        title: "Does my project need an accessibility review?",
+        body: "In Texas, commercial projects with an estimated cost of $50,000 or more are registered with the state (TDLR) for an accessibility plan review and inspection. We build that into the schedule.",
+      },
+      {
+        title: "What do you need to price a project?",
+        body: "Drawings if you have them. If not, the address, the size, what the space will be used for and your target opening date are enough for a first site walk.",
+      },
+      {
+        title: "Do you do both commercial and residential?",
+        body: "Yes. The same project management runs both: one plan, one schedule, one person who answers for the job.",
+      },
+    ],
+    form: [
+      {
+        label: "Project",
+        options: [
+          "Tenant finish-out",
+          "Ground-up building",
+          "Commercial remodel",
+          "Not sure yet",
+        ],
+      },
+    ],
+    related: ["A-201", "E-301", "P-101"],
+  },
   {
     slug: "remodeling-renovation",
     code: "A-101",
@@ -159,7 +443,7 @@ export const services: Service[] = [
         options: ["Under $25K", "$25K–$100K", "$100K–$250K", "$250K+"],
       },
     ],
-    related: ["I-101", "I-201", "E-101"],
+    related: ["A-201", "A-301", "I-101", "I-201"],
   },
 
   /* ---------------- I — Surface systems ---------------- */

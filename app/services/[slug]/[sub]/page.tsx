@@ -4,7 +4,11 @@ import { Suspense } from "react";
 import { Estimator } from "@/components/estimators/Estimator";
 import { ClosingBand } from "@/components/home/ClosingBand";
 import { home } from "@/components/patterns/Breadcrumbs";
-import { FactList, TickList } from "@/components/patterns/FeatureGrid";
+import {
+  FactList,
+  FeatureGrid,
+  TickList,
+} from "@/components/patterns/FeatureGrid";
 import { IndexRows } from "@/components/patterns/IndexRows";
 import { PageHero } from "@/components/patterns/PageHero";
 import { PageSkeleton } from "@/components/patterns/PageSkeleton";
@@ -77,7 +81,7 @@ async function SubServicePageBody({ params }: Props) {
         code={item.code}
         title={item.name}
         lead={item.lead}
-        actions={[main, online ? cta.visit : cta.calculate]}
+        actions={[main, online ? cta.visit : labels.call]}
         aside={
           <ServiceAside system={system} code={item.code} online={online} />
         }
@@ -147,10 +151,16 @@ async function SubServicePageBody({ params }: Props) {
         </Section>
       )}
 
+      {item.faqs && item.faqs.length > 0 && (
+        <Section id="questions" title={pageLabels.faqs}>
+          <FeatureGrid items={item.faqs} />
+        </Section>
+      )}
+
       {siblings.length > 0 && (
         <Section
           title={pageLabels.siblings(service.name)}
-          tone={kind ? "white" : "day"}
+          tone={kind || item.faqs ? "white" : "day"}
         >
           <IndexRows
             rows={siblings.map((x) => ({

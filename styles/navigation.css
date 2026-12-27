@@ -114,6 +114,13 @@
     display: flex;
     flex: 1;
     justify-content: center;
+    gap: 18px;
+    white-space: nowrap;
+  }
+}
+
+@media (width >= 80rem) {
+  .nav__links {
     gap: 28px;
   }
 }
@@ -154,6 +161,13 @@
   color: var(--ink);
 }
 
+/* Small laptops: no room for the number beside the links and the button. */
+@media (64rem <= width < 80rem) {
+  .nav__phone {
+    display: none;
+  }
+}
+
 /* The number is shown; the icon is for small layouts if the actions ever return there. */
 .nav__phone .icon {
   display: none;
@@ -164,6 +178,7 @@
   align-items: center;
   height: 44px;
   padding: 0 20px;
+  white-space: nowrap;
   border-radius: 2px;
   background: var(--aleph-black);
   color: var(--aleph-yellow);

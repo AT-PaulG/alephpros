@@ -9,6 +9,7 @@ import { Measurement } from "@/components/home/Measurement";
 import { ProcessSteps } from "@/components/home/ProcessSteps";
 import { Statement } from "@/components/home/Statement";
 import { Ticker } from "@/components/home/Ticker";
+import { WhatWeBuild } from "@/components/home/WhatWeBuild";
 import { JsonLd } from "@/components/seo/JsonLd";
 import * as home from "@/data/home";
 import { homeSeo } from "@/data/seo/pages";
@@ -20,7 +21,7 @@ export const metadata: Metadata = homeSeo.metadata;
 
 /**
  * Home (v4 design). Every word comes from data/home.ts; lists come from lib/.
- * Order: hero + carousel, ticker, statement, completed projects, building systems,
+ * Order: hero + carousel, ticker, statement, what we build, completed projects, building systems,
  * measurement, how a project runs, testimonial, closing band.
  */
 export default function Home() {
@@ -66,6 +67,7 @@ export default function Home() {
         <Ticker items={home.ticker} />
       </div>
       <Statement copy={home.statement} />
+      <WhatWeBuild copy={home.whatWeBuild} />
       <CompletedProjects copy={home.completedProjects} />
       <BuildingSystems
         copy={{

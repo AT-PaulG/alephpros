@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandText } from "@/components/ui/BrandText";
 import { footer } from "@/data/shared";
+import { cityHref } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
 
@@ -12,7 +13,9 @@ import { Logo } from "./Logo";
  */
 export function Footer() {
   const lic = site.licenses[0];
-  const legalLine = `${footer.rights} ${lic.label} license ${lic.number}.`;
+  const legalLine = lic
+    ? `${footer.rights} ${lic.label} license ${lic.number}.`
+    : footer.rights;
   return (
     <footer data-theme="night" className="bg-black text-ink">
       <div className="container-page pt-14 lg:pt-16">
@@ -81,9 +84,7 @@ export function Footer() {
           ))}
           <div>
             <p className="t-caption text-muted">{footer.serviceAreas.title}</p>
-            <p className="t-small mt-3 text-ink">
-              {footer.serviceAreas.cities.join(", ")}
-            </p>
+            <CityLinks className="mt-3 gap-x-4 gap-y-1.5" />
           </div>
         </nav>
 
@@ -101,6 +102,10 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <p className="t-caption mt-8 text-muted">
+            {footer.serviceAreas.title}
+          </p>
+          <CityLinks className="mt-3 gap-x-5 gap-y-3" />
         </nav>
 
         <div className="t-small mt-8 hidden flex-wrap items-center gap-x-7 gap-y-2 text-muted lg:flex">
@@ -145,6 +150,21 @@ export function Footer() {
         <BrandText>{legalLine}</BrandText>
       </p>
     </footer>
+  );
+}
+
+/** Links to every city page, so visitors and search engines can reach them from any page. */
+function CityLinks({ className }: { className: string }) {
+  return (
+    <ul className={`flex flex-wrap ${className}`}>
+      {footer.serviceAreas.cities.map((c) => (
+        <li key={c}>
+          <Link href={cityHref(c)} className="t-small text-ink hover:underline">
+            {c}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
