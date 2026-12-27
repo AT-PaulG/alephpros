@@ -14,6 +14,7 @@ export const cta = {
   visit: { label: "Request a site visit", href: "/contact#site-visit" },
   quoteLike: "Get a quote like this",
   send: "Send message",
+  subscribe: "Subscribe",
   addToQuote: "Add to quote",
   /** "Calculate your chandelier project" etc. */
   calculateFor: (word: string) => `Calculate your ${word} project`,
@@ -24,6 +25,16 @@ export const results = {
   visit: "Visit requested. We'll call to confirm.",
   message: "Message sent. We'll reply within one business day.",
   added: "Added to your quote",
+} as const;
+
+/** Subscribe form in the footer (components/site/SubscribeForm). */
+export const subscribe = {
+  title: "Project news and building tips",
+  lead: "An occasional email from AlephPros. Unsubscribe any time.",
+  label: "Email address",
+  done: "You're subscribed. Check your inbox for a confirmation.",
+  invalid: "Enter an email like name@example.com.",
+  failed: `That didn't go through. Try again, or call ${site.phone.display}.`,
 } as const;
 
 /** Inline links in the desktop header (v4 design). The full menu is the left Drawer. */

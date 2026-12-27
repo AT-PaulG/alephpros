@@ -5,6 +5,7 @@ import { footer } from "@/data/shared";
 import { cityHref } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SubscribeForm } from "./SubscribeForm";
 
 /**
  * Title-block footer, like the corner of a construction drawing, then the link columns and the
@@ -59,6 +60,8 @@ export function Footer() {
             <span className="block lg:hidden">{footer.hoursShort}</span>
           </Cell>
         </div>
+
+        <SubscribeForm />
 
         {/* Link columns (desktop) */}
         <nav

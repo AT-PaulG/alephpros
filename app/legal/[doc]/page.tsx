@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ClosingBand } from "@/components/home/ClosingBand";
 import { home } from "@/components/patterns/Breadcrumbs";
 import { PageHero } from "@/components/patterns/PageHero";
 import { PageSkeleton } from "@/components/patterns/PageSkeleton";
@@ -8,6 +9,7 @@ import { Section } from "@/components/patterns/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { docs, labels } from "@/data/legal";
 import { legalSeo } from "@/data/seo/templates";
+import { band, closingTitle } from "@/data/shared";
 import { legalHref } from "@/lib/routes";
 
 type Props = { params: Promise<{ doc: string }> };
@@ -68,6 +70,7 @@ async function LegalPageBody({ params }: Props) {
           </div>
         )}
       </Section>
+      <ClosingBand copy={band(closingTitle)} />
     </>
   );
 }

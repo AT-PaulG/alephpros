@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { Honeypot } from "@/components/ui/Honeypot";
 import { form, visit } from "@/data/contact";
 import { errors as E } from "@/data/estimate";
 import { services } from "@/lib/services";
@@ -11,7 +12,7 @@ import { systems } from "@/lib/systems";
 type Status =
   | { kind: "idle" }
   | { kind: "sending" }
-  | { kind: "sent" }
+  | { kind: "sent"; message: string }
   | { kind: "error"; message: string };
 
 /**
@@ -52,7 +53,7 @@ export function ContactForm() {
           (await res.json().catch(() => ({}))).error ??
             "The request didn't go through.",
         );
-      setStatus({ kind: "sent" });
+      setStatus({ kind: "sent", message: data.day ? visit.done : form.done });
     } catch (err) {
       setStatus({
         kind: "error",
@@ -65,7 +66,7 @@ export function ContactForm() {
   if (status.kind === "sent") {
     return (
       <output className="notice notice--ok block">
-        <p className="font-semibold">{visit.done}</p>
+        <p className="font-semibold">{status.message}</p>
       </output>
     );
   }
@@ -199,6 +200,7 @@ export function ContactForm() {
           placeholder="Type of project, size, timing, anything we should know."
         />
       </div>
+      <Honeypot />
       <div className="span-2 flex flex-wrap items-center gap-4">
         <button
           className="ap-btn ap-btn--primary"
