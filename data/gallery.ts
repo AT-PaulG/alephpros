@@ -29,6 +29,7 @@ export type FilterId =
   | "fireplace"
   | "staircase"
   | "outdoor-kitchen"
+  | "patio"
   | "commercial";
 
 export type Filter = {
@@ -89,6 +90,7 @@ export const filters: Filter[] = [
     parent: "electrical",
   },
   { id: "outdoor-kitchen", label: "Outdoor kitchens", service: "A-101" },
+  { id: "patio", label: "Patios and patio covers", service: "A-101" },
   { id: "commercial", label: "Commercial interiors", service: "A-301" },
 ];
 
@@ -173,6 +175,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/gable-patio-cover-wood-ceiling.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "Gable patio cover with wood ceiling",
+    alt: "Large gable patio cover with a wood plank ceiling and white posts on the back of a house",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/curved-staircase-wood-floor.jpg`,
     width: 1080,
     height: 1350,
@@ -253,6 +264,15 @@ const work: GalleryPhoto[] = [
     title: "Marble-look bathroom with glass shower and soaking tub",
     alt: "Freestanding white tub beside a glass shower with marble-look tile on every wall",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/compass-patio-pergola.jpg`,
+    width: 739,
+    height: 860,
+    title: "Compass medallion patio under a pergola",
+    alt: "Patio in a multicolor stone pattern with a compass medallion under a wood pergola",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -343,6 +363,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/covered-patio-star-medallion.jpg`,
+    width: 739,
+    height: 1306,
+    title: "Covered patio with star medallion",
+    alt: "Covered brick patio with a stone-pattern floor and a large star medallion",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/black-steel-curved-stairs.jpg`,
     width: 1066,
     height: 1600,
@@ -425,6 +454,15 @@ const work: GalleryPhoto[] = [
     title: "Patterned parquet floor",
     alt: "Patterned wood parquet floor in a room with dark panelled walls",
     tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/stone-pattern-pool-deck.jpg`,
+    width: 739,
+    height: 1306,
+    title: "Stone-pattern pool deck",
+    alt: "Curved pool deck in a brown and tan stone pattern beside a blue pool",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -515,6 +553,16 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/building-gable-patio-cover.jpg`,
+    video: "/videos/building-gable-patio-cover.mp4",
+    width: 720,
+    height: 1280,
+    title: "Building a gable patio cover",
+    alt: "Wood gable patio cover being built on the back of a brick house",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/tubes-foyer.jpg`,
     width: 1200,
     height: 1600,
@@ -594,6 +642,15 @@ const work: GalleryPhoto[] = [
     title: "Black marble-look winding stairs from above",
     alt: "Winding black marble-look stairs with a glass rail beside tall windows, seen from above",
     tags: ["staircase", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/gray-stone-pattern-patio.jpg`,
+    width: 739,
+    height: 1306,
+    title: "Gray stone-pattern patio",
+    alt: "Gray rectangular stone-pattern patio extending from a covered porch",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -680,6 +737,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/multicolor-stone-pattern-patio-star.jpg`,
+    width: 739,
+    height: 1120,
+    title: "Multicolor stone-pattern patio with star",
+    alt: "Patio in a brown, tan and rust stone pattern with a star medallion between two walls",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/staircase-wall-panelling.jpg`,
     video: "/videos/staircase-wall-panelling.mp4",
     width: 720,
@@ -760,6 +826,15 @@ const work: GalleryPhoto[] = [
     title: "Gray kitchen cabinets being installed, Dallas–Fort Worth",
     alt: "Gray shaker kitchen cabinets installed before counters and appliances",
     tags: ["kitchen", "cabinets"],
+  },
+  {
+    kind: "work",
+    src: `${P}/light-stone-pattern-pool-deck.jpg`,
+    width: 739,
+    height: 1286,
+    title: "Light stone-pattern pool deck",
+    alt: "Wide cream stone-pattern deck around a pool beside a yellow house",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -848,6 +923,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/slate-pattern-patio-walk.jpg`,
+    width: 1200,
+    height: 1600,
+    title: "Slate-pattern patio beside a brick house",
+    alt: "Long patio in a cream, red and gray slate pattern beside a dark brick house",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/dark-strip-stair-wall.jpg`,
     width: 1290,
     height: 1229,
@@ -927,6 +1011,15 @@ const work: GalleryPhoto[] = [
     title: "Black marble-look media wall",
     alt: "Black marble-look tile wall with a large TV, a shelf niche and a linear electric fireplace",
     tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/star-medallion-front-entry.jpg`,
+    width: 739,
+    height: 1306,
+    title: "Front entry with star medallion",
+    alt: "Stone and brick front entry with a brown stone-pattern floor and a star medallion",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -1010,6 +1103,15 @@ const work: GalleryPhoto[] = [
     title: "Floor-to-ceiling tile in a small bathroom",
     alt: "Small bathroom with marble-look tile from floor to ceiling and a white vanity",
     tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/tan-stone-pattern-poolside.jpg`,
+    width: 739,
+    height: 1306,
+    title: "Tan stone-pattern poolside patio",
+    alt: "Tan stone-pattern patio between a pool and a covered porch",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -1099,6 +1201,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/flagstone-pattern-patio-star.jpg`,
+    width: 960,
+    height: 540,
+    title: "Star medallion patio with cedar posts",
+    alt: "Tan stone-pattern patio with a star medallion, brown border and cedar posts",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/board-batten-stairs-progress.jpg`,
     width: 1200,
     height: 1600,
@@ -1179,6 +1290,15 @@ const work: GalleryPhoto[] = [
     title: "Tall built-in bookcase, Dallas–Fort Worth",
     alt: "Tall wood bookcase with six open shelves",
     tags: ["cabinets"],
+  },
+  {
+    kind: "work",
+    src: `${P}/tan-stone-pattern-patio-brown-border.jpg`,
+    width: 709,
+    height: 1452,
+    title: "Tan patio with brown border",
+    alt: "Tan stone-pattern patio with star medallions and a dark brown border behind a brick house",
+    tags: ["patio"],
   },
   {
     kind: "work",
@@ -1263,6 +1383,15 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/cedar-pergola-framing.jpg`,
+    width: 417,
+    height: 557,
+    title: "Cedar pergola before the slab is poured",
+    alt: "Cedar pergola standing over steel rebar and wood forms before the concrete is poured",
+    tags: ["patio"],
+  },
+  {
+    kind: "work",
     src: `${P}/tile-cutting.jpg`,
     video: "/videos/tile-cutting.mp4",
     width: 720,
@@ -1343,6 +1472,15 @@ const work: GalleryPhoto[] = [
     title: "White brick built-in grill, Dallas–Fort Worth",
     alt: "Built-in grill between white brick columns with a gray stone counter",
     tags: ["outdoor-kitchen"],
+  },
+  {
+    kind: "work",
+    src: `${P}/flagstone-pattern-patio-cedar-posts.jpg`,
+    width: 669,
+    height: 449,
+    title: "Corner patio with cedar posts",
+    alt: "Raised stone-pattern corner patio with a brown edge and cedar posts",
+    tags: ["patio"],
   },
   {
     kind: "work",
