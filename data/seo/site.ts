@@ -85,7 +85,7 @@ export const openingHours = site.hours.map((h) => {
   };
 });
 
-/** Social profiles, only once they're real (lib/site.ts still has placeholder roots). */
+/** Social profiles, only once they're real. */
 export const sameAs = Object.values(site.social).filter(
   (u) => !/\.com\/?$/.test(u),
 );
