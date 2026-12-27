@@ -9,7 +9,9 @@
  *   data/ideas.ts.
  *
  * Job videos go through `node scripts/clip.mjs` first, which also makes the still.
- * To add a job photo, add an entry to `work` with every filter it belongs to.
+ * To add a job photo, add an entry to `work` with every filter it belongs to. The type-of-work pages
+ * (data/project-types.ts), the sitemap and the structured data follow from that entry; a video also
+ * gets its own page when it has `about`.
  */
 import { type Idea, ideas } from "./ideas";
 import type { Photo } from "./types";
@@ -104,6 +106,12 @@ export type GalleryPhoto = Photo & {
   tags: FilterId[];
   /** Job video (scripts/clip.mjs); `src` is then its still. */
   video?: string;
+  /**
+   * Two to four sentences on what the video shows. Gives the video its own page
+   * (/projects/videos/<file name>), which Google needs before it lists a video. Say only what can be
+   * seen, and leave it out for clips under about 4 seconds or close repeats of another video.
+   */
+  about?: string;
   /** Stock photos only: photographer and source page. */
   by?: string;
   source?: string;
@@ -138,6 +146,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/kitchen-dark-cabinets.jpg`,
     video: "/videos/kitchen-dark-cabinets.mp4",
+    about:
+      "A walk through a finished kitchen: dark wood cabinets, a long black stone island with seating, and a backsplash in white marble with bold dark veining that carries on around the window. Saucer-shaped pendants hang over the island, a farmhouse sink sits under the window, and warm wood floors run on into the next room.",
     width: 720,
     height: 1280,
     title: "Kitchen with dark cabinets and marble backsplash",
@@ -148,6 +158,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/black-gold-accent-wall.jpg`,
     video: "/videos/black-gold-accent-wall.mp4",
+    about:
+      "The same two-story wall before and after. It starts as raised trim laid out in a diagonal pattern on a primed wall, then the finished version appears: black paint with gold trim, a wall-mounted TV and a linear electric fireplace. White built-in shelves and cabinets sit on both sides.",
     width: 720,
     height: 1280,
     title: "Black and gold accent wall with fireplace, Dallas–Fort Worth",
@@ -186,6 +198,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/crystal-wall-sconce-install.jpg`,
     video: "/videos/crystal-wall-sconce-install.mp4",
+    about:
+      "An installer in white gloves hangs the glass crystals on a black and gold wall sconce one at a time, with the light already on. Gloves keep fingerprints off the glass, so the crystals stay clear once the light is lit.",
     width: 720,
     height: 1280,
     title: "Hanging crystals on a wall sconce",
@@ -269,6 +283,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/marble-look-bath-glass-shower.jpg`,
     video: "/videos/marble-look-bath-glass-shower.mp4",
+    about:
+      "A bathroom tiled floor to ceiling in white marble-look tile with gray veins. A freestanding soaking tub with a floor-mounted faucet stands next to a clear glass shower on a tiled half wall, with a rain head, a hand shower and built-in niches. Protective tape is still on the shower controls.",
     width: 720,
     height: 1280,
     title: "Marble-look bathroom with glass shower and soaking tub",
@@ -288,6 +304,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/outdoor-kitchen-brick-smoker.jpg`,
     video: "/videos/outdoor-kitchen-brick-smoker.mp4",
+    about:
+      "A brick outdoor kitchen built around a green ceramic smoker and a gas grill, with a stone counter and black access drawers. The video also shows the job in progress: a post wrapped and taped for protection, and a crew member rolling a clear coat onto the stone counter.",
     width: 720,
     height: 960,
     title: "Brick outdoor kitchen with ceramic smoker, Dallas–Fort Worth",
@@ -298,6 +316,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/oak-floor-applying-finish.jpg`,
     video: "/videos/oak-floor-applying-finish.mp4",
+    about:
+      "A crew member spreads finish across a brown oak floor with a long applicator, working in strips so the wet edge stays even. You can see the difference between the coated boards, which reflect the windows, and the ones still to do.",
     width: 720,
     height: 1280,
     title: "Applying the finish to a wood floor",
@@ -317,6 +337,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/tile-leveling-clips.jpg`,
     video: "/videos/tile-leveling-clips.mp4",
+    about:
+      "The last step after large floor tile sets: knocking off the leveling clips. An installer sweeps a wood board across a new marble-look floor and the red clips snap off at the joints. The clips hold neighboring tiles at the same height while the mortar cures, so the edges line up.",
     width: 720,
     height: 1280,
     title: "Knocking off tile leveling clips",
@@ -327,6 +349,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/bathroom-led-mirror.jpg`,
     video: "/videos/bathroom-led-mirror.mp4",
+    about:
+      "A finished bathroom in gray marble-look tile on the walls and floor. The video goes from a white vanity under a mirror with a lighted frame to a glass-front shower with a built-in niche, a small tile floor and a window for daylight.",
     width: 720,
     height: 1280,
     title: "Marble-look bathroom with lighted mirror, Dallas–Fort Worth",
@@ -337,6 +361,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/oak-floor-finished.jpg`,
     video: "/videos/oak-floor-finished.mp4",
+    about:
+      "A walk over finished wood floors, from the living room with its corner fireplace, between dark kitchen cabinets and back to the windows. The boards were sanded, stained a warm brown and given a glossy finish that shows the grain.",
     width: 720,
     height: 1280,
     title: "Wood floors, sanded and refinished",
@@ -412,6 +438,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/white-tile-fireplace-fine-veins.jpg`,
     video: "/videos/white-tile-fireplace-fine-veins.mp4",
+    about:
+      "A close look at a tall fireplace wall covered in large, glossy white tile with thin black veins. The camera moves up the wall and back to the firebox, showing how the tile meets the black frame around it.",
     width: 720,
     height: 1280,
     title: "White tile fireplace with fine black veins",
@@ -431,6 +459,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/three-tier-crystal-chandelier.jpg`,
     video: "/videos/three-tier-crystal-chandelier.mp4",
+    about:
+      "A three-tier gold and crystal chandelier in a two-story entry, seen from below. It hangs from a single point on a sloped ceiling in front of the tall front window, and the light catches every ring of crystals.",
     width: 720,
     height: 1280,
     title: "Three-tier crystal chandelier in a tall entry",
@@ -460,6 +490,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/built-in-wall-shelves.jpg`,
     video: "/videos/built-in-wall-shelves.mp4",
+    about:
+      "A full wall of custom built-ins before paint. Open cubby shelves fill the middle, tall cabinets stand on both sides, more doors run across the top, and a row of lower cabinets carries the counter along the whole wall.",
     width: 720,
     height: 406,
     title: "Custom built-in wall with shelves and cabinets, Dallas–Fort Worth",
@@ -470,6 +502,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/stone-walk-in-shower.jpg`,
     video: "/videos/stone-walk-in-shower.mp4",
+    about:
+      "A detailed look at a finished bathroom in warm, stone-look slabs: a walk-in glass shower with a black rain head, lighted niches, a wall-hung toilet, and a floating vanity with a black faucet and slim pendants. A strip of light runs around the ceiling edge.",
     width: 576,
     height: 1024,
     title: "Stone-look bathroom with walk-in shower",
@@ -507,6 +541,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/media-wall-prosper.jpg`,
     video: "/videos/media-wall-prosper.mp4",
+    about:
+      "A custom media wall going into a living room in Prosper, before paint. Open shelves frame the space for the TV, with a wood back panel already cut for the outlet, and a long run of lower cabinets with paneled doors sits underneath.",
     width: 478,
     height: 850,
     title: "Custom media wall with shelves, Prosper",
@@ -546,6 +582,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/fireplace-tile-wall.jpg`,
     video: "/videos/fireplace-tile-wall.mp4",
+    about:
+      "A two-story fireplace wall in large porcelain tile, filmed with the lights on. Hidden strips light the wall down both sides and under the hearth, with a wide electric fireplace and a TV in the middle.",
     width: 720,
     height: 900,
     title: "Porcelain tile fireplace wall",
@@ -705,6 +743,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/staircase-tile-celina.jpg`,
     video: "/videos/staircase-tile-celina.mp4",
+    about:
+      "A walk along a curved staircase in Celina with black treads, white risers and a black rail with rectangular iron balusters. At the top, the camera looks over the open landing to the polished marble-look tile and the curved wall below.",
     width: 480,
     height: 854,
     title: "Staircase and tile floor, Celina",
@@ -715,6 +755,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/gold-chandelier-scaffold.jpg`,
     video: "/videos/gold-chandelier-scaffold.mp4",
+    about:
+      "An installer works from tall yellow scaffolding under a gold and crystal chandelier in a two-story room. The fixture is lit while the crystals go on, and a second chandelier can be seen through the opening below.",
     width: 720,
     height: 1280,
     title: "Gold chandelier in a two-story room",
@@ -770,6 +812,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/study-built-ins-dallas.jpg`,
     video: "/videos/study-built-ins-dallas.mp4",
+    about:
+      "A home study in Dallas with new floor-to-ceiling built-ins, still unpainted. Bookshelves sit over a row of drawers and cabinets, and the wiring for lights above the shelves is already in place. In the video we point out how the sections are laid out.",
     width: 478,
     height: 850,
     title: "Study with floor-to-ceiling built-ins, Dallas",
@@ -798,6 +842,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/staircase-wall-panelling.jpg`,
     video: "/videos/staircase-wall-panelling.mp4",
+    about:
+      "A curved stair wall finished in dark gray paneling, with picture-frame trim and groups of narrow vertical strips. Gold and crystal wall lights throw a warm pattern on the panels as the stairs wind up beside them.",
     width: 720,
     height: 900,
     title: "Curved staircase with dark wall paneling",
@@ -890,6 +936,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/grand-crystal-chandelier.jpg`,
     video: "/videos/grand-crystal-chandelier.mp4",
+    about:
+      "A large two-tier crystal chandelier in a grand hall, seen from the floor, from below and up close. As the video says, the fixture was imported from China and came to more than $40,000 with tariffs and installation.",
     width: 720,
     height: 1280,
     title: "Two-tier crystal chandelier in a grand hall",
@@ -909,6 +957,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/bath-wall-tile.jpg`,
     video: "/videos/bath-wall-tile.mp4",
+    about:
+      "Large marble-look wall tile in a bathroom while the mortar sets. Red and yellow leveling clips sit along every joint to keep the tile faces flat with each other, and the gray veins run from one tile to the next around the corner.",
     width: 720,
     height: 1280,
     title: "Setting large bathroom wall tile",
@@ -919,6 +969,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/geometric-trim-stair-wall.jpg`,
     video: "/videos/geometric-trim-stair-wall.mp4",
+    about:
+      "A tall stairwell wall covered in raised trim: long vertical lines broken up by small rectangles. The trim and wall are the same color, so the pattern shows through shadow. Plastic still covers the stairs while the painting is finished.",
     width: 480,
     height: 848,
     title: "Geometric trim stair wall, in progress",
@@ -1103,6 +1155,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/oak-floor-sanding.jpg`,
     video: "/videos/oak-floor-sanding.mp4",
+    about:
+      "A crew member sands the edge of a dark wood floor with a hand-held edge sander, taking the old finish down to bare wood along the baseboard. The big sander can't reach these edges, so they are done by hand before stain and finish.",
     width: 720,
     height: 1280,
     title: "Sanding a dark wood floor",
@@ -1204,6 +1258,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/oak-floor-kitchen-finish.jpg`,
     video: "/videos/oak-floor-kitchen-finish.mp4",
+    about:
+      "Finish going down on a stained wood floor in a kitchen. White cabinets are wrapped in plastic and taped along the bottom edge, and a crew member pulls the finish across the boards with a long applicator.",
     width: 720,
     height: 1280,
     title: "Finish coat on a kitchen floor",
@@ -1243,6 +1299,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/ring-chandelier-install.jpg`,
     video: "/videos/ring-chandelier-install.mp4",
+    about:
+      "Two installers on scaffolding hang a set of lit rings in a two-story living room. The video starts at floor level and moves in as the rings are set at different heights below the ceiling mount.",
     width: 720,
     height: 1280,
     title: "Installing a ring light in a two-story room",
@@ -1289,6 +1347,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/cabinet-shop.jpg`,
     video: "/videos/cabinet-shop.mp4",
+    about:
+      "Inside the shop where the cabinets are made. A woodworker cuts panels at the table saw, and finished cabinet boxes and tall bookcases stand along the wall before they are taken to the house.",
     width: 480,
     height: 848,
     title: "Building custom cabinets in the shop, Dallas–Fort Worth",
@@ -1317,6 +1377,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/black-fireplace-wall-tv.jpg`,
     video: "/videos/black-fireplace-wall-tv.mp4",
+    about:
+      "A floor-to-ceiling fireplace wall in glossy black marble-look tile with thin white veins. A large TV sits above a linear electric fireplace, and the tile wraps the edge of the wall down to the wood floor.",
     width: 720,
     height: 1280,
     title: "Black tile fireplace wall, floor to ceiling",
@@ -1444,6 +1506,8 @@ const work: GalleryPhoto[] = [
     kind: "work",
     src: `${P}/tile-cutting.jpg`,
     video: "/videos/tile-cutting.mp4",
+    about:
+      "A crew member cuts a large white tile outside with a hand grinder, using a bucket as a stand. Cutting outdoors keeps dust and slurry out of the house while the pieces for edges and corners are made to fit.",
     width: 720,
     height: 1280,
     title: "Cutting large tile to fit",

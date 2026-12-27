@@ -1,12 +1,14 @@
 # AlephPros: page architecture
 
 The site's page tree. Every URL here has a route in `app/`, a data file in `data/`, and an entry
-in `app/sitemap.ts` (except the private `/admin`). URLs are built only in `lib/routes.ts`. Anything outside this tree is a 404.
+in `app/sitemap.ts` (except the private `/admin`). URLs are built only in `lib/routes.ts` (the photo and video pages in `lib/gallery.ts`). Anything outside this tree is a 404.
 
 ```
 /                                   Home                                     app/page.tsx
 │
 ├── /projects                       Filterable photo feed (data/gallery.ts)  app/projects/page.tsx
+│   ├── /projects/<type of work>    Our photos of one type of work (9 pages)  app/projects/[slug]/page.tsx   ◆ data/project-types.ts
+│   ├── /projects/videos/[slug]     One job video per page                    app/projects/videos/[slug]/page.tsx ◆ `about` in data/gallery.ts
 │   └── /projects/[slug]            Project page (from the project template) app/projects/[slug]/page.tsx   ◆ slug page
 │
 ├── /building-systems               The five systems                         app/building-systems/page.tsx

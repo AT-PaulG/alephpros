@@ -5,13 +5,17 @@
  *
  * Writes public/videos/<name>.mp4 (small, silent, wordmark in the corner) and a still at
  * assets/photos/<name>.jpg. Then run `node scripts/watermark.mjs` for the still, and add an entry
- * with `video` to `work` in data/gallery.ts. Needs ffmpeg.
+ * with `video` to `work` in data/gallery.ts; add `about` too and the video gets its own page. Needs
+ * ffmpeg and ffprobe.
+ *
+ * Also records the video's length and publish date in data/videos.json, which Google is given.
+ * Re-cutting a video keeps its first date. Commit that file with the video.
  *
  * The sound is removed on purpose: music licensed inside Instagram or Facebook isn't licensed here.
  * --crop keeps that size from the top left. --poster is a time in the original video.
  */
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -54,3 +58,19 @@ ffmpeg(
   path.join(root, "assets/photos", `${name}.jpg`),
 );
 await rm(tmp, { recursive: true });
+
+const infoFile = path.join(root, "data/videos.json");
+const info = JSON.parse(await readFile(infoFile, "utf8"));
+const key = `/videos/${name}.mp4`;
+const seconds = execFileSync("ffprobe", [
+  ...["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0"],
+  path.join(root, "public", key),
+]);
+info[key] = {
+  seconds: Math.round(Number(seconds) * 10) / 10,
+  published: info[key]?.published ?? new Date().toISOString(),
+};
+const sorted = Object.fromEntries(
+  Object.entries(info).sort(([a], [b]) => (a < b ? -1 : 1)),
+);
+await writeFile(infoFile, `${JSON.stringify(sorted, null, 2)}\n`);

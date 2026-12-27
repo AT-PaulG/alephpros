@@ -4,6 +4,14 @@
  * date here (or the project's `completed` month): the sitemap only claims real changes.
  */
 import { docs } from "@/data/legal";
+import { projectTypes } from "@/data/project-types";
+import {
+  photosOfType,
+  type VideoPhoto,
+  videoInfo,
+  videoPages,
+  work,
+} from "@/lib/gallery";
 import { disciplines } from "@/lib/howWeBuild";
 import { products } from "@/lib/products";
 import { projects } from "@/lib/projects";
@@ -26,9 +34,11 @@ import {
   legalSeo,
   productSeo,
   projectSeo,
+  projectTypeSeo,
   serviceSeo,
   subSeo,
   systemSeo,
+  videoSeo,
 } from "./templates";
 
 /** Date the current content was last reviewed (YYYY-MM-DD). Bump per page when it changes. */
@@ -36,7 +46,17 @@ const CONTENT = "2026-11-19";
 /** Builder repositioning: home, system A and its services, city pages, contact. */
 const BUILDER = "2026-12-27";
 
-export type RegistryEntry = { seo: PageSeo; lastModified: string };
+/** Job photos and videos on /projects and its type-of-work pages. Bump when any are added. */
+const PHOTOS = "2026-12-27";
+
+export type RegistryEntry = {
+  seo: PageSeo;
+  lastModified: string;
+  /** Our own photos on the page, for the image sitemap. */
+  images?: string[];
+  /** The video the page is about, for the video sitemap. */
+  video?: VideoPhoto;
+};
 
 export function registry(): RegistryEntry[] {
   const at = (seo: PageSeo, lastModified = CONTENT): RegistryEntry => ({
@@ -58,7 +78,16 @@ export function registry(): RegistryEntry[] {
         ),
       ),
     ),
-    at(projectsSeoPage, BUILDER),
+    { ...at(projectsSeoPage, PHOTOS), images: work.map((p) => p.src) },
+    ...projectTypes.map((t) => ({
+      ...at(projectTypeSeo(t), PHOTOS),
+      images: photosOfType(t).map((p) => p.src),
+    })),
+    ...videoPages.map((p) => ({
+      ...at(videoSeo(p), videoInfo(p).published),
+      images: [p.src],
+      video: p,
+    })),
     // A project's own date is the month it was finished.
     ...projects.map((p) => at(projectSeo(p), `${p.completed}-01`)),
     at(howWeBuildSeo),

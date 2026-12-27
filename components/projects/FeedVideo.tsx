@@ -8,7 +8,14 @@ import type { GalleryPhoto } from "@/data/gallery";
  * stops when scrolled away. Visitors who ask for reduced motion press play instead.
  * Nothing but the still downloads until then.
  */
-export function FeedVideo({ photo }: { photo: GalleryPhoto }) {
+export function FeedVideo({
+  photo,
+  main,
+}: {
+  photo: GalleryPhoto;
+  /** The video is what the page is about (its own page), so its details load right away. */
+  main?: boolean;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -39,7 +46,7 @@ export function FeedVideo({ photo }: { photo: GalleryPhoto }) {
       muted
       loop
       playsInline
-      preload="none"
+      preload={main ? "metadata" : "none"}
       className="block max-h-[85svh] w-full bg-black object-contain"
     />
   );

@@ -1,13 +1,16 @@
 import { ClosingBand } from "@/components/home/ClosingBand";
 import { home } from "@/components/patterns/Breadcrumbs";
+import { IndexRows } from "@/components/patterns/IndexRows";
 import { CardGrid, MediaCard } from "@/components/patterns/MediaCard";
 import { PageHero } from "@/components/patterns/PageHero";
 import { Section } from "@/components/patterns/Section";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { projectTypes } from "@/data/project-types";
 import { index, reviews, seo } from "@/data/projects";
 import { projectsSeoPage } from "@/data/seo/pages";
 import { band, closingTitle } from "@/data/shared";
+import { typeHref } from "@/lib/gallery";
 import { completedLabel, coverPhoto, published } from "@/lib/projects";
 import { projectHref } from "@/lib/routes";
 import { testimonials } from "@/lib/testimonials";
@@ -27,6 +30,16 @@ export default function ProjectsPage() {
       />
 
       <ProjectGallery />
+
+      <Section id="types" title={index.types} rule>
+        <IndexRows
+          rows={projectTypes.map((t) => ({
+            href: typeHref(t),
+            title: t.name,
+            line: t.short,
+          }))}
+        />
+      </Section>
 
       {list.length > 0 && (
         <Section title={index.caseStudies} rule>

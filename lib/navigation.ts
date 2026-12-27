@@ -6,9 +6,10 @@
  * Same shape as the BOAZ Labs site: sections → items → optional children.
  */
 import type { IconName } from "@/components/ui/Icon";
+import { projectTypes } from "@/data/project-types";
+import { typeHref } from "./gallery";
 import { disciplines } from "./howWeBuild";
 import { products } from "./products";
-import { published } from "./projects";
 import { services } from "./services";
 import { site } from "./site";
 import { systems } from "./systems";
@@ -41,8 +42,6 @@ export type SearchEntry = {
   code?: string;
 };
 
-const projectCount = published().length;
-
 export const navigation: NavSection[] = [
   {
     title: "Explore",
@@ -52,7 +51,10 @@ export const navigation: NavSection[] = [
         label: "Projects",
         href: "/projects",
         icon: "projects",
-        count: projectCount || undefined,
+        children: projectTypes.map((t) => ({
+          label: t.menu,
+          href: typeHref(t),
+        })),
       },
       {
         label: "What we build",

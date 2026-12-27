@@ -9,7 +9,7 @@ import type { Seo } from "./types";
 export const seo: Seo = {
   title: "Remodel, Tile & Lighting Projects in DFW | AlephPros",
   description:
-    "Photos and videos of AlephPros tile, bathroom, kitchen, outdoor kitchen, wood floor and chandelier work across Dallas–Fort Worth, plus design ideas for your project.",
+    "Photos and videos of AlephPros staircases, fireplaces, patios, outdoor kitchens, bathrooms, tile, wood floors and chandeliers across Dallas–Fort Worth.",
   path: "/projects",
 };
 
@@ -18,6 +18,7 @@ export const index = {
   lead: "Pick a type of work and scroll through the photos. See something you like? Text us the picture.",
   caseStudies: "Completed projects",
   cardLink: "View project",
+  types: "Projects by type of work",
 };
 
 export const detail = {
