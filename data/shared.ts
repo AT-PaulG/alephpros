@@ -140,6 +140,8 @@ export const footer = {
     { label: "Store", href: "/lighting-store" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy", href: "/legal/privacy" },
+    { label: "Facebook", href: site.social.facebook },
+    { label: "Instagram", href: site.social.instagram },
   ] satisfies Cta[],
   /** Short hours line for the mobile contact cell. */
   hoursShort: "Mon–Sat",

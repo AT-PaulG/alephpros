@@ -37,10 +37,9 @@ export const site = {
     { days: "Mon–Fri", time: "8:00 am – 6:00 pm" },
     { days: "Sat", time: "8:00 am – 5:00 pm" },
   ],
-  // TODO: paste the exact profile URLs.
   social: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/alephpros.contractor",
+    instagram: "https://www.instagram.com/alephpros",
   },
   /**
    * Licenses shown in the footer and in structured data. Add only numbers checked against the
