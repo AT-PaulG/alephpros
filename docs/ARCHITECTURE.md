@@ -1,7 +1,7 @@
 # AlephPros: page architecture
 
 The site's page tree. Every URL here has a route in `app/`, a data file in `data/`, and an entry
-in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside this tree is a 404.
+in `app/sitemap.ts` (except the private `/admin`). URLs are built only in `lib/routes.ts`. Anything outside this tree is a 404.
 
 ```
 /                                   Home                                     app/page.tsx
@@ -66,6 +66,7 @@ in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside th
 ├── /contact                        Contact + site visit request (#site-visit) app/contact/page.tsx
 ├── /service-areas/[city]           17 city pages                            app/service-areas/[city]/page.tsx
 ├── /legal/[doc]                    Privacy, terms                           app/legal/[doc]/page.tsx
+├── /admin                          Private photo upload (noindex, not linked) app/admin/page.tsx
 └── 404                                                                      app/not-found.tsx
 ```
 

@@ -33,6 +33,7 @@ The full page tree, and how the slug pages work, is in **[docs/ARCHITECTURE.md](
 app/                 Routes. Each page.tsx is thin: metadata + sections, words from data/.
   api/quote/         Contact, quote and site-visit requests, emailed to the team (lib/email.ts)
   api/subscribe/     Footer newsletter sign-up
+  admin/, api/uploads/  Private photo upload page (see "Uploading job photos")
 components/
   layout/            Site shell: SiteHeader (server) → Navbar (client) → Drawer (left menu)
   patterns/          Page building blocks: PageHero, Section, IndexRows, FeatureGrid,
@@ -78,6 +79,21 @@ palette for black bands.
 
 **Icons.** Lucide, used only through `components/ui/Icon.tsx` (`<Icon name="phone" />`). To change
 icon library, edit that one file and keep the names.
+
+## Uploading job photos (/admin)
+
+`/admin` is a password page for sending many photos and videos at once. Files go straight from the
+browser to a **private** Vercel Blob store and stay there until someone sorts them; nothing is
+published by uploading. It isn't linked from the site or listed in the sitemap.
+
+| In Vercel | |
+| --- | --- |
+| `ADMIN_PASSWORD` | At least 12 characters. Changing it signs everyone out and stops old links |
+| Storage › Blob, access **Private** | Connected to this project; Vercel adds its own variables |
+
+"Copy message for Claude" makes a read-only link that works for 7 days. To collect the files:
+`node scripts/fetch-uploads.mjs "<link>" <folder outside the repo>`, then follow "Project photos"
+above. Delete an upload on `/admin` once it's sorted, to free the storage.
 
 ## Form emails (Resend)
 

@@ -340,3 +340,25 @@ textarea.ap-input {
   background: var(--ink);
   color: var(--vellum);
 }
+
+/* Upload progress (/admin). */
+.ap-progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--plaster);
+  appearance: none;
+}
+
+.ap-progress::-webkit-progress-bar {
+  background: var(--plaster);
+}
+
+.ap-progress::-webkit-progress-value {
+  background: var(--aleph-yellow);
+}
+
+.ap-progress::-moz-progress-bar {
+  background: var(--aleph-yellow);
+}
