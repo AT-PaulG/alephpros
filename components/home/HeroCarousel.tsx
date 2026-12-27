@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BuildDrawing } from "@/components/graphics/BuildDrawing";
 import { Icon } from "@/components/ui/Icon";
+import { IdeaTag } from "@/components/ui/IdeaTag";
 import { SheetCode } from "@/components/ui/SheetCode";
 import type {
   BuildDrawingName,
@@ -80,15 +81,21 @@ export function HeroCarousel({ slides, copy }: Props) {
               className={`absolute inset-0 transition-opacity duration-500 ${i === index ? "opacity-100" : "opacity-0"}`}
             >
               {s.image ? (
-                <Image
-                  src={s.image.src}
-                  alt={s.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 62vw, 100vw"
-                  preload={i === 0}
-                  className="object-cover"
-                  style={{ objectPosition: s.image.position ?? "50% 50%" }}
-                />
+                <>
+                  <Image
+                    src={s.image.src}
+                    alt={s.image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 62vw, 100vw"
+                    preload={i === 0}
+                    className="object-cover"
+                    style={{ objectPosition: s.image.position ?? "50% 50%" }}
+                  />
+                  <IdeaTag
+                    photo={s.image}
+                    className="top-[92px] left-6 lg:top-10 lg:left-6"
+                  />
+                </>
               ) : (
                 <DrawingPlate name={s.drawing ?? "house"} />
               )}
@@ -272,7 +279,7 @@ function RoundButton({
   );
 }
 
-/** A slide without a real photo shows a line drawing on a dark sheet, never stock or a render. */
+/** A slide without a photo shows a line drawing on a dark sheet. */
 function DrawingPlate({ name }: { name: BuildDrawingName }) {
   return (
     <div className="absolute inset-0 bg-[#16181a] text-white/80">

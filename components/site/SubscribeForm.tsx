@@ -2,7 +2,8 @@
 
 import { type FormEvent, useState } from "react";
 import { Honeypot } from "@/components/ui/Honeypot";
-import { cta, subscribe } from "@/data/shared";
+import { cta, phoneCopy, subscribe } from "@/data/shared";
+import { site } from "@/lib/site";
 
 /** Newsletter sign-up in the footer. Posts to /api/subscribe. */
 export function SubscribeForm() {
@@ -68,7 +69,12 @@ export function SubscribeForm() {
               role="alert"
               className="mt-2 font-semibold text-[13px] text-yellow"
             >
-              {error}
+              {error}{" "}
+              {error === subscribe.failed && (
+                <a href={site.phone.sms} className="underline">
+                  {phoneCopy.textUs}
+                </a>
+              )}
             </p>
           )}
         </form>

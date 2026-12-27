@@ -7,6 +7,7 @@
  *   LEADS_TO         optional; comma-separated inboxes for leads (default: data/emails.ts)
  */
 import { senders } from "@/data/emails";
+import { site } from "@/lib/site";
 
 const API = "https://api.resend.com";
 
@@ -95,7 +96,12 @@ export function letterBody(paragraphs: string[]) {
     html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#000;max-width:600px">${paragraphs
       .map(
         (p) =>
-          `<p style="white-space:pre-wrap">${escapeHtml(p).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}">${u}</a>`)}</p>`,
+          `<p style="white-space:pre-wrap">${escapeHtml(p)
+            .replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}">${u}</a>`)
+            .replaceAll(
+              site.phone.display,
+              `<a href="${site.phone.href}">${site.phone.display}</a>`,
+            )}</p>`,
       )
       .join("")}</div>`,
   };

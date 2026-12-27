@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrowseWork } from "@/components/home/BrowseWork";
 import { BuildingSystems } from "@/components/home/BuildingSystems";
 import { ClosingBand } from "@/components/home/ClosingBand";
 import { CompletedProjects } from "@/components/home/CompletedProjects";
@@ -24,7 +25,7 @@ export const metadata: Metadata = homeSeo.metadata;
 
 /**
  * Home (v4 design). Every word comes from data/home.ts; lists come from lib/.
- * Order: hero + carousel, ticker, statement, what we build, licensing and insurance, completed projects, building systems,
+ * Order: hero + carousel, ticker, statement, what we build, licensing and insurance, photo tiles, completed projects, building systems,
  * measurement, how a project runs, testimonial, closing band.
  */
 export default function Home() {
@@ -74,6 +75,7 @@ export default function Home() {
       <Section id="credentials" title={site.credentials.title}>
         <FeatureGrid items={[...site.credentials.items]} cols={3} />
       </Section>
+      <BrowseWork copy={home.browseWork} />
       <CompletedProjects copy={home.completedProjects} />
       <BuildingSystems
         copy={{

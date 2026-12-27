@@ -27,6 +27,14 @@ export const results = {
   added: "Added to your quote",
 } as const;
 
+/** Phone wording used everywhere the number appears (components/ui/PhoneLinks). */
+export const phoneCopy = {
+  call: "Call",
+  text: "Text",
+  textUs: "Text us",
+  note: "Texting is the best way to reach us.",
+} as const;
+
 /** Subscribe form in the footer (components/site/SubscribeForm). */
 export const subscribe = {
   title: "Project news and building tips",
@@ -34,7 +42,7 @@ export const subscribe = {
   label: "Email address",
   done: "You're subscribed. Check your inbox for a confirmation.",
   invalid: "Enter an email like name@example.com.",
-  failed: `That didn't go through. Try again, or call ${site.phone.display}.`,
+  failed: `That didn't go through. Try again, or text ${site.phone.display}.`,
 } as const;
 
 /** Inline links in the desktop header (v4 design). The full menu is the left Drawer. */
@@ -47,14 +55,14 @@ export const headerLinks: Cta[] = [
   { label: "Commercial interiors", href: "/services/commercial-interiors" },
   { label: "Services", href: "/building-systems" },
   { label: "Projects", href: "/projects" },
-  { label: "Team", href: "/team" },
 ];
 
 export const footer = {
   blurb:
     "New homes, remodeling and commercial interiors across Dallas–Fort Worth.",
   contact: [
-    { label: site.phone.display, href: site.phone.href },
+    { label: `Call ${site.phone.display}`, href: site.phone.href },
+    { label: `Text ${site.phone.display}`, href: site.phone.sms },
     { label: "WhatsApp", href: site.whatsapp },
   ],
   columns: [
@@ -108,7 +116,6 @@ export const footer = {
       links: [
         { label: "Plumbing & water systems", href: "/services/plumbing" },
         { label: "Property management", href: "/services/property-management" },
-        { label: "Team", href: "/team" },
         { label: "Lighting store", href: "/lighting-store" },
         { label: "Contact", href: "/contact" },
       ],
@@ -131,7 +138,6 @@ export const footer = {
     { label: "Building systems", href: "/building-systems" },
     { label: "How we build", href: "/how-we-build" },
     { label: "Store", href: "/lighting-store" },
-    { label: "Team", href: "/team" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy", href: "/legal/privacy" },
     { label: "Facebook", href: site.social.facebook },
@@ -145,10 +151,6 @@ export const footer = {
 export const band = (title: string, action: Cta = cta.calculate) => ({
   title,
   action,
-  call: {
-    label: `Or call ${site.phone.display}`,
-    href: site.phone.href,
-  } satisfies Cta,
 });
 
 /** Closing band heading on inner pages (copy deck, "Closing CTA band"). */

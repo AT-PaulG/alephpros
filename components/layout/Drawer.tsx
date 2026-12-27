@@ -11,9 +11,11 @@ import {
 } from "react";
 import { Logo } from "@/components/site/Logo";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { PhoneLinks } from "@/components/ui/PhoneLinks";
 import type { NavItem, NavSection, SearchEntry } from "@/lib/navigation";
 
 export type DrawerCard = { title: string; lines: string[] };
+type Phone = { display: string; href: string; sms: string };
 
 type DrawerProps = {
   open: boolean;
@@ -22,6 +24,7 @@ type DrawerProps = {
   openByDefault: string[];
   searchExtras: SearchEntry[];
   card: DrawerCard;
+  phone: Phone;
   /** Set to true before opening to land in the search box. */
   focusSearch: RefObject<boolean>;
   onClose: () => void;
@@ -35,7 +38,7 @@ type Result = {
   code?: string;
 };
 
-const EXTERNAL = /^(https?:|mailto:|tel:)/;
+const EXTERNAL = /^(https?:|mailto:|tel:|sms:)/;
 
 /**
  * Left sidebar menu: brand, search, grouped sections with icons, expandable groups with counts,
@@ -50,6 +53,7 @@ export function Drawer({
   openByDefault,
   searchExtras,
   card,
+  phone,
   focusSearch,
   onClose,
 }: DrawerProps) {
@@ -270,6 +274,7 @@ export function Drawer({
           {card.lines.map((line) => (
             <p key={line}>{line}</p>
           ))}
+          <PhoneLinks phone={phone} note className="mt-1" />
         </div>
         <button
           type="button"
@@ -289,7 +294,7 @@ function SheetCode({ code }: { code: string }) {
   return <span className="drawer__code">{code}</span>;
 }
 
-/** Internal links use next/link (and close the drawer); tel:, mailto: and web links open normally. */
+/** Internal links use next/link (and close the drawer); tel:, sms:, mailto: and web links open normally. */
 function ItemLink({
   href,
   className,

@@ -90,7 +90,6 @@ export const navigation: NavSection[] = [
         icon: "store",
         count: products.length,
       },
-      { label: "Team", href: "/team", icon: "about" },
     ],
   },
   {
@@ -106,6 +105,11 @@ export const navigation: NavSection[] = [
         label: `Call ${site.phone.display}`,
         href: site.phone.href,
         icon: "phone",
+      },
+      {
+        label: `Text ${site.phone.display}`,
+        href: site.phone.sms,
+        icon: "text",
       },
     ],
   },

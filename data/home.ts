@@ -2,11 +2,12 @@
  * Home page. Words follow the v4 home design (Designs/V4/80-home-v4-desktop) and, where the
  * design doesn't show a slide, the copy deck (Home › carousel slides).
  * Codes must exist in lib/services.ts; the check at the bottom fails the build if one doesn't.
- * Photos: real AlephPros jobs only, never stock or renders.
+ * Photos: AlephPros jobs, or stock through ideaPhoto(), which labels them "Design idea". No renders.
  */
 import { codeNames } from "@/lib/services";
-import { site } from "@/lib/site";
 import type { SystemCode } from "@/lib/systems";
+import type { FilterId } from "./gallery";
+import { ideaPhoto } from "./ideas";
 import { cta } from "./shared";
 import type { Cta, Fact, Photo, SectionHead, Seo, Statement } from "./types";
 
@@ -70,7 +71,7 @@ export const heroSlides: HeroSlide[] = [
       label: cta.visit.label,
       href: "/contact?service=A-201#site-visit",
     },
-    drawing: "house",
+    image: ideaPhoto("home-framing"),
     facts: [
       {
         label: "Your lot",
@@ -87,7 +88,7 @@ export const heroSlides: HeroSlide[] = [
     title: "Remodeling",
     line: "Kitchens, baths and whole-home renovations, built while you keep living there.",
     ctaWord: "remodeling",
-    drawing: "remodel",
+    image: ideaPhoto("kitchen-waterfall-island"),
     facts: [
       {
         label: "Occupied homes",
@@ -107,7 +108,7 @@ export const heroSlides: HeroSlide[] = [
       label: cta.visit.label,
       href: "/contact?service=A-301#site-visit",
     },
-    drawing: "commercial",
+    image: ideaPhoto("commercial-office"),
     facts: [
       {
         label: "Inside work",
@@ -185,7 +186,7 @@ export const statement: Statement & { link: Cta } = {
 
 /** The three lines of work. Names and links come from lib/services.ts by code. */
 export const whatWeBuild: SectionHead & {
-  items: { code: string; eyebrow: string; body: string }[];
+  items: { code: string; eyebrow: string; body: string; image: Photo }[];
 } = {
   title: "What we build",
   lead: "Residential construction and remodeling, and commercial interiors.",
@@ -194,16 +195,19 @@ export const whatWeBuild: SectionHead & {
       code: "A-201",
       eyebrow: "Residential",
       body: "New houses on your lot, teardowns and rebuilds, and guest houses, from the slab to the final inspection.",
+      image: ideaPhoto("remodel-framing"),
     },
     {
       code: "A-101",
       eyebrow: "Residential",
       body: "Kitchens, baths, whole homes and additions, phased so you can keep living there.",
+      image: ideaPhoto("bath-green-vanity"),
     },
     {
       code: "A-301",
       eyebrow: "Commercial",
       body: "Offices, shops and restaurants built out and updated inside: kitchens, restrooms, tile, lighting and paint.",
+      image: ideaPhoto("commercial-restaurant"),
     },
   ],
 };
@@ -271,6 +275,31 @@ export const completedProjects: SectionHead & {
   ],
 };
 
+/** Photo tiles that open the project feed on one filter (data/gallery.ts). */
+export const browseWork: SectionHead & {
+  items: { filter: FilterId; image: Photo }[];
+} = {
+  title: "Find your project",
+  lead: "Pick a type of work to see photos and ideas.",
+  items: [
+    { filter: "bathroom", image: ideaPhoto("bath-hex-floor") },
+    { filter: "kitchen", image: ideaPhoto("kitchen-shiplap") },
+    { filter: "tile", image: ideaPhoto("tile-shower-bench") },
+    { filter: "wood-to-tile", image: ideaPhoto("tile-entry-marble") },
+    { filter: "carpet-to-tile", image: ideaPhoto("tile-living-room") },
+    {
+      filter: "chandelier",
+      image: {
+        src: "/images/projects/amber-cascade.jpg",
+        alt: "Glass globe cascade chandelier in a two-story room",
+        position: "50% 40%",
+      },
+    },
+    { filter: "electrical", image: ideaPhoto("electric-testing") },
+    { filter: "commercial", image: ideaPhoto("commercial-cafe") },
+  ],
+};
+
 export type HomeSystem = {
   code: SystemCode;
   /** Short list of what the system covers (desktop card). */
@@ -293,16 +322,24 @@ export const buildingSystems: SectionHead & {
   items: HomeSystem[];
 } = {
   title: "Building systems",
-  lead: "Every service belongs to a system, coded like a construction drawing set. Each system is shown through work we've finished.",
+  lead: "Every service belongs to a system, coded like a construction drawing set.",
   leadShort:
     "Every service belongs to a system, coded like a construction drawing set.",
   // "Explore" is on the copy deck's never-use list; the design uses it, so it stays here to change in one place.
   linkLabel: "Explore",
-  note: "Line drawings mark systems where project photos are still to come.",
+  note: "Photos marked “Design idea” are stock photos, shown until we add our own.",
   caseStudy: "View the case study",
   items: [
-    { code: "A", line: "New homes, remodels, commercial interiors" },
-    { code: "I", line: "Painting, tile, flooring, finishes" },
+    {
+      code: "A",
+      line: "New homes, remodels, commercial interiors",
+      image: ideaPhoto("remodel-open-plan"),
+    },
+    {
+      code: "I",
+      line: "Painting, tile, flooring, finishes",
+      image: ideaPhoto("tile-setting-subway"),
+    },
     {
       code: "E",
       line: "Lighting, chandeliers, panels, smart homes",
@@ -314,8 +351,16 @@ export const buildingSystems: SectionHead & {
         alt: "Gold flush-mount fixture with glass bulbs, seen from below",
       },
     },
-    { code: "P", line: "Repiping, heaters, drains, filtration" },
-    { code: "G", line: "Management, rentals, trade training" },
+    {
+      code: "P",
+      line: "Repiping, heaters, drains, filtration",
+      image: ideaPhoto("tile-marble-shower"),
+    },
+    {
+      code: "G",
+      line: "Management, rentals, trade training",
+      image: ideaPhoto("outdoor-porch"),
+    },
   ],
 };
 
@@ -362,10 +407,6 @@ export const testimonial = {
 export const closing = {
   title: "Tell us what you're building.",
   action: cta.calculate,
-  call: {
-    label: `Or call ${site.phone.display}`,
-    href: site.phone.href,
-  } satisfies Cta,
 };
 
 // Every code on the page must be a real service code.

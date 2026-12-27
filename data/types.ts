@@ -1,7 +1,7 @@
 /**
  * Shapes shared by the page data files in data/.
  * Every page reads its words from its own file here; lists (systems, services, projects,
- * products, team) come from the registries in lib/, so each fact lives in one place.
+ * products) come from the registries in lib/, so each fact lives in one place.
  */
 
 export type Seo = {
@@ -24,6 +24,8 @@ export type Photo = {
   src: string;
   alt: string;
   position?: string;
+  /** Stock photo, not an AlephPros job: shown with the "Design idea" label (data/ideas.ts). */
+  idea?: boolean;
   /**
    * Slug of the case study this photo comes from (lib/projects.ts). When that project is
    * published, the photo's space links to its page; until then it shows without a link.

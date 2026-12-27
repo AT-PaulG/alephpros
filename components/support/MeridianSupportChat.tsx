@@ -30,5 +30,12 @@ export function MeridianSupportChat() {
   }, [start]);
 
   if (!SITE_KEY) return null;
-  return <Script src={SCRIPT_URL} strategy="afterInteractive" onLoad={start} onReady={start} />;
+  return (
+    <Script
+      src={SCRIPT_URL}
+      strategy="afterInteractive"
+      onLoad={start}
+      onReady={start}
+    />
+  );
 }

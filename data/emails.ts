@@ -23,7 +23,7 @@ export const thankYou = {
     visit
       ? "Thank you for requesting a site visit. We'll call to confirm the day and time."
       : "Thank you for contacting AlephPros. We'll reply within one business day.",
-    `If it can't wait, call ${site.phone.display} or reply to this email.`,
+    `If it can't wait, text or call ${site.phone.display}, or reply to this email.`,
     signature,
   ],
 };

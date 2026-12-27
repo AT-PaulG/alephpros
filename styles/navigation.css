@@ -177,15 +177,15 @@
   color: var(--ink);
 }
 
-/* Small laptops: no room for the number beside the links and the button. */
+/* Small laptops: no room for the words beside the links and the button, so icons only. */
 @media (64rem <= width < 80rem) {
-  .nav__phone {
+  .nav__phone > span:not(.sr-only) {
     display: none;
   }
 }
 
-/* Desktop shows the number, mobile the icon. */
-@media (width >= 64rem) {
+/* Wide desktops show the words, everything smaller the icons. */
+@media (width >= 80rem) {
   .nav__phone .icon {
     display: none;
   }
@@ -598,4 +598,17 @@
 
 .menu-open {
   overflow: hidden;
+}
+
+/* Text link beside the number: icon only on phones, words on wide desktops. */
+@media (width < 64rem) {
+  .nav__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+@media (width >= 64rem) {
+  .nav__actions {
+    gap: 16px;
+  }
 }

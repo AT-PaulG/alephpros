@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/patterns/Section";
+import { IdeaTag } from "@/components/ui/IdeaTag";
 import { SheetCode } from "@/components/ui/SheetCode";
 import type { whatWeBuild } from "@/data/home";
 import { serviceHref, subHref } from "@/lib/routes";
@@ -23,6 +25,17 @@ export function WhatWeBuild({ copy }: { copy: typeof whatWeBuild }) {
           if (!s) return null;
           return (
             <li key={b.code} className="border-ink border-t-2 pt-6">
+              <div className="relative mb-6 aspect-[4/3] overflow-hidden bg-concrete">
+                <Image
+                  src={b.image.src}
+                  alt={b.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 26vw, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: b.image.position ?? "50% 50%" }}
+                />
+                <IdeaTag photo={b.image} />
+              </div>
               <div className="flex items-center gap-3">
                 <SheetCode code={s.code} tone="solid" className="h-6 px-2" />
                 <span className="t-caption text-muted">{b.eyebrow}</span>

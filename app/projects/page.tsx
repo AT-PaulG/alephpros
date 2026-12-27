@@ -3,31 +3,33 @@ import { home } from "@/components/patterns/Breadcrumbs";
 import { CardGrid, MediaCard } from "@/components/patterns/MediaCard";
 import { PageHero } from "@/components/patterns/PageHero";
 import { Section } from "@/components/patterns/Section";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { index, reviews, seo } from "@/data/projects";
 import { projectsSeoPage } from "@/data/seo/pages";
-import { band, closingTitle, cta } from "@/data/shared";
+import { band, closingTitle } from "@/data/shared";
 import { completedLabel, coverPhoto, published } from "@/lib/projects";
 import { projectHref } from "@/lib/routes";
 import { testimonials } from "@/lib/testimonials";
 
-export const metadata = projectsSeoPage().metadata;
+export const metadata = projectsSeoPage.metadata;
 
-/** /projects: completed projects (only entries with `publish: true` in lib/projects.ts). */
+/** /projects: the filterable photo feed (data/gallery.ts), then published case studies (lib/projects.ts). */
 export default function ProjectsPage() {
   const list = published();
   return (
     <>
-      <JsonLd data={projectsSeoPage().jsonLd} />
+      <JsonLd data={projectsSeoPage.jsonLd} />
       <PageHero
         trail={[home, { label: index.title, href: seo.path }]}
         title={index.title}
         lead={index.lead}
-        actions={[cta.calculate, cta.visit]}
       />
 
-      <Section>
-        {list.length ? (
+      <ProjectGallery />
+
+      {list.length > 0 && (
+        <Section title={index.caseStudies} rule>
           <CardGrid>
             {list.map((p) => {
               const c = coverPhoto(p);
@@ -50,10 +52,8 @@ export default function ProjectsPage() {
               );
             })}
           </CardGrid>
-        ) : (
-          <p className="notice max-w-[64ch]">{index.empty}</p>
-        )}
-      </Section>
+        </Section>
+      )}
 
       {testimonials.length > 0 && (
         <Section

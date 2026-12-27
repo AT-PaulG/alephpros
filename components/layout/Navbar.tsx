@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/site/Logo";
 import { Icon } from "@/components/ui/Icon";
-import { menuLabel } from "@/data/shared";
+import { menuLabel, phoneCopy } from "@/data/shared";
 import type { Cta } from "@/data/types";
 import type { NavSection, SearchEntry } from "@/lib/navigation";
 import { Drawer, type DrawerCard } from "./Drawer";
 
-type Phone = { display: string; href: string };
+type Phone = { display: string; href: string; sms: string };
 
 type NavbarProps = {
   /** Inline desktop links (data/shared.ts › headerLinks). */
@@ -112,6 +112,7 @@ export function Navbar({
         openByDefault={openByDefault}
         searchExtras={searchExtras}
         card={card}
+        phone={phone}
         focusSearch={focusSearch}
         onClose={close}
       />
@@ -149,6 +150,11 @@ function HeaderActions({ phone }: { phone: Phone }) {
         <Icon name="phone" />
         <span>{phone.display}</span>
         <span className="sr-only">Call</span>
+      </a>
+      <a href={phone.sms} className="nav__phone nav__text">
+        <Icon name="text" />
+        <span>{phoneCopy.textUs}</span>
+        <span className="sr-only">at {phone.display}</span>
       </a>
       <Link href="/estimate" className="nav__cta">
         Calculate your project
