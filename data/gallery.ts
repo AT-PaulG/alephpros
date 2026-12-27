@@ -8,6 +8,7 @@
  *   never watermarked, because AlephPros didn't build it or take it. They live in
  *   data/ideas.ts.
  *
+ * Job videos go through `node scripts/clip.mjs` first, which also makes the still.
  * To add a job photo, add an entry to `work` with every filter it belongs to.
  */
 import { type Idea, ideas } from "./ideas";
@@ -20,6 +21,7 @@ export type FilterId =
   | "tile"
   | "wood-to-tile"
   | "carpet-to-tile"
+  | "wood-floor"
   | "electrical"
   | "chandelier"
   | "outdoor-lighting"
@@ -61,6 +63,7 @@ export const filters: Filter[] = [
     service: "I-202",
     parent: "tile",
   },
+  { id: "wood-floor", label: "Wood flooring", service: "I-201" },
   { id: "electrical", label: "Electrical work", service: "E-301" },
   {
     id: "chandelier",
@@ -85,6 +88,8 @@ export type GalleryPhoto = Photo & {
   height: number;
   /** The most specific filters it belongs to; parents are added automatically. */
   tags: FilterId[];
+  /** Job video (scripts/clip.mjs); `src` is then its still. */
+  video?: string;
   /** Stock photos only: photographer and source page. */
   by?: string;
   source?: string;
@@ -104,7 +109,8 @@ export const copy = {
   seeAll: "See all photos",
   text: "Text us about this",
   quote: "Get a quote",
-  photos: (n: number) => `${n} ${n === 1 ? "photo" : "photos"}`,
+  photos: (n: number) =>
+    `${n} ${n === 1 ? "photo or video" : "photos and videos"}`,
   /** Opening line of the text message a visitor sends from a photo. */
   message: (title: string) =>
     `Hi AlephPros, I'd like something like this: ${title}`,
@@ -112,7 +118,46 @@ export const copy = {
 
 const P = "/images/projects";
 
+/** In feed order: the strongest and most varied first. City only where AlephPros has already posted it. */
 const work: GalleryPhoto[] = [
+  {
+    kind: "work",
+    src: `${P}/kitchen-dark-cabinets.jpg`,
+    video: "/videos/kitchen-dark-cabinets.mp4",
+    width: 720,
+    height: 1280,
+    title: "Kitchen with dark cabinets and marble backsplash",
+    alt: "Kitchen with dark wood cabinets, a black stone island, marble backsplash and wood floor",
+    tags: ["kitchen"],
+  },
+  {
+    kind: "work",
+    src: `${P}/ring-chandelier-wylie.jpg`,
+    width: 1080,
+    height: 1350,
+    title: "Six-ring crystal chandelier, Wylie",
+    alt: "Six lit crystal rings hanging in a tall foyer with dark patterned wall panels",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/primary-bath-tiled.jpg`,
+    width: 1024,
+    height: 896,
+    title: "Primary bathroom, new wall and floor tile",
+    alt: "Primary bathroom with large marble-look tile on the walls and floor, lights on",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/oak-floor-finished.jpg`,
+    video: "/videos/oak-floor-finished.mp4",
+    width: 720,
+    height: 1280,
+    title: "Wood floors, sanded and refinished",
+    alt: "Shiny refinished wood floor running through a house",
+    tags: ["wood-floor"],
+  },
   {
     kind: "work",
     src: `${P}/roofline.jpg`,
@@ -124,11 +169,98 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/stone-walk-in-shower.jpg`,
+    video: "/videos/stone-walk-in-shower.mp4",
+    width: 576,
+    height: 1024,
+    title: "Stone-look bathroom with walk-in shower",
+    alt: "Bathroom with beige stone-look walls, glass walk-in shower, lit niches and black fixtures",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/fireplace-tile-wall.jpg`,
+    video: "/videos/fireplace-tile-wall.mp4",
+    width: 720,
+    height: 900,
+    title: "Porcelain tile fireplace wall",
+    alt: "Two-story fireplace wall in white porcelain tile with an electric fireplace, TV and hidden lighting",
+    tags: ["tile", "remodel"],
+  },
+  {
+    kind: "work",
     src: `${P}/tubes-foyer.jpg`,
     width: 1200,
     height: 1600,
     title: "Glass pendant cascade, two-story foyer",
     alt: "Cascade of glass tube pendants in a two-story foyer",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/glass-pendants-scaffold.jpg`,
+    width: 1080,
+    height: 1350,
+    title: "Hanging a glass pendant cascade from scaffolding",
+    alt: "Installer on scaffolding setting glass pendants one by one in a two-story foyer",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/staircase-tile-celina.jpg`,
+    video: "/videos/staircase-tile-celina.mp4",
+    width: 480,
+    height: 854,
+    title: "Staircase and tile floor, Celina",
+    alt: "Curved staircase with black treads and white risers above a polished marble-look tile floor",
+    tags: ["tile", "remodel"],
+  },
+  {
+    kind: "work",
+    src: `${P}/double-vanity-marble-floor.jpg`,
+    width: 1024,
+    height: 1280,
+    title: "Double vanity and marble-look floor",
+    alt: "Bathroom with a long double vanity, white cabinets and polished marble-look floor tile",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/staircase-wall-panelling.jpg`,
+    video: "/videos/staircase-wall-panelling.mp4",
+    width: 720,
+    height: 900,
+    title: "Curved staircase with dark wall paneling",
+    alt: "Curved staircase with dark gray paneled walls and gold wall lights",
+    tags: ["remodel"],
+  },
+  {
+    kind: "work",
+    src: `${P}/grand-crystal-chandelier.jpg`,
+    video: "/videos/grand-crystal-chandelier.mp4",
+    width: 720,
+    height: 1280,
+    title: "Two-tier crystal chandelier in a grand hall",
+    alt: "Large two-tier crystal chandelier with dozens of lamps, seen from below and up close",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/bath-wall-tile.jpg`,
+    video: "/videos/bath-wall-tile.mp4",
+    width: 720,
+    height: 1280,
+    title: "Setting large bathroom wall tile",
+    alt: "Marble-look wall tile held level with red and yellow clips while it sets",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/crystal-ring-anna.jpg`,
+    width: 1080,
+    height: 1350,
+    title: "Crystal ring chandelier, Anna",
+    alt: "Round smoky crystal chandelier over a dining table beside tall windows",
     tags: ["chandelier"],
   },
   {
@@ -142,6 +274,45 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/oak-floor-sanding.jpg`,
+    video: "/videos/oak-floor-sanding.mp4",
+    width: 720,
+    height: 1280,
+    title: "Sanding a dark wood floor",
+    alt: "Crew member sanding the edge of a dark wood floor beside white baseboards",
+    tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
+    src: `${P}/marble-tile-bath.jpg`,
+    width: 1024,
+    height: 1280,
+    title: "Floor-to-ceiling tile in a small bathroom",
+    alt: "Small bathroom with marble-look tile from floor to ceiling and a white vanity",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/freestanding-tub-marble-tile.jpg`,
+    video: "/videos/freestanding-tub-marble-tile.mp4",
+    width: 720,
+    height: 1280,
+    title: "Freestanding tub and tiled shower wall",
+    alt: "Freestanding white tub with a chrome floor faucet beside a marble-look tiled half wall",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/ring-chandelier-install.jpg`,
+    video: "/videos/ring-chandelier-install.mp4",
+    width: 720,
+    height: 1280,
+    title: "Installing a ring light in a two-story room",
+    alt: "Two installers on scaffolding hanging lit ring lights in a two-story living room",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
     src: `${P}/amber-cascade.jpg`,
     width: 900,
     height: 1600,
@@ -151,11 +322,84 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/primary-bath-demolition.jpg`,
+    width: 1024,
+    height: 896,
+    title: "Primary bathroom during demolition",
+    alt: "Primary bathroom with the old wall tile removed and studs showing behind the tub",
+    tags: ["bathroom"],
+  },
+  {
+    kind: "work",
+    src: `${P}/primary-bath-tiling.jpg`,
+    width: 1024,
+    height: 1280,
+    title: "Primary bathroom, tile being set",
+    alt: "Bathroom walls and floor with new large tile held level by clips",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/tile-cutting.jpg`,
+    video: "/videos/tile-cutting.mp4",
+    width: 720,
+    height: 1280,
+    title: "Cutting large tile to fit",
+    alt: "Crew member cutting a large white tile with a hand grinder",
+    tags: ["tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/glass-pendants-close.jpg`,
+    width: 1080,
+    height: 1350,
+    title: "Glass pendants set to height",
+    alt: "Gold and bubble-glass pendants at different heights beside a curved staircase",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
     src: `${P}/flushmount.jpg`,
     width: 1600,
     height: 900,
     title: "Gold flush mount",
     alt: "Gold flush-mount fixture with glass bulbs, seen from below",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/crystal-ring-anna-below.jpg`,
+    width: 1080,
+    height: 1350,
+    title: "Crystal ring chandelier after rewiring, Anna",
+    alt: "Round crystal chandelier hung from a high ceiling, ladder below",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/ring-chandelier-wylie-close.jpg`,
+    width: 1024,
+    height: 1280,
+    title: "Crystal rings up close, Wylie",
+    alt: "Crystal rings lit gold in a dark foyer",
+    tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/crystal-rings-bench.jpg`,
+    width: 1024,
+    height: 1280,
+    title: "Testing rewired crystal rings before hanging",
+    alt: "Crystal rings laid out and lit on a workbench",
+    tags: ["chandelier", "electrical"],
+  },
+  {
+    kind: "work",
+    src: `${P}/ring-chandelier-scaffold.jpg`,
+    width: 1024,
+    height: 748,
+    title: "Final test of the ring chandelier, Wylie",
+    alt: "Lit ring chandelier seen from below through the scaffolding",
     tags: ["chandelier"],
   },
 ];
@@ -176,6 +420,8 @@ export const gallery: GalleryPhoto[] = [...work, ...stock];
 
 /** Filter that matches a service code ("I-205" → tile), for the photo strip on service pages. */
 export function filterForCode(code: string): Filter | undefined {
+  // I-201 covers all flooring; its page leads with tile.
+  if (code === "I-201") return filters.find((f) => f.id === "tile");
   if (code === "E-103") return filters.find((f) => f.id === "electrical");
   return (
     filters.find((f) => f.service === code) ??

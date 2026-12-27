@@ -159,7 +159,7 @@ export const heroSlides: HeroSlide[] = [
     image: {
       src: "/images/projects/roofline.jpg",
       alt: "Brick home at dusk with permanent roofline lighting",
-      position: "50% 30%",
+      position: "50% 0%",
     },
   },
 ];
@@ -243,7 +243,7 @@ export const completedProjects: SectionHead & {
       image: {
         src: "/images/projects/roofline.jpg",
         alt: "Two-story brick home with warm white roofline lighting at dusk",
-        position: "50% 30%",
+        position: "50% 0%",
       },
       wide: true,
     },
@@ -282,9 +282,29 @@ export const browseWork: SectionHead & {
   title: "Find your project",
   lead: "Pick a type of work to see photos and ideas.",
   items: [
-    { filter: "bathroom", image: ideaPhoto("bath-hex-floor") },
-    { filter: "kitchen", image: ideaPhoto("kitchen-shiplap") },
-    { filter: "tile", image: ideaPhoto("tile-shower-bench") },
+    {
+      filter: "bathroom",
+      image: {
+        src: "/images/projects/stone-walk-in-shower.jpg",
+        alt: "Bathroom with stone-look walls and a glass walk-in shower",
+        position: "50% 0%",
+      },
+    },
+    {
+      filter: "kitchen",
+      image: {
+        src: "/images/projects/kitchen-dark-cabinets.jpg",
+        alt: "Kitchen with dark cabinets and marble backsplash",
+        position: "50% 0%",
+      },
+    },
+    {
+      filter: "tile",
+      image: {
+        src: "/images/projects/double-vanity-marble-floor.jpg",
+        alt: "Bathroom with marble-look floor tile",
+      },
+    },
     { filter: "wood-to-tile", image: ideaPhoto("tile-entry-marble") },
     { filter: "carpet-to-tile", image: ideaPhoto("tile-living-room") },
     {
@@ -338,7 +358,10 @@ export const buildingSystems: SectionHead & {
     {
       code: "I",
       line: "Painting, tile, flooring, finishes",
-      image: ideaPhoto("tile-setting-subway"),
+      image: {
+        src: "/images/projects/fireplace-tile-wall.jpg",
+        alt: "Porcelain tile fireplace wall with hidden lighting",
+      },
     },
     {
       code: "E",

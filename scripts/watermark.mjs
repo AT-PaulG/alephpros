@@ -9,13 +9,11 @@
  */
 import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { root, word } from "./wordmark.mjs";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const from = path.join(root, "assets/photos");
 const to = path.join(root, "public/images/projects");
-const fontfile = path.join(root, "assets/fonts/Mayak-Bold.ttf");
 const MAX_SIDE = 1600;
 
 /** Trims applied before marking, as [left, top, width, height] in the original's pixels. */
@@ -23,28 +21,6 @@ const CROPS = {
   // Drops the parked car's licence plate and a video app's mute button.
   "roofline.jpg": [0, 0, 1179, 634],
 };
-
-/** "ALEPHPROS" as white letters of the given pixel height and opacity. */
-async function word(height, opacity) {
-  const { data, info } = await sharp({
-    text: {
-      text: '<span foreground="white">ALEPHPROS</span>',
-      font: "Mayak Bold",
-      fontfile,
-      rgba: true,
-      dpi: 300,
-    },
-  })
-    .resize({ height })
-    .ensureAlpha()
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  const faded = await sharp(data)
-    .linear([1, 1, 1, opacity], [0, 0, 0, 0])
-    .png()
-    .toBuffer();
-  return { data: faded, width: info.width, height: info.height };
-}
 
 async function mark(file) {
   let img = sharp(path.join(from, file)).rotate();
