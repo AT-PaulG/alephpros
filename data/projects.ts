@@ -7,18 +7,16 @@ import { cta } from "./shared";
 import type { Seo } from "./types";
 
 export const seo: Seo = {
-  title: "Completed Projects | AlephPros",
+  title: "Remodel, Tile & Lighting Projects in DFW | AlephPros",
   description:
-    "Real homes, real measurements, real results: what we built across Dallas–Fort Worth, how long it took, and what a project like it costs.",
+    "Photos of AlephPros lighting work in Dallas–Fort Worth, with design ideas for remodels, bathrooms, kitchens, tile and electrical work.",
   path: "/projects",
 };
 
 export const index = {
-  title: "Completed projects",
-  lead: "Real homes, real measurements, real results. Each project shows what we built, how long it took, and what a project like it costs.",
-  filterAll: "All systems",
-  empty:
-    "Project write-ups are being approved by their owners. Check back soon, or calculate your own project now.",
+  title: "Projects",
+  lead: "Pick a type of work and scroll through the photos. See something you like? Text us the picture.",
+  caseStudies: "Completed projects",
   cardLink: "View project",
 };
 

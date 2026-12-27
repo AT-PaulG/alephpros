@@ -19,7 +19,6 @@ import {
   howWeBuildSeo,
   lightingStoreSeo,
   projectsSeoPage,
-  teamSeoPage,
 } from "./pages";
 import {
   citySeo,
@@ -59,7 +58,7 @@ export function registry(): RegistryEntry[] {
         ),
       ),
     ),
-    at(projectsSeoPage()),
+    at(projectsSeoPage, BUILDER),
     // A project's own date is the month it was finished.
     ...projects.map((p) => at(projectSeo(p), `${p.completed}-01`)),
     at(howWeBuildSeo),
@@ -68,7 +67,6 @@ export function registry(): RegistryEntry[] {
     ...products.map((p) => at(productSeo(p))),
     at(estimateSeoPage),
     at(contactSeoPage, BUILDER),
-    at(teamSeoPage),
     ...serviceAreas.map((c) => at(citySeo(c), BUILDER)),
     ...docs
       .map((d) => legalSeo(d.slug))

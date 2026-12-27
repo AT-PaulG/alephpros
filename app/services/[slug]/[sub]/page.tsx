@@ -14,6 +14,7 @@ import { PageHero } from "@/components/patterns/PageHero";
 import { PageSkeleton } from "@/components/patterns/PageSkeleton";
 import { Section } from "@/components/patterns/Section";
 import { ServiceAside } from "@/components/patterns/ServiceAside";
+import { PhotoStrip } from "@/components/projects/PhotoStrip";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   index as systemsIndex,
@@ -93,6 +94,8 @@ async function SubServicePageBody({ params }: Props) {
           className="max-w-[72ch] sm:grid-cols-2 sm:gap-x-10"
         />
       </Section>
+
+      <PhotoStrip code={item.code} />
 
       {item.extra === "teens" && (
         <Section id="program" title={pageLabels.teens.title}>

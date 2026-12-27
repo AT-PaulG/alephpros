@@ -9,13 +9,13 @@ import type { Seo } from "./types";
 export const seo: Seo = {
   title: "Contact AlephPros | General Contractor in McKinney, TX",
   description:
-    "Talk to a DFW builder about a new home, remodel or commercial interior. Call, write or book a site visit; we answer within one business day.",
+    "Talk to a DFW builder about a new home, remodel or commercial interior. Text, call or book a site visit; we answer within one business day.",
   path: "/contact",
 };
 
 export const hero = {
   title: "Contact AlephPros",
-  lead: "Call, write or book a site visit. We answer within one business day, and we'll call to confirm any visit you request.",
+  lead: "Text, call, write or book a site visit. We answer within one business day, and we'll call to confirm any visit you request.",
 };
 
 export const routes = [
@@ -31,8 +31,9 @@ export const routes = [
   },
   {
     title: "Talk to us",
-    body: "Phone and office hours.",
-    action: { label: site.phone.display, href: site.phone.href },
+    body: "Texting is the best way to reach us. You can also call.",
+    action: { label: `Text ${site.phone.display}`, href: site.phone.sms },
+    second: { label: `Call ${site.phone.display}`, href: site.phone.href },
   },
 ];
 

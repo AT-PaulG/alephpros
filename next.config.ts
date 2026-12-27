@@ -70,7 +70,13 @@ const nextConfig: NextConfig = {
         destination: "/how-we-build/:slug",
         permanent: true,
       },
-      { source: "/meet-the-team", destination: "/team", permanent: true },
+      {
+        source: "/meet-the-team",
+        destination: "/how-we-build",
+        permanent: true,
+      },
+      // The team page was removed (owner, Dec 2026).
+      { source: "/team", destination: "/how-we-build", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       // Not in the page tree (docs/ARCHITECTURE.md); temporary until those pages exist.
       {
@@ -78,7 +84,7 @@ const nextConfig: NextConfig = {
         destination: "/building-systems",
         permanent: false,
       },
-      { source: "/about", destination: "/team", permanent: false },
+      { source: "/about", destination: "/how-we-build", permanent: false },
     ];
   },
   turbopack: {

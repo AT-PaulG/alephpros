@@ -50,7 +50,10 @@ lib/                 Registries and logic: systems, services, projects, products
 styles/              Component CSS, one file per area, loaded from app/globals.css in
                      Tailwind's components layer (layout, navigation, home, forms).
 proxy.ts             Real 404 status for unknown slugs (see docs/ARCHITECTURE.md)
-public/images/       Real project photos only (no stock, no renders).
+public/images/       projects/ = AlephPros jobs, watermarked. ideas/ = free stock photos, always labelled
+                     "Design idea" and never watermarked (sources in data/ideas.ts). No renders.
+assets/photos/       Clean originals of our job photos (not served). `node scripts/watermark.mjs`
+                     writes the watermarked copies.
 public/fonts/        Mayak logo font, 4 weights (licensed; keep this repo private).
 docs/                ARCHITECTURE.md: page tree, slug pages, adding a page.
 ```
@@ -59,6 +62,13 @@ docs/                ARCHITECTURE.md: page tree, slug pages, adding a page.
 one place (building systems, services and their codes, projects, products, people) lives once in
 `lib/` and is read from there. Service codes (e.g. `E-201`) are checked at build time: an
 unknown code in `data/home.ts` fails the build.
+
+**Project photos.** `/projects` is a filterable photo feed from `data/gallery.ts`. To add a job photo,
+put the original in `assets/photos/`, run `node scripts/watermark.mjs`, and add an entry to `work`
+in that file. Stock photos can come out as our own replace them.
+
+**Phone number.** Never print it as plain text: use `components/ui/PhoneLinks.tsx`, or a link to
+`site.phone.href` (call) or `site.phone.sms` (text).
 
 **Design tokens.** Colours, type scale and the page column are in `app/globals.css`:
 `--page-width` (80% of the screen on desktop), `--page-gutter` (mobile/tablet side gap) and
@@ -94,4 +104,4 @@ a public repo would redistribute the font. Details in `public/fonts/README.md`.
 ## Content still to confirm
 
 Search for `TODO` in `data/` and `lib/`. Notably: project write-ups (`publish: false` until owners
-approve), testimonial approvals, team names and licence numbers, FAQ and legal text, social URLs.
+approve), testimonial approvals, licence numbers, FAQ and legal text, social URLs.

@@ -14,10 +14,7 @@ import { Navbar, NavbarFallback } from "./Navbar";
 export function SiteHeader() {
   const card = {
     title: "Home builder & commercial interiors",
-    lines: [
-      `${site.address.city}, ${site.address.region} · Dallas–Fort Worth`,
-      site.phone.display,
-    ],
+    lines: [`${site.address.city}, ${site.address.region} · Dallas–Fort Worth`],
   };
 
   return (

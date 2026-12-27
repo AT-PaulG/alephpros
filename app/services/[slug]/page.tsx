@@ -11,6 +11,7 @@ import { PageHero } from "@/components/patterns/PageHero";
 import { PageSkeleton } from "@/components/patterns/PageSkeleton";
 import { Section } from "@/components/patterns/Section";
 import { ServiceAside } from "@/components/patterns/ServiceAside";
+import { PhotoStrip } from "@/components/projects/PhotoStrip";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TextLink } from "@/components/ui/TextLink";
 import {
@@ -95,6 +96,8 @@ async function ServicePageBody({ params }: Props) {
           cols={service.offerings.length === 4 ? 4 : 3}
         />
       </Section>
+
+      <PhotoStrip code={service.code} />
 
       {service.lists && service.lists.length > 0 && (
         <Section>

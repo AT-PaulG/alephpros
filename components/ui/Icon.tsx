@@ -16,10 +16,10 @@ import {
   LayoutGrid,
   ListChecks,
   MapPin,
+  MessageSquareText,
   PanelLeft,
   Phone,
   Search,
-  Users,
   X,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -59,10 +59,10 @@ const icons = {
   build: ListChecks,
   builder: HardHat,
   store: LampCeiling,
-  about: Users,
   quote: Calculator,
   visit: CalendarDays,
   phone: Phone,
+  text: MessageSquareText,
 } satisfies Record<string, IconComponent>;
 
 export type IconName = keyof typeof icons;

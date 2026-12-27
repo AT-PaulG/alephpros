@@ -22,7 +22,7 @@ export function ButtonLink({
       : variant === "secondary"
         ? "border-[1.5px] border-graphite text-ink hover:bg-plaster"
         : "bg-black text-yellow hover:bg-graphite";
-  const external = /^(tel:|mailto:|https?:)/.test(link.href);
+  const external = /^(tel:|sms:|mailto:|https?:)/.test(link.href);
   const cls =
     `inline-flex h-12 items-center justify-center rounded-xs px-6 text-center font-bold text-[15px] ${look} ${className}`.trim();
   return external ? (

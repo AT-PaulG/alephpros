@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { PhoneLinks } from "@/components/ui/PhoneLinks";
 import type { Cta } from "@/data/types";
+import { site } from "@/lib/site";
 
-export type ClosingCopy = { title: string; action: Cta; call: Cta };
+export type ClosingCopy = { title: string; action: Cta };
 
-/** Yellow closing band: one question, the black button, and the phone number. */
+/** Yellow closing band: one question, the black button, and call or text links. */
 export function ClosingBand({ copy }: { copy: ClosingCopy }) {
   return (
     <section
@@ -24,12 +26,7 @@ export function ClosingBand({ copy }: { copy: ClosingCopy }) {
           >
             {copy.action.label}
           </Link>
-          <a
-            href={copy.call.href}
-            className="font-bold text-[15px] hover:underline"
-          >
-            {copy.call.label}
-          </a>
+          <PhoneLinks phone={site.phone} note className="text-[15px]" />
         </div>
       </div>
     </section>

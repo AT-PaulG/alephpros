@@ -9,12 +9,8 @@ import { seo as homeSeoData } from "@/data/home";
 import { hub, seo as hwbSeo } from "@/data/how-we-build";
 import { catalog, seo as storeSeo } from "@/data/lighting-store";
 import { index as projectsIndex, seo as projectsSeo } from "@/data/projects";
-import { hero as teamHero, seo as teamSeo } from "@/data/team";
-import { published } from "@/lib/projects";
 import {
-  businessRef,
   businessSchema,
-  createNoIndexSeo,
   createPageSeo,
   type PageSeo,
   websiteSchema,
@@ -48,18 +44,14 @@ export const howWeBuildSeo: PageSeo = createPageSeo({
   breadcrumbs: [home, { name: hub.title, path: hwbSeo.path }],
 });
 
-/** Indexed only once at least one project is published; until then the page is a placeholder. */
-export const projectsSeoPage = (): PageSeo => {
-  const o = {
-    name: projectsIndex.title,
-    title: projectsSeo.title,
-    description: projectsSeo.description,
-    path: projectsSeo.path,
-    pageType: "CollectionPage",
-    breadcrumbs: [home, { name: projectsIndex.title, path: projectsSeo.path }],
-  };
-  return published().length ? createPageSeo(o) : createNoIndexSeo(o);
-};
+export const projectsSeoPage: PageSeo = createPageSeo({
+  name: projectsIndex.title,
+  title: projectsSeo.title,
+  description: projectsSeo.description,
+  path: projectsSeo.path,
+  pageType: "CollectionPage",
+  breadcrumbs: [home, { name: projectsIndex.title, path: projectsSeo.path }],
+});
 
 export const lightingStoreSeo: PageSeo = createPageSeo({
   name: catalog.title,
@@ -89,20 +81,4 @@ export const contactSeoPage: PageSeo = createPageSeo({
   pageType: "ContactPage",
   breadcrumbs: [home, { name: "Contact", path: contactSeo.path }],
   structuredData: [businessSchema()],
-});
-
-export const teamSeoPage: PageSeo = createPageSeo({
-  name: teamHero.title,
-  title: teamSeo.title,
-  description: teamSeo.description,
-  path: teamSeo.path,
-  pageType: "AboutPage",
-  breadcrumbs: [home, { name: teamHero.title, path: teamSeo.path }],
-  structuredData: [
-    {
-      "@context": "https://schema.org",
-      "@type": "AboutPage",
-      about: businessRef,
-    },
-  ],
 });

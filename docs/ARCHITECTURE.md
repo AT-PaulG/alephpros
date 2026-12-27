@@ -6,7 +6,7 @@ in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside th
 ```
 /                                   Home                                     app/page.tsx
 │
-├── /projects                       Completed projects (published only)      app/projects/page.tsx
+├── /projects                       Filterable photo feed (data/gallery.ts)  app/projects/page.tsx
 │   └── /projects/[slug]            Project page (from the project template) app/projects/[slug]/page.tsx   ◆ slug page
 │
 ├── /building-systems               The five systems                         app/building-systems/page.tsx
@@ -64,7 +64,6 @@ in `app/sitemap.ts`. URLs are built only in `lib/routes.ts`. Anything outside th
 │
 ├── /estimate                       Quote wizard ("Calculate your project")  app/estimate/page.tsx
 ├── /contact                        Contact + site visit request (#site-visit) app/contact/page.tsx
-├── /team                           Team                                     app/team/page.tsx
 ├── /service-areas/[city]           17 city pages                            app/service-areas/[city]/page.tsx
 ├── /legal/[doc]                    Privacy, terms                           app/legal/[doc]/page.tsx
 └── 404                                                                      app/not-found.tsx
@@ -116,7 +115,7 @@ The other slug routes (`/building-systems/[slug]`, `/services/[slug]`, `/service
 ## Pages not in the tree
 
 `/about`, `/services` (index), `/faq` and `/careers` are not routes. Links that pointed at them
-now go to `/team`, `/building-systems` and `/contact`, and `next.config.ts` redirects `/about` and
+now go to `/how-we-build`, `/building-systems` and `/contact`, and `next.config.ts` redirects `/about` and
 `/services` temporarily. Their data files (`data/about.ts`, `data/faq.ts`, `data/careers.ts`) are
 kept for when those pages are added. Old alephpros.com URLs from the copy deck redirect
 permanently (see `next.config.ts › redirects`).

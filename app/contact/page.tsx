@@ -8,6 +8,7 @@ import { Section } from "@/components/patterns/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BrandText } from "@/components/ui/BrandText";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { PhoneLinks } from "@/components/ui/PhoneLinks";
 import { TextLink } from "@/components/ui/TextLink";
 import {
   hero,
@@ -50,6 +51,13 @@ export default function ContactPage() {
                 variant={i === 0 ? "primary" : "secondary"}
                 className="mt-6 w-full"
               />
+              {"second" in r && r.second && (
+                <ButtonLink
+                  link={r.second}
+                  variant="secondary"
+                  className="mt-3 w-full"
+                />
+              )}
             </li>
           ))}
         </ul>
@@ -70,9 +78,9 @@ export default function ContactPage() {
                   `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`,
                 ],
                 ...site.hours.map((h) => [h.days, h.time] as [string, string]),
-                ["Phone", site.phone.display],
               ]}
             />
+            <PhoneLinks phone={site.phone} note className="mt-5 text-[15px]" />
             <TextLink
               link={{ label: "WhatsApp", href: site.whatsapp }}
               className="mt-5"

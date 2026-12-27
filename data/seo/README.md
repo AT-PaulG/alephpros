@@ -28,7 +28,7 @@ X cards with the share image, and JSON-LD rendered by `components/seo/JsonLd`.
 1. **SEO must match the visible page.** Don't add services, claims, places, reviews or ratings
    the page doesn't show. No review stars: reviews aren't approved yet, and Google doesn't show
    stars for reviews a business publishes about itself.
-2. **No content, no index.** `/projects` is noindex until a project is published; draft projects
+2. **No content, no index.** Draft projects
    are noindex (and 404 in production); legal pages are noindex until their text exists. The
    registry and sitemap follow automatically.
 3. **Case studies don't name places.** City pages say only what's confirmed (crews work across

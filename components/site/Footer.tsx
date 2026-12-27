@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandText } from "@/components/ui/BrandText";
-import { footer } from "@/data/shared";
+import { footer, phoneCopy } from "@/data/shared";
 import { cityHref } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
@@ -57,6 +57,7 @@ export function Footer() {
                 {c.label}
               </a>
             ))}
+            <span className="mt-2 block text-muted">{phoneCopy.note}</span>
             <span className="block lg:hidden">{footer.hoursShort}</span>
           </Cell>
         </div>

@@ -20,7 +20,12 @@ export const site = {
   /** Supplied by the owner (Nov 2026). */
   vision:
     "Our goal is to become one of the biggest construction firms in the region. We are starting with home remodeling and will grow as our experience does.",
-  phone: { display: "(469) 610-9328", href: "tel:+14696109328" },
+  phone: {
+    display: "(469) 610-9328",
+    href: "tel:+14696109328",
+    /** Opens a new text message to the same number. */
+    sms: "sms:+14696109328",
+  },
   whatsapp: "https://wa.me/14696109328",
   address: {
     street: "7300 State Hwy 121, Ste 300",

@@ -211,7 +211,15 @@ export function ContactForm() {
         </button>
         {status.kind === "error" && (
           <span className="ap-field__error" role="alert">
-            {status.message} Call {site.phone.display} or try again.
+            {status.message} Try again, or{" "}
+            <a href={site.phone.sms} className="underline">
+              text
+            </a>{" "}
+            or{" "}
+            <a href={site.phone.href} className="underline">
+              call {site.phone.display}
+            </a>
+            .
           </span>
         )}
       </div>

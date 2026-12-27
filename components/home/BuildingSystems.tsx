@@ -4,16 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { SystemDrawing } from "@/components/graphics/SystemDrawing";
+import { IdeaTag } from "@/components/ui/IdeaTag";
 import { SheetCode } from "@/components/ui/SheetCode";
 import type { buildingSystems } from "@/data/home";
+import type { Photo } from "@/data/types";
 import type { BuildingSystem } from "@/lib/systems";
 
 type Copy = typeof buildingSystems;
 
 /**
  * Building systems on a black band.
- * Desktop: five cards in a row. Mobile: a sideways rail of large cards (systems with a photo
- * first), with a position bar and "1 / 5".
+ * Desktop: five cards in a row. Mobile: a sideways rail of large cards (systems with an
+ * AlephPros photo first), with a position bar and "1 / 5".
  * `systems` is passed in from lib/systems.ts so names and slugs have one source.
  */
 export function BuildingSystems({
@@ -26,9 +28,9 @@ export function BuildingSystems({
   const railRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const byCode = new Map(systems.map((s) => [s.code, s]));
-  // Mobile order: photos first; desktop keeps the drawing-set order (A, I, E, P, G).
-  const mobileFirst = (i: { image?: unknown }) =>
-    i.image ? "max-lg:order-first" : "";
+  // Mobile order: our own photos first; desktop keeps the drawing-set order (A, I, E, P, G).
+  const mobileFirst = (i: { image?: Photo }) =>
+    i.image && !i.image.idea ? "max-lg:order-first" : "";
 
   const onScroll = () => {
     const rail = railRef.current;
@@ -73,16 +75,19 @@ export function BuildingSystems({
                 <article className="flex h-full flex-col bg-plaster">
                   <div className="relative aspect-[322/390] overflow-hidden bg-[#eef0ed] text-[#2b2e30] lg:aspect-[240/300]">
                     {item.image ? (
-                      <Image
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        fill
-                        sizes="(min-width: 1024px) 18vw, 82vw"
-                        className="object-cover"
-                        style={{
-                          objectPosition: item.image.position ?? "50% 50%",
-                        }}
-                      />
+                      <>
+                        <Image
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          fill
+                          sizes="(min-width: 1024px) 18vw, 82vw"
+                          className="object-cover"
+                          style={{
+                            objectPosition: item.image.position ?? "50% 50%",
+                          }}
+                        />
+                        <IdeaTag photo={item.image} />
+                      </>
                     ) : (
                       <SystemDrawing
                         code={item.code}
