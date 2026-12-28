@@ -182,6 +182,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/black-fireplace-lit-shelves.jpg`,
+    video: "/videos/black-fireplace-lit-shelves.mp4",
+    about:
+      "A two-story fireplace wall in black marble-look tile, with floating shelves on both sides. LED strips light the shelves and the edges of the black wall, set against slatted panels and white marble-look tile.",
+    width: 464,
+    height: 832,
+    title: "Two-story black fireplace wall with lit shelves",
+    alt: "Tall black marble-look fireplace wall beside floating shelves with LED lighting and slatted panels",
+    tags: ["fireplace", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/white-stacked-stone-fireplace.jpg`,
     width: 1046,
     height: 1600,
@@ -382,6 +394,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/white-floor-tile-setting.jpg`,
+    video: "/videos/white-floor-tile-setting.mp4",
+    about:
+      "A crew member presses a large polished white tile into fresh mortar and checks it against the one beside it. The dark red clips along the joints hold neighboring tiles level while the mortar sets.",
+    width: 720,
+    height: 1066,
+    title: "Setting large white floor tile",
+    alt: "Hands pressing a large polished white floor tile into fresh mortar next to bare concrete",
+    tags: ["tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/tile-leveling-clips.jpg`,
     video: "/videos/tile-leveling-clips.mp4",
     about:
@@ -391,6 +415,18 @@ const work: GalleryPhoto[] = [
     title: "Knocking off tile leveling clips",
     alt: "Installer sweeping a board across a new marble-look tile floor to knock off the leveling clips",
     tags: ["tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/walk-in-shower-lit-niche.jpg`,
+    video: "/videos/walk-in-shower-lit-niche.mp4",
+    about:
+      "A large walk-in shower in marble-look tile, from the walls up to the ceiling lights. It has a long niche with LED lighting, a built-in bench and a patterned shower floor. The bathroom floor outside is still being finished.",
+    width: 720,
+    height: 1280,
+    title: "Walk-in shower with lit niche and bench",
+    alt: "Marble-look walk-in shower with a long LED-lit niche, a built-in bench and a pebble-pattern floor",
+    tags: ["bathroom", "tile"],
   },
   {
     kind: "work",
@@ -723,6 +759,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/home-addition-siding.jpg`,
+    video: "/videos/home-addition-siding.mp4",
+    about:
+      "An addition at the back of a home, with the siding going up. The gray wall panels and vertical trim strips are in place, and a crew member works by the new sliding door.",
+    width: 720,
+    height: 1280,
+    title: "Home addition, siding in progress",
+    alt: "Room addition at the back of a white brick home, with gray siding panels, wood trim strips and a yellow ladder",
+    tags: ["remodel", "framing"],
+  },
+  {
+    kind: "work",
     src: `${P}/patio-wall-framing.jpg`,
     width: 573,
     height: 850,
@@ -896,6 +944,18 @@ const work: GalleryPhoto[] = [
     title: "Gold chandelier in a two-story room",
     alt: "Installer on tall yellow scaffolding under a lit gold and crystal chandelier",
     tags: ["chandelier"],
+  },
+  {
+    kind: "work",
+    src: `${P}/white-floor-tile-clips.jpg`,
+    video: "/videos/white-floor-tile-clips.mp4",
+    about:
+      "Leveling clips go in along the joints of a new white tile floor. They keep the edges of large tiles even with each other until the mortar is dry, and then they come off.",
+    width: 720,
+    height: 1066,
+    title: "Leveling clips on a white tile floor",
+    alt: "Hands placing dark red leveling clips along the joints of a polished white tile floor",
+    tags: ["tile"],
   },
   {
     kind: "work",
@@ -1437,6 +1497,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/shower-tile-gold-panel.jpg`,
+    video: "/videos/shower-tile-gold-panel.mp4",
+    about:
+      "A crew member finishes the joints between white and brown marble-look tile in a shower. A gold shower panel is already on the wall, with warm LED lighting under the bench.",
+    width: 720,
+    height: 1280,
+    title: "Finishing tile in a shower with a gold panel",
+    alt: "Crew member finishing the joints in a shower with white and brown marble-look tile and a gold shower panel",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/marble-tile-bath.jpg`,
     width: 1024,
     height: 1280,
@@ -1758,6 +1830,18 @@ const work: GalleryPhoto[] = [
     title: "Cedar pergola before the slab is poured",
     alt: "Cedar pergola standing over steel rebar and wood forms before the concrete is poured",
     tags: ["patio"],
+  },
+  {
+    kind: "work",
+    src: `${P}/white-floor-tile-layout.jpg`,
+    video: "/videos/white-floor-tile-layout.mp4",
+    about:
+      "The first rows of a polished white tile floor, set out from the wall under the windows. Leveling clips are still in every joint, and the concrete beside them is ready for the next rows.",
+    width: 720,
+    height: 1280,
+    title: "White tile floor, set and leveled",
+    alt: "Polished white floor tile in rows with leveling clips in every joint, under a row of windows",
+    tags: ["tile"],
   },
   {
     kind: "work",
