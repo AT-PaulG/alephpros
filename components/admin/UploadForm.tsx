@@ -47,7 +47,7 @@ type Item = { file: File; path: string; sent: number; done: boolean };
 type State =
   | { kind: "choosing" }
   | { kind: "sending" }
-  | { kind: "done"; count: number }
+  | { kind: "done"; count: number; started: boolean }
   | { kind: "failed"; message: string };
 
 /** Pick many photos and videos at once and send them, with optional notes about the job. */
@@ -156,13 +156,21 @@ export function UploadForm({ onChange }: { onChange: () => Promise<void> }) {
     await Promise.all(Array.from({ length: AT_ONCE }, () => worker(small)));
     await worker(big);
 
+    // Also after a partial upload: what arrived can be sorted while the rest is tried again.
+    const answer =
+      failures < queue.length &&
+      (await fetch("/api/uploads/start", { method: "POST" }).catch(() => null));
     if (failures) {
       setState({
         kind: "failed",
         message: `${fileCount(failures)} didn't go through. The rest are uploaded.`,
       });
     } else {
-      setState({ kind: "done", count: items.length });
+      setState({
+        kind: "done",
+        count: items.length,
+        started: !!answer && answer.ok,
+      });
       setItems([]);
       setSkipped([]);
       setJob("");
@@ -207,8 +215,10 @@ export function UploadForm({ onChange }: { onChange: () => Promise<void> }) {
 
       {state.kind === "done" && (
         <output className="notice notice--ok mt-6 block font-semibold">
-          {fileCount(state.count)} uploaded. Send the message to Claude to get
-          them sorted.
+          {fileCount(state.count)} uploaded.{" "}
+          {state.started
+            ? "Claude is sorting them now, and will post in your project when they're live."
+            : "Sorting didn't start by itself. Press “Sort these now”."}
         </output>
       )}
       {skipped.length > 0 && (

@@ -89,21 +89,26 @@ published by uploading. It isn't linked from the site or listed in the sitemap.
 
 | In Vercel | |
 | --- | --- |
-| `ADMIN_PASSWORD` | At least 12 characters. Changing it signs everyone out and stops old links and pickup keys |
+| `ADMIN_PASSWORD` | At least 12 characters. Changing it signs everyone out and stops the pickup key |
+| `PICKUP_TOKEN` | Starts the sorting when an upload finishes (below) |
 | Storage › Blob, access **Private** | Connected to this project; Vercel adds its own variables |
 
-Claude collects new uploads every hour with a pickup key. The key comes from `/admin` › "Automatic
-pickup" and is saved as a network secret in the Claude cloud environment (host `www.alephpros.com`,
-header `x-upload-key`), so it's never in a chat, a file or a URL. It works for a year, and only
-lists, downloads and deletes uploaded files.
+A finished upload starts Claude's scheduled task "Job photo pickup on upload" (`startPickup` in
+`lib/uploads.ts`); nothing runs on a timer. "Sort these now" on `/admin` starts it by hand. Two keys,
+neither ever in a chat, a file or a URL:
+
+- `PICKUP_TOKEN` in Vercel lets the site start that one task. It comes from the task's API trigger on
+  claude.ai/code/routines.
+- The pickup key lets Claude list, download and delete uploaded files. It comes from `/admin` ›
+  "Automatic pickup" and is saved as a network secret in the Claude cloud environment (host
+  `www.alephpros.com`, header `x-upload-key`). It works for a year.
+
+What the task does:
 
 1. `node scripts/fetch-uploads.mjs <folder outside the repo>`, then follow "Project photos" above.
 2. Once a photo or video is live, delete its file:
    `curl -X DELETE "https://www.alephpros.com/api/uploads?path=inbox/<upload>/<file>"`.
 3. Leave anything in doubt where it is, and ask.
-
-"Copy message for Claude" is the way without the key: a read-only link that works for 7 days, given
-to the script as its second argument.
 
 ## Form emails (Resend)
 

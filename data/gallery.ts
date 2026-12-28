@@ -998,6 +998,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/oak-floor-sanding-half-done.jpg`,
+    video: "/videos/oak-floor-sanding-half-done.mp4",
+    about:
+      "A dark wood floor partway through sanding. The old stain is gone from most of the kitchen side, the drum sander waits at the edge of the dark boards, and the next room is almost all bare wood, ready for its new color.",
+    width: 720,
+    height: 1280,
+    title: "Dark wood floor, half sanded to bare wood",
+    alt: "Wood floor half sanded, with bare light boards beside the old dark finish and a red drum sander by the window",
+    tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
     src: `${P}/fireplace-wall-ready-for-tile.jpg`,
     video: "/videos/fireplace-wall-ready-for-tile.mp4",
     about:

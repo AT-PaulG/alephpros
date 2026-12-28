@@ -2,7 +2,6 @@ import { type NextRequest, NextResponse } from "next/server";
 import { BATCH, UPLOAD_PATH } from "@/data/admin";
 import {
   canRead,
-  collectLink,
   deleteFile,
   deleteUpload,
   isPickup,
@@ -25,8 +24,8 @@ function failed(what: string, err: unknown) {
 }
 
 /**
- * What's waiting in the inbox. For the pickup or a collect link (?key=) each file also carries a
- * download address; signed in on /admin, the answer carries the collect link and pickup key.
+ * What's waiting in the inbox. For the pickup each file also carries a download address;
+ * signed in on /admin, the answer carries the pickup key.
  */
 export async function GET(req: NextRequest) {
   const setup = missingSetup();
@@ -37,17 +36,16 @@ export async function GET(req: NextRequest) {
     const uploads = await listUploads();
     if (signedIn(req))
       return NextResponse.json(
-        { uploads, link: collectLink(), pickupKey: makeKey("pickup") },
+        { uploads, pickupKey: makeKey("pickup") },
         { headers },
       );
-    const key = req.nextUrl.searchParams.get("key");
     return NextResponse.json(
       {
         uploads: uploads.map((u) => ({
           ...u,
           files: u.files.map((f) => ({
             ...f,
-            url: `${req.nextUrl.origin}/api/uploads/file?${new URLSearchParams(key ? { path: f.path, key } : { path: f.path })}`,
+            url: `${req.nextUrl.origin}/api/uploads/file?${new URLSearchParams({ path: f.path })}`,
           })),
         })),
       },
