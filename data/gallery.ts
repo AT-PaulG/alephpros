@@ -998,6 +998,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/oak-floor-drum-sanding.jpg`,
+    video: "/videos/oak-floor-drum-sanding.mp4",
+    about:
+      "A crew member runs a drum sander across a dark oak floor. Each pass takes the old stain down to light, bare wood. The big machine does the open floor, and the edges are sanded separately.",
+    width: 720,
+    height: 1280,
+    title: "Drum sanding a dark oak floor",
+    alt: "Crew member running a red drum sander over a dark oak floor, with bare wood behind it",
+    tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
     src: `${P}/oak-floor-sanding-half-done.jpg`,
     video: "/videos/oak-floor-sanding-half-done.mp4",
     about:
@@ -1243,6 +1255,18 @@ const work: GalleryPhoto[] = [
     title: "White stair wall with dark vertical strips",
     alt: "White two-story stair wall with short dark wood strips beside curved stairs",
     tags: ["staircase"],
+  },
+  {
+    kind: "work",
+    src: `${P}/oak-floor-damp-grain.jpg`,
+    video: "/videos/oak-floor-damp-grain.mp4",
+    about:
+      "A crew member wipes a patch of bare oak floor beside a marble-look fireplace. The wiped boards turn dark and show their grain, next to dry boards and a pile of wood shavings.",
+    width: 720,
+    height: 1280,
+    title: "Bringing out the grain on a bare oak floor",
+    alt: "Bare oak floor with one darkened patch showing the grain, next to a marble-look fireplace and wood shavings",
+    tags: ["wood-floor"],
   },
   {
     kind: "work",
@@ -1545,6 +1569,18 @@ const work: GalleryPhoto[] = [
     title: "Dark stone outdoor kitchen with sink, Dallas–Fort Worth",
     alt: "Long dark stone outdoor kitchen with a grill, fridge and sink on a covered patio",
     tags: ["outdoor-kitchen"],
+  },
+  {
+    kind: "work",
+    src: `${P}/oak-floor-hand-prep-shavings.jpg`,
+    video: "/videos/oak-floor-hand-prep-shavings.mp4",
+    about:
+      "A crew member works along an oak floor by hand near the wall, with wood shavings still on the bare boards. The darker, richer boards in front show how much the grain stands out next to the freshly sanded wood.",
+    width: 720,
+    height: 1280,
+    title: "Working an oak floor by hand",
+    alt: "Hand working along oak boards beside a white baseboard, with curled wood shavings on the bare floor",
+    tags: ["wood-floor"],
   },
   {
     kind: "work",

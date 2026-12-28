@@ -179,9 +179,21 @@
     "seconds": 12.5,
     "published": "2026-12-27T05:36:51+00:00"
   },
+  "/videos/oak-floor-damp-grain.mp4": {
+    "seconds": 9.9,
+    "published": "2026-12-28T04:48:28.022Z"
+  },
+  "/videos/oak-floor-drum-sanding.mp4": {
+    "seconds": 3.4,
+    "published": "2026-12-28T04:48:17.550Z"
+  },
   "/videos/oak-floor-finished.mp4": {
     "seconds": 25,
     "published": "2026-12-27T04:58:27+00:00"
+  },
+  "/videos/oak-floor-hand-prep-shavings.mp4": {
+    "seconds": 6.7,
+    "published": "2026-12-28T04:48:21.151Z"
   },
   "/videos/oak-floor-kitchen-finish.mp4": {
     "seconds": 8.1,
