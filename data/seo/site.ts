@@ -26,10 +26,11 @@ export const seoSite = {
   googleVerification: process.env.GOOGLE_SITE_VERIFICATION,
   /** Generated share card (app/opengraph-image.tsx). */
   ogImage: {
-    path: "/opengraph-image",
+    /** Raise the number when the card changes: messaging apps keep the old picture per URL. */
+    path: "/opengraph-image?v=2",
     width: 1200,
     height: 630,
-    alt: "AlephPros, home builder and commercial interiors in Dallas–Fort Worth",
+    alt: "AlephPros, Dallas–Fort Worth kitchens, tile and complete interiors, residential and commercial",
   },
 } as const;
 

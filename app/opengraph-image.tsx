@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { seoSite } from "@/data/seo/site";
-import { systems } from "@/lib/systems";
 
 /**
  * The share card for every page (WhatsApp, Facebook, LinkedIn, X, iMessage previews).
@@ -17,6 +16,7 @@ export const size = {
 export const contentType = "image/png";
 
 const yellow = "#f5c400";
+const work = ["Kitchens", "Tile", "Bathrooms", "Floors", "Lighting"];
 
 export default async function Image() {
   const [bold, medium] = await Promise.all([
@@ -60,17 +60,17 @@ export default async function Image() {
             lineHeight: 1.02,
           }}
         >
-          Home builder & commercial interiors
+          DFW kitchens, tile & complete interiors
         </div>
         <div style={{ fontSize: 38, fontWeight: 500, color: "#eceeeb" }}>
-          Dallas–Fort Worth · Priced in writing, built to schedule
+          Residential & commercial · Dallas–Fort Worth
         </div>
       </div>
 
       <div style={{ display: "flex", gap: 16 }}>
-        {systems.map((s) => (
+        {work.map((w) => (
           <div
-            key={s.code}
+            key={w}
             style={{
               display: "flex",
               alignItems: "center",
@@ -83,8 +83,8 @@ export default async function Image() {
               whiteSpace: "nowrap",
             }}
           >
-            <span style={{ color: yellow, fontWeight: 700 }}>{s.code}</span>
-            {s.short.split(" ")[0]}
+            <div style={{ width: 12, height: 12, background: yellow }} />
+            {w}
           </div>
         ))}
       </div>
