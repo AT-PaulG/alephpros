@@ -8,7 +8,8 @@
  *
  * Environment (Vercel › Project):
  *   ADMIN_PASSWORD   required; at least 12 characters. Changing it signs everyone out and stops
- *                    every link made before.
+ *                    the pickup key.
+ *   PICKUP_TOKEN     lets a finished upload start Claude's pickup (see the README)
  *   Blob variables   added by Vercel when a private Blob store is connected to the project
  */
 import {
@@ -19,13 +20,17 @@ import {
 } from "node:crypto";
 import { del, get, list, put } from "@vercel/blob";
 import type { NextRequest } from "next/server";
-import { BATCH, INBOX, PICKUP_HEADER, type UploadDetails } from "@/data/admin";
-import { site } from "@/lib/site";
+import {
+  BATCH,
+  INBOX,
+  PICKUP_HEADER,
+  PICKUP_URL,
+  type UploadDetails,
+} from "@/data/admin";
 
 export const COOKIE = "ap_admin";
 const DAY = 24 * 60 * 60;
 export const SESSION_SECONDS = 30 * DAY;
-const LINK_SECONDS = 7 * DAY;
 const PICKUP_SECONDS = 365 * DAY;
 const MIN_PASSWORD = 12;
 
@@ -41,14 +46,13 @@ export function missingSetup(): string | null {
 // ---------------------------------------------------------------- Access
 
 /**
- * session: the signed-in page. link: read-only, for collecting the files by hand. pickup: collects
- * files on a schedule and deletes each one once it's published; sent as a header, never in a URL.
+ * session: the signed-in page. pickup: Claude collecting the files, and deleting each one once it's
+ * published; sent as a header, never in a URL.
  */
-type Scope = "session" | "link" | "pickup";
+type Scope = "session" | "pickup";
 
 const SECONDS: Record<Scope, number> = {
   session: SESSION_SECONDS,
-  link: LINK_SECONDS,
   pickup: PICKUP_SECONDS,
 };
 
@@ -93,19 +97,32 @@ export const rightPassword = (given: string) =>
 export const signedIn = (req: NextRequest) =>
   validKey("session", req.cookies.get(COOKIE)?.value);
 
-/** The scheduled pickup, which may read files and delete them one at a time. */
+/** Claude's pickup, which may read files and delete them one at a time. */
 export const isPickup = (req: NextRequest) =>
   validKey("pickup", req.headers.get(PICKUP_HEADER));
 
-/** Reading is allowed when signed in, for the pickup, or with a link that hasn't expired. */
-export const canRead = (req: NextRequest) =>
-  signedIn(req) ||
-  isPickup(req) ||
-  validKey("link", req.nextUrl.searchParams.get("key"));
+export const canRead = (req: NextRequest) => signedIn(req) || isPickup(req);
 
-/** Read-only address of the upload list, good for a week. */
-export const collectLink = () =>
-  `${site.url}/api/uploads?key=${encodeURIComponent(makeKey("link"))}`;
+/** Starts Claude's pickup. Returns what went wrong, or null when it's on its way. */
+export async function startPickup(): Promise<string | null> {
+  const token = process.env.PICKUP_TOKEN;
+  if (!token) return "Automatic sorting isn't set up yet.";
+  try {
+    const res = await fetch(PICKUP_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token.trim()}`,
+        "anthropic-version": "2023-06-01",
+      },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.ok) return null;
+    console.error(`[uploads] pickup: ${res.status} ${await res.text()}`);
+  } catch (err) {
+    console.error(`[uploads] pickup: ${String(err)}`);
+  }
+  return "Claude couldn't be started.";
+}
 
 // ---------------------------------------------------------------- Files
 

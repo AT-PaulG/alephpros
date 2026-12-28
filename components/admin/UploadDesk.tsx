@@ -9,7 +9,7 @@ type View =
   | { kind: "loading" }
   | { kind: "setup" | "error"; message: string }
   | { kind: "signed-out" }
-  | { kind: "ready"; uploads: Upload[]; link: string; pickupKey: string };
+  | { kind: "ready"; uploads: Upload[]; pickupKey: string };
 
 async function load(): Promise<View> {
   try {
@@ -43,7 +43,6 @@ export function UploadDesk() {
         <UploadForm onChange={refresh} />
         <UploadList
           uploads={view.uploads}
-          link={view.link}
           pickupKey={view.pickupKey}
           onChange={refresh}
         />

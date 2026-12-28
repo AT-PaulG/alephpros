@@ -12,6 +12,10 @@ export const UPLOAD_PATH =
 /** Header that carries the pickup key (see "Uploading job photos" in the README). */
 export const PICKUP_HEADER = "x-upload-key";
 
+/** Starts Claude's "Job photo pickup on upload" task. Useless without PICKUP_TOKEN. */
+export const PICKUP_URL =
+  "https://api.anthropic.com/v1/claude_code/routines/trig_01C5FmipZu255GZF8ENkccHW/fire";
+
 export const ALLOWED_TYPES = ["image/*", "video/*"];
 export const MAX_FILE_BYTES = 2 * 1024 ** 3;
 
@@ -24,5 +28,5 @@ export type Upload = {
 
 export const page = {
   title: "Upload job photos",
-  lead: "Photos and videos you add here stay private until they're sorted and added to Projects. New uploads are checked every hour.",
+  lead: "Photos and videos you add here stay private until they're sorted and added to Projects. Sorting starts by itself when an upload finishes.",
 };

@@ -11,28 +11,29 @@ const when = (batch: string) =>
     `${batch.slice(0, 10)}T${batch.slice(11, 13)}:${batch.slice(13, 15)}Z`,
   ).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 
-/** What's waiting to be sorted, and the ways to hand it to Claude. */
+/** What's waiting to be sorted, and a way to start the sorting by hand. */
 export function UploadList({
   uploads,
-  link,
   pickupKey,
   onChange,
 }: {
   uploads: Upload[];
-  link: string;
   pickupKey: string;
   onChange: () => Promise<void>;
 }) {
-  const [copied, setCopied] = useState<"yes" | "no" | "">("");
-  const message = `I uploaded job photos. Please sort them and add them to Projects: ${link}`;
+  const [start, setStart] = useState<"" | "busy" | "started">("");
+  const [error, setError] = useState("");
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(message);
-      setCopied("yes");
-    } catch {
-      setCopied("no");
-    }
+  async function sortNow() {
+    setStart("busy");
+    setError("");
+    const res = await fetch("/api/uploads/start", { method: "POST" }).catch(
+      () => null,
+    );
+    if (res?.ok) return setStart("started");
+    const body = await res?.json().catch(() => null);
+    setError(body?.error ?? "The page couldn't reach the site.");
+    setStart("");
   }
 
   return (
@@ -51,23 +52,20 @@ export function UploadList({
           <button
             type="button"
             className="ap-btn ap-btn--secondary mt-5 w-full"
-            onClick={copy}
+            onClick={sortNow}
+            disabled={start !== ""}
           >
-            {copied === "yes" ? "Copied" : "Copy message for Claude"}
+            {start === "busy" ? "Starting…" : "Sort these now"}
           </button>
           <p className="mt-3 text-[13px] text-muted" aria-live="polite">
-            {copied === "yes"
-              ? "Now paste it into your Claude project chat."
-              : "Only needed if automatic pickup isn't set up. Its link opens these files for 7 days."}
+            {start === "started"
+              ? "Started. Claude will post in your project when they're live."
+              : "Only needed if an upload was interrupted or sorting didn't start."}
           </p>
-          {copied === "no" && (
-            <textarea
-              className="ap-input mt-3"
-              readOnly
-              value={message}
-              aria-label="Message for Claude"
-              onFocus={(e) => e.target.select()}
-            />
+          {error && (
+            <p className="ap-field__error mt-2" role="alert">
+              {error} Try again, or ask Claude in your project to check uploads.
+            </p>
           )}
           <ul className="mt-6 border-ink border-t-2">
             {uploads.map((u) => (
