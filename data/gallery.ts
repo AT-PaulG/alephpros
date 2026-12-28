@@ -406,6 +406,30 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/amber-mirror-stone-bathroom.jpg`,
+    video: "/videos/amber-mirror-stone-bathroom.mp4",
+    about:
+      "A bathroom finished in dark, veined stone-look walls. The tub has a framed glass screen, a rain shower head and a lit niche. A wide mirror with glass wall lights sits above a white floating vanity with copper-toned fittings.",
+    width: 720,
+    height: 1280,
+    title: "Dark stone-look bathroom with a lit niche",
+    alt: "Bathroom with dark veined walls, a white tub behind a framed glass screen, a lit niche and a white floating vanity",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
+    src: `${P}/freestanding-tub-led-bathroom.jpg`,
+    video: "/videos/freestanding-tub-led-bathroom.mp4",
+    about:
+      "A freestanding tub stands in front of a dark, veined wall panel with a strip of light down each side. The walk-in shower has a glass screen and a long lit niche, and light stone-look walls and floors run through the rest of the room.",
+    width: 720,
+    height: 1280,
+    title: "Freestanding tub with LED-lit walls",
+    alt: "White freestanding tub with a bronze-toned floor-mounted faucet, in front of a dark veined wall with LED light strips on both sides",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/orange-wood-floor-before.jpg`,
     video: "/videos/orange-wood-floor-before.mp4",
     about:
