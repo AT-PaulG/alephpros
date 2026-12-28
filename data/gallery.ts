@@ -406,6 +406,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/orange-wood-floor-before.jpg`,
+    video: "/videos/orange-wood-floor-before.mp4",
+    about:
+      "A close look at an orange-toned wood floor before the work starts. The boards show wear in the light from the window, with small bits of debris across the surface.",
+    width: 720,
+    height: 1280,
+    title: "Before: an orange wood floor",
+    alt: "Close view of worn orange-toned wood floor boards with small white bits of debris, before work starts",
+    tags: ["wood-floor"],
+  },
+  {
+    kind: "work",
     src: `${P}/dark-wood-floor-removal.jpg`,
     video: "/videos/dark-wood-floor-removal.mp4",
     about:
