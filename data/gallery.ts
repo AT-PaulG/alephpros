@@ -406,6 +406,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/marble-look-tub-shower-long-niche.jpg`,
+    video: "/videos/marble-look-tub-shower-long-niche.mp4",
+    about:
+      "A bathroom with white marble-look tile on the walls. The tub and shower share one space behind a glass door, with a long niche trimmed in black along the wall and a shower panel at the end. A black vanity with a white sink finishes the room.",
+    width: 720,
+    height: 1280,
+    title: "Marble-look bathroom with a long shower niche",
+    alt: "Tub and shower with white marble-look wall tile, a long niche with black trim, a frosted window and a glass door",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/amber-mirror-stone-bathroom.jpg`,
     video: "/videos/amber-mirror-stone-bathroom.mp4",
     about:
