@@ -406,6 +406,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/dark-wood-floor-removal.jpg`,
+    video: "/videos/dark-wood-floor-removal.mp4",
+    about:
+      "Demolition on a wood-to-tile job. The old dark wood floor is still down in the living room, while in the front room it is already up and the subfloor shows. Large white tile goes in next.",
+    width: 720,
+    height: 1280,
+    title: "Taking up a dark wood floor for new tile",
+    alt: "Front room with the old wood floor taken up, bare plywood subfloor and scraps of wood and black underlayment",
+    tags: ["wood-to-tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/white-floor-tile-setting.jpg`,
     video: "/videos/white-floor-tile-setting.mp4",
     about:
@@ -414,7 +426,7 @@ const work: GalleryPhoto[] = [
     height: 1066,
     title: "Setting large white floor tile",
     alt: "Hands pressing a large polished white floor tile into fresh mortar next to bare concrete",
-    tags: ["tile"],
+    tags: ["tile", "wood-to-tile"],
   },
   {
     kind: "work",
@@ -967,7 +979,7 @@ const work: GalleryPhoto[] = [
     height: 1066,
     title: "Leveling clips on a white tile floor",
     alt: "Hands placing dark red leveling clips along the joints of a polished white tile floor",
-    tags: ["tile"],
+    tags: ["tile", "wood-to-tile"],
   },
   {
     kind: "work",
@@ -1853,7 +1865,7 @@ const work: GalleryPhoto[] = [
     height: 1280,
     title: "White tile floor, set and leveled",
     alt: "Polished white floor tile in rows with leveling clips in every joint, under a row of windows",
-    tags: ["tile"],
+    tags: ["tile", "wood-to-tile"],
   },
   {
     kind: "work",
