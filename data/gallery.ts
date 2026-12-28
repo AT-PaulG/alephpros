@@ -318,6 +318,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/led-lit-stone-bathroom.jpg`,
+    video: "/videos/led-lit-stone-bathroom.mp4",
+    about:
+      "A gray stone-look bathroom with LED light lines across the ceiling. More LED strips light the two wall niches, the step under the freestanding tub and the floating vanity, and the round mirror is backlit.",
+    width: 720,
+    height: 1280,
+    title: "Gray stone-look bathroom with LED lighting",
+    alt: "Gray stone-look bathroom with LED lines on the ceiling, lit wall niches and a white freestanding tub",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/marble-look-bath-glass-shower.jpg`,
     video: "/videos/marble-look-bath-glass-shower.mp4",
     about:
