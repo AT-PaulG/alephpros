@@ -47,7 +47,7 @@ const CONTENT = "2026-11-19";
 const BUILDER = "2026-12-27";
 
 /** Job photos and videos on /projects and its type-of-work pages. Bump when any are added. */
-const PHOTOS = "2026-12-28";
+const PHOTOS = "2026-12-30";
 
 export type RegistryEntry = {
   seo: PageSeo;

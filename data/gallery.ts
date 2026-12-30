@@ -406,6 +406,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/gray-marble-led-mirror-bathroom.jpg`,
+    video: "/videos/gray-marble-led-mirror-bathroom.mp4",
+    about:
+      "A bathroom with gray marble-look tile and an LED-lit mirror over a floating vanity. The walk-in shower has black-framed glass, a dark stone bench, two lit niches and a carved basin with brass-toned taps.",
+    width: 720,
+    height: 1280,
+    title: "Gray marble-look bathroom with an LED mirror",
+    alt: "Floating vanity with a veined sink top under a glowing LED mirror, next to a shower with black-framed glass and gray marble-look tile",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/marble-look-tub-shower-long-niche.jpg`,
     video: "/videos/marble-look-tub-shower-long-niche.mp4",
     about:
