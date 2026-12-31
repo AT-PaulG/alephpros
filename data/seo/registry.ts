@@ -50,7 +50,7 @@ const BUILDER = "2026-12-27";
 const RESTAURANT = "2026-12-31";
 
 /** Job photos and videos on /projects and its type-of-work pages. Bump when any are added. */
-const PHOTOS = "2026-12-30";
+const PHOTOS = "2026-12-31";
 
 export type RegistryEntry = {
   seo: PageSeo;

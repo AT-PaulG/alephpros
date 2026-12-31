@@ -406,6 +406,18 @@ const work: GalleryPhoto[] = [
   },
   {
     kind: "work",
+    src: `${P}/beige-bathroom-lit-slat-shelves.jpg`,
+    video: "/videos/beige-bathroom-lit-slat-shelves.mp4",
+    about:
+      "A beige bathroom with large wall tile and warm built-in lighting. Recessed shelves are backed with wood-look slats and lit from above, and the walk-in shower repeats the slats on one wall and in its long niche. A round lit mirror hangs over a floating stone-look sink.",
+    width: 720,
+    height: 1280,
+    title: "Beige bathroom with lit wood-slat shelves",
+    alt: "Three recessed shelves backed with wood-look slats and lit in warm light, beside a round lit mirror and a floating stone-look sink",
+    tags: ["bathroom", "tile"],
+  },
+  {
+    kind: "work",
     src: `${P}/gray-marble-led-mirror-bathroom.jpg`,
     video: "/videos/gray-marble-led-mirror-bathroom.mp4",
     about:
