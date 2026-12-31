@@ -85,6 +85,10 @@ export const footer = {
           label: "Tenant finish-out",
           href: "/services/commercial-interiors/tenant-finish-out",
         },
+        {
+          label: "Restaurant kitchens",
+          href: "/services/restaurant-kitchens",
+        },
         { label: "Outdoor kitchens", href: "/projects/outdoor-kitchens" },
         {
           label: "Patios & patio covers",
@@ -148,6 +152,7 @@ export const footer = {
     { label: "New homes", href: "/services/new-home-construction" },
     { label: "Remodeling", href: "/services/remodeling-renovation" },
     { label: "Commercial interiors", href: "/services/commercial-interiors" },
+    { label: "Restaurant kitchens", href: "/services/restaurant-kitchens" },
     { label: "Projects", href: "/projects" },
     { label: "Building systems", href: "/building-systems" },
     { label: "How we build", href: "/how-we-build" },

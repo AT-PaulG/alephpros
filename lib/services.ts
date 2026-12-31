@@ -48,6 +48,8 @@ export type Service = {
   /** Related service codes. */
   related?: string[];
   storeLink?: boolean;
+  /** Optional extra sections rendered by the service template. */
+  extra?: "restaurant";
 };
 
 export const services: Service[] = [
@@ -465,7 +467,59 @@ export const services: Service[] = [
         ],
       },
     ],
-    related: ["A-201", "I-201", "E-301", "P-101"],
+    related: ["A-401", "A-201", "I-201", "E-301", "P-101"],
+  },
+  {
+    slug: "restaurant-kitchens",
+    code: "A-401",
+    system: "A",
+    name: "Restaurant kitchens & maintenance",
+    short:
+      "New kitchens, regular maintenance and code repairs for restaurants.",
+    lead: "We build new restaurant kitchens, maintain them on a regular schedule and fix what an inspector finds, with one contractor keeping the calendar.",
+    priced: "on site",
+    extra: "restaurant",
+    offerings: [
+      {
+        title: "New kitchen builds",
+        body: "Layout, plumbing, power, washable walls, tile floors, sinks and hood, built inside a space that already stands.",
+      },
+      {
+        title: "Regular maintenance",
+        body: "Monthly or quarterly visits, with grease, hood, fire, backflow and pest services scheduled through licensed partners.",
+      },
+      {
+        title: "Code repairs",
+        body: "Broken tile, damaged walls, leaks, lighting, doors and sinks fixed from your inspection report.",
+      },
+    ],
+    faqs: [
+      {
+        title: "How often does a grease trap need pumping?",
+        body: "Dallas, Plano and Irving all say at least every 90 days. Dallas and Plano also require it sooner when the trap is 25% full of grease and solids.",
+      },
+      {
+        title: "Who does the licensed work?",
+        body: "Licensed partners do the grease pumping, fire suppression, backflow testing and pest control. We schedule them and keep the paperwork together.",
+      },
+      {
+        title: "What records should a restaurant keep?",
+        body: "Keep every grease trap manifest, hood report, fire tag and backflow test on site. Dallas and Plano ask for 3 years of grease trap records, and Irving asks for 5.",
+      },
+      {
+        title: "We failed an inspection. Can you help?",
+        body: "Yes. Send us the report and we'll price the repairs on it. The city decides when the kitchen passes, so we work from the inspector's list.",
+      },
+      {
+        title: "Can you work while we're closed?",
+        body: "Often, yes. Tell us your hours and we plan visits and repairs around them where the building allows it.",
+      },
+      {
+        title: "Do you handle permits for a new kitchen?",
+        body: "We find out what your city needs before we price the job. New and heavily remodeled kitchens usually need a plan review before work starts.",
+      },
+    ],
+    related: ["A-304", "A-301", "I-201", "P-101", "G-101"],
   },
 
   /* ---------------- I — Surface systems ---------------- */

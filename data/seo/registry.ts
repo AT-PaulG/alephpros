@@ -46,6 +46,9 @@ const CONTENT = "2026-11-19";
 /** Builder repositioning: home, system A and its services, city pages, contact. */
 const BUILDER = "2026-12-27";
 
+/** Restaurant kitchens page added, and linked from commercial interiors. */
+const RESTAURANT = "2026-12-31";
+
 /** Job photos and videos on /projects and its type-of-work pages. Bump when any are added. */
 const PHOTOS = "2026-12-30";
 
@@ -68,7 +71,14 @@ export function registry(): RegistryEntry[] {
     at(buildingSystemsSeo, BUILDER),
     ...systems.map((s) => at(systemSeo(s), s.code === "A" ? BUILDER : CONTENT)),
     ...services.map((s) =>
-      at(serviceSeo(s), s.system === "A" ? BUILDER : CONTENT),
+      at(
+        serviceSeo(s),
+        s.code === "A-401" || s.code === "A-301"
+          ? RESTAURANT
+          : s.system === "A"
+            ? BUILDER
+            : CONTENT,
+      ),
     ),
     ...services.flatMap((s) =>
       (s.subs ?? []).map((x) =>
