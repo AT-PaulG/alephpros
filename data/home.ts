@@ -168,6 +168,7 @@ export const heroSlides: HeroSlide[] = [
 export const ticker: { code: string; label: string }[] = [
   { code: "A-201", label: "New homes" },
   { code: "A-302", label: "Tenant finish-out" },
+  { code: "A-401", label: "Restaurant kitchens" },
   { code: "A-305", label: "Commercial tile" },
   { code: "A-102", label: "Kitchen remodeling" },
   { code: "A-103", label: "Bathroom remodeling" },

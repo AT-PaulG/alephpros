@@ -5,6 +5,7 @@ import { type FormEvent, useState } from "react";
 import { Honeypot } from "@/components/ui/Honeypot";
 import { form, visit } from "@/data/contact";
 import { errors as E } from "@/data/estimate";
+import { messageHint } from "@/data/restaurant-kitchens";
 import { services } from "@/lib/services";
 import { serviceAreas, site } from "@/lib/site";
 import { systems } from "@/lib/systems";
@@ -197,7 +198,11 @@ export function ContactForm() {
           name="message"
           className="ap-input"
           defaultValue={preProduct ? `I'd like a quote for: ${preProduct}` : ""}
-          placeholder="Type of project, size, timing, anything we should know."
+          placeholder={
+            preService === "A-401"
+              ? messageHint
+              : "Type of project, size, timing, anything we should know."
+          }
         />
       </div>
       <Honeypot />

@@ -22,6 +22,7 @@ in `app/sitemap.ts` (except the private `/admin`). URLs are built only in `lib/r
 │   │   │   ├── /commercial-remodeling               A-303
 │   │   │   ├── /kitchens-restrooms                  A-304
 │   │   │   └── /tile-flooring                       A-305
+│   │   ├── /services/restaurant-kitchens            A-401  (data/restaurant-kitchens.ts)
 │   │   └── /services/remodeling-renovation          A-101                   app/services/[slug]/page.tsx
 │   │       ├── /kitchen-remodeling                  A-102                   app/services/[slug]/[sub]/page.tsx
 │   │       ├── /bathroom-remodeling                 A-103

@@ -13,6 +13,7 @@ import { Section } from "@/components/patterns/Section";
 import { ServiceAside } from "@/components/patterns/ServiceAside";
 import { PhotoStrip } from "@/components/projects/PhotoStrip";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { RestaurantDetails } from "@/components/services/RestaurantDetails";
 import { TextLink } from "@/components/ui/TextLink";
 import {
   index as systemsIndex,
@@ -65,7 +66,12 @@ async function ServicePageBody({ params }: Props) {
   const online = service.priced === "online";
   const main = online
     ? { label: labels.actionOnline.label, href: estimateHref(service.code) }
-    : labels.actionOnSite;
+    : service.extra === "restaurant"
+      ? {
+          label: labels.actionOnSite.label,
+          href: `/contact?service=${service.code}#site-visit`,
+        }
+      : labels.actionOnSite;
   const related = (service.related ?? [])
     .map(codeLink)
     .filter((r) => r !== undefined);
@@ -96,6 +102,8 @@ async function ServicePageBody({ params }: Props) {
           cols={service.offerings.length === 4 ? 4 : 3}
         />
       </Section>
+
+      {service.extra === "restaurant" && <RestaurantDetails />}
 
       <PhotoStrip code={service.code} />
 
